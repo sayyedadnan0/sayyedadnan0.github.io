@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cisco's Trading Community</title>
+<meta name="description" content="Daily market news, live trading signals and VIP trading education with Cisco. Message Chloe on Telegram to join.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=Noto+Sans+Arabic:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one black-and-lime glass system. Header (Onda x Cisco), hero = the three group cards over a faint candle chart, how to join, features, Chloe call-to-action, scam disclaimer. A blurred disclaimer pop-up opens first. */
+:root {
+  --bg: #000;
+  --text: #ffffff;
+  --muted: #a3a3a3;
+  --lime: #c8f31d;
+  --down: #ff4d5e;
+  --glass: rgba(255,255,255,.05);
+  --glass-line: rgba(255,255,255,.15);
+  --radius: 18px;
+  --font: "Roboto", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: var(--font); font-size: 1rem; line-height: 1.6;
+  -webkit-font-smoothing: antialiased; overflow-x: clip;
+  background-image:
+    radial-gradient(800px 420px at 50% -6%, rgba(200,243,29,.13), transparent 70%),
+    radial-gradient(520px 380px at 100% 55%, rgba(200,243,29,.06), transparent 70%),
+    radial-gradient(520px 380px at 0% 80%, rgba(200,243,29,.05), transparent 70%);
+  background-repeat: no-repeat;
+}
+body.locked { overflow: hidden; }
+a { color: inherit; }
+.wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
+
+/* shared glass surface: every panel on the page uses this */
+.glass {
+  background: var(--glass); border: 1px solid var(--glass-line); border-radius: var(--radius);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 24px 50px -30px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.06);
+}
+
+/* buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  font-family: var(--font); font-weight: 700; font-size: .95rem;
+  padding: 13px 24px; border-radius: 12px; text-decoration: none;
+  border: 1px solid transparent; cursor: pointer;
+  transition: transform .15s ease, background .15s ease;
+}
+.btn svg { width: 20px; height: 20px; flex: none; }
+.btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.btn-lime { background: var(--lime); color: #0a0a0a; }
+.btn-lime:hover { transform: translateY(-2px); background: #d8ff3a; }
+.btn-lg { font-size: 1.1rem; padding: 18px 34px; animation: pulse 2.4s ease-out infinite; }
+.btn-block { width: 100%; }
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(200,243,29,.5); }
+  70% { box-shadow: 0 0 0 18px rgba(200,243,29,0); }
+  100% { box-shadow: 0 0 0 0 rgba(200,243,29,0); }
+}
+
+/* header */
+.nav { position: sticky; top: 0; z-index: 20; background: #000; border-bottom: 1px solid var(--glass-line); }
+.nav-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0; }
+.brand { display: flex; align-items: center; gap: 14px; text-decoration: none; min-width: 0; }
+.onda { display: flex; align-items: center; height: 44px; }
+.onda img { height: 44px; width: 44px; display: block; border-radius: 10px; border: 1px solid rgba(255,255,255,.18); }
+.onda-text { font-weight: 900; font-size: 1.5rem; letter-spacing: .08em; }
+.x { color: var(--lime); font-weight: 400; font-size: 1.5rem; line-height: 1; }
+.sonny { font-weight: 900; font-size: 1.5rem; letter-spacing: .04em; color: var(--lime); }
+
+/* ticker */
+.strip { border-bottom: 1px solid var(--glass-line); padding: 12px 0; overflow: hidden; }
+.strip-track { display: flex; gap: 56px; width: max-content; animation: slide 36s linear infinite; }
+.strip-track span { color: #707070; font-weight: 700; letter-spacing: .08em; font-size: .85rem; white-space: nowrap; }
+.strip-track i { font-style: normal; color: var(--lime); margin-right: 10px; }
+@keyframes slide { to { transform: translateX(-50%); } }
+
+/* hero = groups */
+.hero-sec { position: relative; overflow: hidden; }
+.hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .15; pointer-events: none;
+  -webkit-mask-image: linear-gradient(transparent, #000 25%, #000 70%, transparent); mask-image: linear-gradient(transparent, #000 25%, #000 70%, transparent); }
+.hero { position: relative; padding: 64px 0 80px; text-align: center; }
+.eyebrow { color: var(--lime); font-weight: 700; margin: 0 0 8px; }
+h1 { font-weight: 900; font-size: clamp(2.2rem, 5.4vw, 3.8rem); line-height: 1.1; margin: 0 0 14px; text-wrap: balance; }
+h2 { font-weight: 700; font-size: clamp(1.7rem, 3.6vw, 2.4rem); line-height: 1.15; margin: 0 0 12px; text-wrap: balance; }
+.sub { color: var(--muted); max-width: 56ch; margin: 0 auto 46px; font-size: 1.05rem; }
+.coin { position: absolute; width: 70px; height: 70px; filter: drop-shadow(0 10px 24px rgba(200,243,29,.35)); animation: float 5s ease-in-out infinite; }
+.coin.c1 { left: 2%; top: 56px; }
+.coin.c2 { right: 3%; top: 120px; width: 52px; height: 52px; animation-delay: -2.5s; }
+@keyframes float { 50% { transform: translateY(-9px) rotate(5deg); } }
+
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; align-items: stretch; padding-top: 14px; max-width: 1120px; margin-inline: auto; }
+.card { position: relative; display: flex; flex-direction: column; gap: 16px; padding: 28px 26px; text-align: center; }
+.card[data-tier] { --t1:#fff; --t2:#999; --t3:#555; --tg:rgba(255,255,255,.1); border: 0; isolation: isolate; padding-top: 34px;
+  background: linear-gradient(180deg, var(--tg), rgba(255,255,255,.03) 46%); }
+.card[data-tier]::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; pointer-events: none; z-index: 0;
+  background: linear-gradient(160deg, var(--t1), var(--t3) 38%, var(--t2) 62%, var(--t1));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.card[data-tier] > * { position: relative; z-index: 1; }
+.card[data-tier="bronze"] { --t1:#e3a06b; --t2:#b9733f; --t3:#6e3f1f; --tg:rgba(205,127,50,.16); box-shadow: 0 0 46px -18px rgba(205,127,50,.55); }
+.card[data-tier="silver"] { --t1:#f2f5f8; --t2:#b4bcc6; --t3:#6b7480; --tg:rgba(200,210,222,.15); box-shadow: 0 0 46px -18px rgba(200,210,222,.5); }
+.card[data-tier="gold"] { --t1:#ffe28a; --t2:#e0a92a; --t3:#8a5e0c; --tg:rgba(255,200,60,.22); transform: translateY(-14px); padding-top: 42px; box-shadow: 0 0 80px -14px rgba(255,190,50,.55); }
+.tier { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.medal { width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center;
+  background: radial-gradient(circle at 32% 26%, var(--t1), var(--t2) 52%, var(--t3));
+  box-shadow: 0 6px 22px -6px var(--t2), inset 0 0 0 2px rgba(0,0,0,.28), inset 0 2px 3px rgba(255,255,255,.45); }
+.medal svg { width: 28px; height: 28px; fill: none; stroke: #120d05; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.tier-name { font-weight: 900; font-size: .8rem; letter-spacing: .32em; text-transform: uppercase; padding-inline-start: .32em;
+  background: linear-gradient(90deg, var(--t2), var(--t1), var(--t2)); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+.card[data-tier] h3 { border-bottom: 0; padding-bottom: 0; position: relative; font-size: 2rem; font-weight: 900; line-height: 1.15; min-height: 2.3em; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(180deg, var(--t1), var(--t2)); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+.card[data-tier] { transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease; will-change: transform; }
+.card[data-tier]:focus-within { z-index: 3; }
+@media (hover: hover) {
+  .card[data-tier]:hover { z-index: 3; transform: translateY(-10px) scale(1.06); }
+  .card[data-tier="bronze"]:hover { box-shadow: 0 0 70px -6px rgba(205,127,50,.8); }
+  .card[data-tier="silver"]:hover { box-shadow: 0 0 70px -6px rgba(210,220,232,.75); }
+  .card[data-tier="gold"]:hover { transform: translateY(-24px) scale(1.06); box-shadow: 0 0 100px -8px rgba(255,190,50,.85); }
+}
+@media (prefers-reduced-motion: reduce) { .card[data-tier] { transition: none; } .card[data-tier]:hover { transform: none !important; } .card[data-tier="gold"] { transform: none !important; } }
+.card[data-tier] .rule { height: 1px; border: 0; margin: 0; background: linear-gradient(90deg, transparent, var(--t2), transparent); opacity: .8; }
+.card[data-tier] li::before { background: var(--t1); }
+.plan { min-height: 88px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; }
+.plan .pre { color: #fff; font-weight: 700; font-size: 1.05rem; }
+.plan .pre.solo { font-size: 1.6rem; font-weight: 900; }
+.plan .dep { color: var(--lime); font-weight: 900; font-size: 2.2rem; line-height: 1.1; }
+.card.vip .dep { font-size: 2.5rem; }
+.card h3 { margin: 0; font-size: 1.45rem; font-weight: 700; line-height: 1.2; padding-bottom: 16px; border-bottom: 1px solid var(--glass-line); }
+.card ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; text-align: start; }
+.card li { position: relative; padding-inline-start: 26px; color: #dcdcdc; font-size: .95rem; }
+.card li::before { content: ""; position: absolute; inset-inline-start: 0; top: .35em; width: 16px; height: 16px; background: var(--lime); -webkit-mask: var(--check) center / contain no-repeat; mask: var(--check) center / contain no-repeat; }
+.card .cardp { margin: 0; color: #dcdcdc; font-size: .95rem; line-height: 1.65; text-align: start; }
+.card .btn { margin-top: auto; }
+:root { --check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='8'/%3E%3Cpath d='M4.5 8.3 7 10.6l4.6-5' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+
+/* sections */
+section.block { padding: 64px 0; text-align: center; }
+.block .sub { margin-bottom: 40px; }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px; text-align: start; }
+.step { display: flex; gap: 16px; padding: 24px; }
+.num { width: 44px; height: 44px; flex: none; border-radius: 50%; border: 1px solid var(--lime); color: var(--lime); display: grid; place-items: center; font-weight: 700; }
+.step h3 { margin: 0 0 4px; font-size: 1.1rem; }
+.step p { margin: 0; color: var(--muted); font-size: .93rem; }
+
+.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px; }
+.feature { padding: 30px 24px; text-align: center; }
+.feature svg { width: 44px; height: 44px; margin-bottom: 14px; }
+.feature h3 { margin: 0 0 8px; font-size: 1.1rem; font-weight: 700; }
+.feature p { margin: 0 auto; color: var(--muted); font-size: .93rem; max-width: 34ch; }
+
+.final { text-align: center; padding: 52px 24px; background: radial-gradient(520px 260px at 50% 0%, rgba(200,243,29,.17), transparent 70%), var(--glass); }
+.avatar { width: 72px; height: 72px; margin: 0 auto 16px; border-radius: 50%; display: grid; place-items: center; background: var(--lime); color: #0a0a0a; font-weight: 900; font-size: 1.9rem; box-shadow: 0 0 0 6px rgba(200,243,29,.18); }
+.final h2 { margin-bottom: 6px; }
+.final p { margin: 0 auto 26px; color: var(--muted); max-width: 46ch; }
+
+/* bonus event */
+.eyebrow-c { color: var(--lime); font-weight: 700; margin: 0 0 8px; }
+.only { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 26px; padding: 28px 30px; text-align: start;
+  background: var(--lime); color: #0a0a0a; border-radius: var(--radius); box-shadow: 0 0 90px -10px rgba(200,243,29,.55); }
+.only h3 { margin: 0 0 4px; font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 900; line-height: 1.15; }
+.only p { margin: 0; font-weight: 500; font-size: 1.05rem; max-width: 52ch; }
+.only .btn { background: #0a0a0a; color: var(--lime); white-space: nowrap; }
+.only .btn:hover { background: #1a1a1a; }
+.offers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; text-align: start; }
+.offer { display: flex; flex-direction: column; gap: 16px; padding: 28px; min-width: 0; overflow-wrap: break-word; }
+.offer-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.offer-head svg { width: 46px; height: 46px; flex: none; }
+.pill { display: inline-block; color: var(--lime); background: rgba(200,243,29,.12); border: 1px solid rgba(200,243,29,.5); font-weight: 700; font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; padding: 5px 12px; border-radius: 999px; }
+.offer h3 { margin: 0; font-size: 1.35rem; font-weight: 700; }
+.bigline { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.bigline .upto { flex-basis: 100%; margin: 0 0 -8px; color: #fff; font-weight: 700; font-size: 1.05rem; }
+.bigline .n { color: var(--lime); font-weight: 900; font-size: clamp(3.4rem, 8vw, 4.8rem); line-height: 1; }
+.bigline .u { color: #fff; font-weight: 900; font-size: 1.7rem; line-height: 1.1; }
+.bigline .u small { display: block; color: var(--muted); font-size: .85rem; font-weight: 700; letter-spacing: .14em; }
+.mini { border-radius: 14px; box-shadow: none; }
+.rows { display: grid; gap: 10px; }
+.row { display: flex; align-items: center; gap: 12px; padding: 12px 14px; color: #ececec; font-size: .98rem; }
+.row svg { width: 24px; height: 24px; color: var(--lime); flex: none; }
+.row small { color: var(--muted); }
+.tier { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 12px 12px 16px; }
+.tier small { display: block; color: var(--muted); font-size: .8rem; }
+.tier b { font-size: 1.1rem; }
+.tier .pct { background: var(--lime); color: #0a0a0a; font-weight: 900; padding: 9px 16px; border-radius: 10px; white-space: nowrap; }
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: auto; }
+.stat { display: flex; align-items: center; gap: 12px; padding: 12px 14px; }
+.stat svg { width: 28px; height: 28px; color: var(--lime); flex: none; }
+.stat b { display: block; color: var(--lime); font-size: 1.15rem; line-height: 1.1; }
+.stat span { color: #ececec; font-size: .85rem; }
+.note { margin: 0; color: var(--muted); font-size: .78rem; }
+
+/* footer disclaimer */
+footer { padding: 24px 0 48px; }
+.warn { display: flex; align-items: flex-start; gap: 16px; padding: 22px 24px; border-color: rgba(200,243,29,.4); }
+.warn svg { width: 30px; height: 30px; flex: none; margin-top: 2px; }
+.warn p { margin: 0; font-size: 1rem; color: #e6e6e6; }
+.warn b { color: var(--lime); }
+.fine { margin: 18px 4px 0; color: var(--muted); font-size: .82rem; }
+
+.obs { color: #fff; font-weight: 900; font-size: 1.5rem; letter-spacing: .04em; white-space: nowrap; text-decoration: underline; text-decoration-color: var(--lime); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.obs:hover { color: var(--lime); }
+.obs:focus-visible, .warn a:focus-visible, .gate-card a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; border-radius: 4px; }
+.warn a, .gate-card a { color: var(--lime); font-weight: 700; text-underline-offset: 3px; }
+
+/* language menu + pop-up chips */
+.nav-r { display: flex; align-items: center; gap: 12px; flex: none; }
+.lang { position: relative; }
+.lang-btn { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px; border-radius: 12px; color: #fff; cursor: pointer;
+  font: 700 .9rem var(--font); background: var(--glass); border: 1px solid var(--glass-line); transition: border-color .15s ease; }
+.lang-btn svg { width: 20px; height: 20px; color: var(--lime); }
+.lang-btn:hover { border-color: var(--lime); }
+.lang-btn:focus-visible, .lang-menu button:focus-visible, .chip:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.lang-menu { position: absolute; inset-block-start: calc(100% + 8px); inset-inline-end: 0; margin: 0; padding: 6px; list-style: none; min-width: 176px; z-index: 40;
+  background: rgba(12,12,12,.97); border: 1px solid var(--glass-line); border-radius: 14px; box-shadow: 0 24px 50px -20px #000; }
+.lang-menu[hidden] { display: none; }
+.lang-menu button { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; border: 0; border-radius: 10px;
+  background: none; color: #fff; font: 500 .95rem var(--font); cursor: pointer; text-align: start; }
+.lang-menu button:hover { background: rgba(255,255,255,.08); }
+.lang-menu button[aria-current="true"] { color: var(--lime); font-weight: 700; }
+.lang-menu button[aria-current="true"]::after { content: "\2713"; }
+.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 0 0 20px; }
+.chip { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--glass-line); background: var(--glass); color: #e6e6e6; font: 500 .85rem var(--font); cursor: pointer; }
+.chip:hover { border-color: var(--lime); }
+.chip[aria-pressed="true"] { background: var(--lime); border-color: var(--lime); color: #0a0a0a; font-weight: 700; }
+.sonny-pic { display: block; flex: none; border-radius: 50%; object-fit: cover; border: 2px solid var(--lime);
+  box-shadow: 0 0 0 5px rgba(200,243,29,.14), 0 10px 30px -10px rgba(200,243,29,.5); }
+.warn .sonny-pic { width: 68px; height: 68px; }
+.gate-card .sonny-pic { width: 92px; height: 92px; margin: 0 auto 14px; }
+.hl { color: var(--lime); }
+.brand, .strip { direction: ltr; }
+html[dir="rtl"] .nav-r, html[dir="rtl"] .gate-card { direction: rtl; }
+html[lang="ar"] { --font: "Noto Sans Arabic", "Roboto", system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
+html[lang="ar"] * { letter-spacing: 0 !important; }
+html[lang="ja"] * { letter-spacing: 0 !important; }
+html[lang="ja"] { line-break: strict; }
+.pre:not([data-i18n]), .tier b { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+
+/* gate pop-up */
+.gate { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 20px; overflow-y: auto; background: rgba(0,0,0,.55); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); transition: opacity .25s ease; }
+.gate.out { opacity: 0; pointer-events: none; }
+.gate-card { width: min(480px, 100%); padding: 34px 28px; text-align: center; border-color: rgba(200,243,29,.5); box-shadow: 0 0 80px -20px rgba(200,243,29,.5); background: rgba(12,12,12,.85); }
+.gate-card svg { width: 56px; height: 56px; margin-bottom: 14px; }
+.gate-card h2 { color: var(--lime); font-size: 1.8rem; margin-bottom: 12px; }
+.gate-card p { margin: 0 0 26px; color: #e6e6e6; font-size: 1.05rem; }
+body.locked #page { filter: blur(14px); pointer-events: none; user-select: none; }
+
+.dock { display: none; }
+
+@media (max-width: 860px) {
+  .cards { grid-template-columns: 1fr; gap: 30px; }
+  .offers { grid-template-columns: minmax(0, 1fr); }
+  .only { flex-direction: column; align-items: stretch; text-align: center; }
+  .only .btn { width: 100%; }
+  .card[data-tier="gold"], .card[data-tier="gold"]:hover { transform: none; padding-top: 34px; }
+  .card[data-tier]:hover { transform: scale(1.03); }
+  .coin { display: none; }
+  .hero { padding-top: 44px; }
+  .nav .btn { padding: 10px 16px; font-size: .85rem; }
+  .onda, .onda img { height: 36px; width: 36px; }
+  .onda-text, .x, .sonny, .obs { font-size: 1.2rem; }
+  .brand { gap: 10px; }
+  body { padding-bottom: 150px; }
+  /* sit above the host's "Powered by Netlify" badge that floats at the bottom edge */
+  .dock { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; padding: 12px 16px calc(64px + env(safe-area-inset-bottom)); background: #000; border-top: 1px solid var(--glass-line); }
+}
+@media (max-width: 640px) { .nav .btn { display: none; } }
+@media (max-width: 480px) {
+  .nav-in { gap: 8px; }
+  .brand { gap: 7px; }
+  .onda, .onda img { height: 30px; width: 30px; }
+  .onda-text, .x, .sonny, .obs { font-size: .95rem; }
+  .lang-btn { height: 38px; padding: 0 10px; gap: 6px; }
+  .warn .sonny-pic { width: 54px; height: 54px; }
+  .gate-card { padding: 26px 20px; }
+  .gate-card .sonny-pic { width: 76px; height: 76px; }
+}
+@media (max-width: 480px) { .btn-lg { width: 100%; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn-lg, .strip-track, .coin { animation: none; }
+  .btn, .gate { transition: none; }
+}
+</style>
+<noscript><style>.gate { display: none !important; } body.locked #page { filter: none !important; pointer-events: auto !important; } body.locked { overflow: auto !important; }</style></noscript>
+</head>
+<body class="locked">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="tg" viewBox="0 0 24 24"><path d="M21.6 3.4 2.9 10.7c-1 .4-1 1.2-.2 1.4l4.8 1.5 1.8 5.6c.2.6.4.7.9.7.4 0 .6-.2.9-.4l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8L22.9 4.8c.3-1.2-.4-1.8-1.3-1.4ZM9.2 13.3l9.3-5.9c.4-.3.8-.1.5.2l-7.7 7-.3 3.4-1.8-4.7Z" fill="currentColor"/></symbol>
+  <symbol id="btc" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#c8f31d"/><circle cx="50" cy="50" r="40" fill="none" stroke="#0a0a0a" stroke-opacity=".35" stroke-width="2"/><path d="M42 27v46M53 27v46" stroke="#0a0a0a" stroke-width="5" stroke-linecap="round"/><path d="M40 30h20a10 10 0 0 1 0 20H40h22a11 11 0 0 1 0 22H40" fill="none" stroke="#0a0a0a" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  <symbol id="usd" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#c8f31d"/><circle cx="50" cy="50" r="40" fill="none" stroke="#0a0a0a" stroke-opacity=".35" stroke-width="2"/><path d="M50 24v52" stroke="#0a0a0a" stroke-width="6" stroke-linecap="round"/><path d="M64 38c-3-6-9-8-15-8-8 0-14 4-14 10 0 14 30 6 30 21 0 6-7 10-15 10-7 0-13-3-16-9" fill="none" stroke="#0a0a0a" stroke-width="7" stroke-linecap="round"/></symbol>
+  <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c2.600 2.600 4 5.600 4 9s-1.400 6.400-4 9c-2.600-2.600-4-5.600-4-9s1.400-6.400 4-9Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="chk" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 12.500l3 3 5-6" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="layers" viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5-9-5ZM3 12l9 5 9-5M3 16l9 5 9-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  <symbol id="cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h2M12 14h2M8 17.500h2M12 17.500h2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+</svg>
+
+<div id="page" inert>
+  <header class="nav">
+    <div class="wrap nav-in">
+      <div class="brand" aria-label="Onda x Cisco x Trade&amp;me">
+        <span class="onda"><img src="data:image/jpeg;base64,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" alt="Onda" width="44" height="44"></span>
+        <span class="x" aria-hidden="true">&times;</span>
+        <span class="sonny">CISCO</span>
+        <span class="x" aria-hidden="true">&times;</span>
+        <a class="obs" href="https://www.tiktok.com/@trademe075" target="_blank" rel="noopener">TRADE&amp;ME</a>
+      </div>
+      <div class="nav-r">
+        <a class="btn btn-lime" href="https://t.me/Cccc1998" data-chloe target="_blank" rel="noopener"><svg><use href="#tg"/></svg><span data-i18n="msg">Message Chloe</span></a>
+        <div class="lang" id="lang">
+          <button class="lang-btn" id="langBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu" aria-label="Language">
+            <svg aria-hidden="true"><use href="#globe"/></svg><span id="langCode">EN</span>
+          </button>
+          <ul class="lang-menu" id="langMenu" hidden>
+            <li><button type="button" data-lang="en" lang="en">English</button></li>
+            <li><button type="button" data-lang="ar" lang="ar">العربية</button></li>
+            <li><button type="button" data-lang="es" lang="es">Español</button></li>
+            <li><button type="button" data-lang="fr" lang="fr">Français</button></li>
+            <li><button type="button" data-lang="pt" lang="pt">Português</button></li>
+            <li><button type="button" data-lang="tr" lang="tr">Türkçe</button></li>
+            <li><button type="button" data-lang="ru" lang="ru">Русский</button></li>
+            <li><button type="button" data-lang="vi" lang="vi">Tiếng Việt</button></li>
+            <li><button type="button" data-lang="pl" lang="pl">Polski</button></li>
+            <li><button type="button" data-lang="ja" lang="ja">日本語</button></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="strip" aria-hidden="true"><div class="strip-track" id="strip"></div></div>
+
+  <main>
+    <div class="hero-sec">
+      <canvas class="hero-bg" id="bg" aria-hidden="true"></canvas>
+      <div class="wrap hero">
+        <svg class="coin c1" aria-hidden="true"><use href="#btc"/></svg>
+        <svg class="coin c2" aria-hidden="true"><use href="#usd"/></svg>
+        <p class="eyebrow" data-i18n="groups">Communities</p>
+        <h1 data-i18n="h1">Choose your community</h1>
+        <p class="sub" data-i18n="sub1">Every community is joined through Chloe on Telegram. Tell her which one you want.</p>
+
+        <div class="cards">
+
+          <article class="card glass" data-tier="bronze">
+            <h3 data-i18n="fan">Fan Community</h3>
+            <hr class="rule">
+            <ul>
+              <li data-i18n="fb2">Trading-related news shared daily</li>
+              <li data-i18n="fb3">Market analysis shared daily</li>
+            </ul>
+            <a class="btn btn-lime btn-block" href="https://t.me/Cccc1998" data-chloe target="_blank" rel="noopener"><svg><use href="#tg"/></svg><span data-i18n="msg">Message Chloe</span></a>
+          </article>
+
+          <article class="card glass" data-tier="silver">
+            <h3 data-i18n="sig">Trading Signal Community</h3>
+            <hr class="rule">
+            <ul>
+              <li data-i18n="fb2">Trading-related news shared daily</li>
+              <li data-i18n="mkO">Market analysis shared daily from Onda</li>
+              <li data-i18n="sig1">Live trading signals and tips from Onda</li>
+            </ul>
+            <a class="btn btn-lime btn-block" href="https://t.me/Cccc1998" data-chloe target="_blank" rel="noopener"><svg><use href="#tg"/></svg><span data-i18n="msg">Message Chloe</span></a>
+          </article>
+
+          <article class="card glass" data-tier="gold">
+            <h3 data-i18n="vip">VIP Community</h3>
+            <hr class="rule">
+            <ul>
+              <li data-i18n="fb2">Trading-related news shared daily</li>
+              <li data-i18n="mkS">Market analysis shared daily from Cisco</li>
+              <li data-i18n="vipS">Cisco's personalized trading signals shared live</li>
+              <li data-i18n="vip2">Professional trading courses</li>
+              <li data-i18n="vip3">Cisco joins the community discussions directly</li>
+            </ul>
+            <a class="btn btn-lime btn-block" href="https://t.me/Cccc1998" data-chloe target="_blank" rel="noopener"><svg><use href="#tg"/></svg><span data-i18n="msg">Message Chloe</span></a>
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <section class="block wrap" aria-labelledby="how-title">
+      <h2 id="how-title" data-i18n="howh">How to join</h2>
+      <p class="sub" data-i18n="howsub">It takes one message to start.</p>
+      <div class="steps">
+        <div class="step glass"><div class="num">1</div><div><h3 data-i18n="msg">Message Chloe</h3><p data-i18n="s1p">Tell her which community you want to join.</p></div></div>
+        <div class="step glass"><div class="num">2</div><div><h3 data-i18n="s2h">Register on BITUNIX</h3><p data-i18n="s2p">Needed for both the Trading Signal Community and the VIP Community.</p></div></div>
+        <div class="step glass"><div class="num">3</div><div><h3 data-i18n="s3h">Make your deposit</h3><p data-i18n="s3p">Any amount for Signals. More than 500 USDT for VIP.</p></div></div>
+      </div>
+    </section>
+
+
+    <section class="block wrap" aria-labelledby="inside">
+      <h2 id="inside" data-i18n="tradeh">Trade with Cisco, every day</h2>
+      <p class="sub"></p>
+      <div class="features">
+        <div class="feature glass">
+          <svg viewBox="0 0 44 44" fill="none" stroke="#c8f31d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 6v32M22 3v30M33 10v31"/><rect x="7.500" y="14" width="7" height="12" rx="1.500"/><rect x="18.500" y="10" width="7" height="14" rx="1.500"/><rect x="29.500" y="18" width="7" height="13" rx="1.500"/></svg>
+          <h3 data-i18n="f2h">Live trading signals</h3>
+          <p data-i18n="f2p">Follow live trading signals from Cisco in the Trading Signal Community.</p>
+        </div>
+        <div class="feature glass">
+          <svg viewBox="0 0 44 44" fill="none" stroke="#c8f31d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="22" cy="11" rx="12" ry="5"/><path d="M10 11v7c0 2.800 5.400 5 12 5s12-2.200 12-5v-7M10 18v7c0 2.800 5.400 5 12 5s12-2.200 12-5v-7M10 25v7c0 2.800 5.400 5 12 5s12-2.200 12-5v-7"/></svg>
+          <h3 data-i18n="f3h">VIP education</h3>
+          <p data-i18n="f3p">Daily analysis of Cisco's signals, professional trading courses and Cisco in the discussions.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap" style="padding-bottom: 24px">
+      <div class="final glass">
+        <div class="avatar" aria-hidden="true">C</div>
+        <h2 data-i18n="chath">Chat with Chloe</h2>
+        <p data-i18n="chatp">Chloe is the community manager of Cisco's Trading Community. Send her a message on Telegram to join.</p>
+        <a class="btn btn-lime btn-lg" href="https://t.me/Cccc1998" data-chloe target="_blank" rel="noopener"><svg><use href="#tg"/></svg><span data-i18n="msgnow">Message Chloe now</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <div class="warn glass">
+      <img class="sonny-pic" src="data:image/jpeg;base64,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" width="200" height="200" alt="Cisco">
+      <p data-i18n-html="disc"><b>Disclaimer:</b> Be careful of the scam accounts, we never DM first or follow or ask for money. Double check you click this link through <a href="https://www.tiktok.com/@trademe075" target="_blank" rel="noopener">Trade&amp;me</a>.</p>
+    </div>
+    <p class="fine" data-i18n="fine">Trading involves risk. Content is for educational purposes only and is not financial advice. &copy; Cisco's Trading Community</p>
+  </footer>
+</div>
+
+<div class="dock" id="dock" inert>
+  <a class="btn btn-lime btn-block" href="https://t.me/Cccc1998" data-chloe target="_blank" rel="noopener"><svg><use href="#tg"/></svg><span data-i18n="msgtg">Message Chloe on Telegram</span></a>
+</div>
+
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title" aria-describedby="gate-text">
+  <div class="gate-card glass">
+    <div class="chips" role="group" aria-label="Language">
+      <button class="chip" type="button" data-lang="en" lang="en">English</button>
+      <button class="chip" type="button" data-lang="ar" lang="ar">العربية</button>
+      <button class="chip" type="button" data-lang="es" lang="es">Español</button>
+      <button class="chip" type="button" data-lang="fr" lang="fr">Français</button>
+      <button class="chip" type="button" data-lang="pt" lang="pt">Português</button>
+      <button class="chip" type="button" data-lang="tr" lang="tr">Türkçe</button>
+      <button class="chip" type="button" data-lang="ru" lang="ru">Русский</button>
+      <button class="chip" type="button" data-lang="vi" lang="vi">Tiếng Việt</button>
+      <button class="chip" type="button" data-lang="pl" lang="pl">Polski</button>
+      <button class="chip" type="button" data-lang="ja" lang="ja">日本語</button>
+    </div>
+    <img class="sonny-pic" src="data:image/jpeg;base64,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" width="200" height="200" alt="Cisco">
+    <h2 id="gate-title" data-i18n="gateh">Disclaimer</h2>
+    <p id="gate-text" data-i18n-html="gatep">Be careful of the scam accounts, we never DM first or follow or ask for money. Double check you click this link through <a href="https://www.tiktok.com/@trademe075" target="_blank" rel="noopener">Trade&amp;me</a>.</p>
+    <button class="btn btn-lime btn-block" id="gate-ok" type="button" data-i18n="ok">I understand</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  /* the two Chloe accounts: every click picks one at random */
+  var CHLOES = ["Cccc1998", "Chloe00488"];
+  function pick() { return "https://t.me/" + CHLOES[Math.floor(Math.random() * CHLOES.length)]; }
+  document.querySelectorAll("[data-chloe]").forEach(function (a) {
+    a.href = pick();
+    ["pointerdown", "click", "auxclick"].forEach(function (ev) {
+      a.addEventListener(ev, function () { a.href = pick(); });
+    });
+  });
+
+  /* disclaimer pop-up */
+  var gate = document.getElementById("gate"), ok = document.getElementById("gate-ok");
+  var page = document.getElementById("page"), dock = document.getElementById("dock");
+  ok.focus();
+  ok.addEventListener("click", function () {
+    document.body.classList.remove("locked");
+    page.removeAttribute("inert"); dock.removeAttribute("inert");
+    gate.classList.add("out");
+    setTimeout(function () { gate.style.display = "none"; }, 300);
+    window.scrollTo(0, 0);
+  });
+
+  /* ticker strip, words only */
+  function buildStrip(code) {
+    var words = (T[code] && T[code].tick) || T.en.tick, s = "";
+    for (var i = 0; i < 4; i++) words.forEach(function (w) { s += "<span><i>▮</i>" + w.toLocaleUpperCase(code) + "</span>"; });
+    document.getElementById("strip").innerHTML = s;
+  }
+
+  /* language: every translatable element carries data-i18n (text) or data-i18n-html (text with a link or bold) */
+  var OBS = '<a href="https://www.tiktok.com/@trademe075" target="_blank" rel="noopener">Trade&amp;me</a>';
+  var T = {"en": {"disc": "<b>Disclaimer:</b> Be careful of the scam accounts, we never DM first or follow or ask for money. Double check you click this link through {obs}.", "maxb": "Maximum bonus: <b class=\"hl\">200 USDT</b> <small>(calculated on up to 2,000 USDT qualifying deposit)</small>", "tick": ["Daily news", "Market analysis", "Live signals", "VIP courses", "BITUNIX"]}, "ar": {"msg": "راسل Chloe", "msgnow": "راسل Chloe الآن", "msgtg": "راسل Chloe على تيليجرام", "groups": "المجتمعات", "h1": "اختر مجتمعك", "sub1": "الانضمام إلى كل مجتمع يتم عبر Chloe على تيليجرام. أخبرها بالمجتمع الذي تريده.", "nocost": "بدون أي تكلفة", "fan": "مجتمع المتابعين", "fan1": "أخبار تداول يومية وتحليل Cisco للسوق", "fan2": "مفتوح للجميع", "fan3": "لا حاجة لإيداع", "less500": "أقل من 500$", "dep": "إيداع", "sig": "مجتمع إشارات التداول", "sig1": "إشارات تداول مباشرة ونصائح من Onda", "sig2": "انضم بتسجيل حساب BITUNIX وإجراء إيداع", "sig3": "نقبل أي مبلغ، حتى أقل من 500 USDT", "vip": "مجتمع VIP", "vip1": "تحليل يومي لإشارات تداول Cisco", "vip2": "دورات تداول احترافية", "vip3": "ينضم Cisco مباشرة إلى نقاشات المجتمع", "vip4": "انضم بتسجيل حساب BITUNIX وإيداع أكثر من 500 USDT", "howh": "كيف تنضم", "howsub": "تحتاج رسالة واحدة فقط للبدء.", "s1p": "أخبرها بالمجتمع الذي تريد الانضمام إليه.", "s2h": "سجّل في BITUNIX", "s2p": "مطلوب لمجتمع الإشارات ومجتمع VIP.", "s3h": "قم بإيداعك", "s3p": "أي مبلغ للإشارات. أكثر من 500 USDT لمجتمع VIP.", "event": "الحدث", "bonush": "مكافآت الانضمام", "onlyh": "فقط عبر Chloe.", "onlyp": "تحصل على هذه المزايا فقط عندما تراسل Chloe وتنضم عبر الرابط الذي ترسله لك.", "newuser": "مستخدم جديد", "nur": "مكافأة المستخدم الجديد", "voucher": "قسيمة", "r1": "سجّل", "r2": "أكمل التحقق KYC", "r3": "اربط رقم هاتفك", "r4": "انضم إلى مجتمع Bitunix", "usage": "نسبة الاستخدام", "days7": "7 أيام", "valid": "صالحة لمدة", "note1": "تطبق الشروط والأحكام. المكافآت تخضع لشروط الأهلية وقواعد المنصة.", "commexcl": "حصري للمجتمع", "fnd": "مكافأة أول إيداع صافٍ", "upto": "حتى", "bonus": "مكافأة", "fnd_small": "أول إيداع صافٍ", "b5": "مكافأة 5%", "b10": "مكافأة 10%", "maxb": "الحد الأقصى للمكافأة: <b class=\"hl\">200 USDT</b> <small>(تُحسب على إيداع مؤهل يصل إلى 2,000 USDT)</small>", "onlyfirst": "تنطبق على إيداعك الأول فقط", "bonususage": "نسبة استخدام المكافأة", "note2": "عرض ترويجي للمجتمع. تطبق شروط الأهلية والأحكام. المكافأة غير قابلة للسحب مباشرة. التداول ينطوي على مخاطر.", "tradeh": "تداول مع Cisco كل يوم", "f1h": "أخبار السوق اليومية", "f1p": "أخبار التداول وتحليل السوق كل يوم، مجانًا للجميع في مجتمع المتابعين.", "f2h": "إشارات تداول مباشرة", "f2p": "تابع إشارات التداول المباشرة من Cisco في مجتمع إشارات التداول.", "f3h": "تعليم VIP", "f3p": "تحليل يومي لإشارات Cisco ودورات تداول احترافية وحضور Cisco في النقاشات.", "chath": "تحدث مع Chloe", "chatp": "Chloe هي مديرة مجتمع Cisco للتداول. أرسل لها رسالة على تيليجرام للانضمام.", "disc": "<b>تنبيه:</b> احذر من الحسابات الاحتيالية، نحن لا نراسلك أولًا ولا نتابعك ولا نطلب منك المال. تأكد من أنك تضغط على هذا الرابط عبر {obs}.", "fine": "التداول ينطوي على مخاطر. المحتوى لأغراض تعليمية فقط وليس نصيحة مالية. © مجتمع Cisco للتداول", "gateh": "تنبيه", "ok": "أفهم ذلك", "tick": ["أخبار يومية", "تحليل السوق", "إشارات مباشرة", "دورات VIP", "BITUNIX"], "fanp": "لدينا مجتمع للمعجبين بـ Cisco، حيث تتم مشاركة الأخبار المتعلقة بالتداول وتحليلات السوق يوميًا. الجميع مرحّب بهم للانضمام.", "fb1": "مجتمع للمعجبين بـ Cisco", "fb2": "أخبار متعلقة بالتداول تُشارك يوميًا", "fb3": "تحليلات السوق تُشارك يوميًا", "fb4": "الجميع مرحّب بهم للانضمام", "mkO": "تحليلات السوق من Onda تُشارك يوميًا", "mkS": "تحليلات السوق من Cisco تُشارك يوميًا", "vipS": "إشارات تداول مخصصة من Cisco تُشارك مباشرة", "tb": "برونزي", "ts": "فضي", "tg": "ذهبي"}, "es": {"msg": "Escribe a Chloe", "msgnow": "Escribe a Chloe ahora", "msgtg": "Escribe a Chloe por Telegram", "groups": "Comunidades", "h1": "Elige tu comunidad", "sub1": "Se entra a cada comunidad a través de Chloe en Telegram. Dile cuál quieres.", "nocost": "Totalmente gratis", "fan": "Comunidad de fans", "fan1": "Noticias diarias de trading y análisis de mercado de Cisco", "fan2": "Abierta a todos", "fan3": "No necesitas depositar", "less500": "Menos de $500", "dep": "Depósito", "sig": "Comunidad de señales de trading", "sig1": "Señales de trading en vivo y consejos de Onda", "sig2": "Únete registrando una cuenta BITUNIX y haciendo un depósito", "sig3": "Aceptamos cualquier monto, incluso menos de 500 USDT", "vip": "Comunidad VIP", "vip1": "Análisis diario de las señales de trading de Cisco", "vip2": "Cursos profesionales de trading", "vip3": "Cisco participa directamente en las conversaciones de la comunidad", "vip4": "Únete registrando una cuenta BITUNIX y depositando más de 500 USDT", "howh": "Cómo unirte", "howsub": "Solo hace falta un mensaje para empezar.", "s1p": "Dile a qué comunidad quieres unirte.", "s2h": "Regístrate en BITUNIX", "s2p": "Necesario para la comunidad de señales y la comunidad VIP.", "s3h": "Haz tu depósito", "s3p": "Cualquier monto para Señales. Más de 500 USDT para VIP.", "event": "Evento", "bonush": "Bonos de bienvenida", "onlyh": "Solo a través de Chloe.", "onlyp": "Obtienes estos beneficios solo si escribes a Chloe y te unes mediante el enlace que ella te da.", "newuser": "Usuario nuevo", "nur": "Recompensa para nuevos usuarios", "voucher": "CUPÓN", "r1": "Regístrate", "r2": "Completa el KYC", "r3": "Vincula tu número de móvil", "r4": "Únete a la comunidad de Bitunix", "usage": "Ratio de uso", "days7": "7 días", "valid": "Válido por", "note1": "Se aplican términos y condiciones. Las recompensas están sujetas a elegibilidad y a las reglas de la plataforma.", "commexcl": "Exclusivo de la comunidad", "fnd": "Bono del primer depósito neto", "upto": "Hasta", "bonus": "BONO", "fnd_small": "Primer depósito neto", "b5": "5% DE BONO", "b10": "10% DE BONO", "maxb": "Bono máximo: <b class=\"hl\">200 USDT</b> <small>(calculado sobre un depósito válido de hasta 2,000 USDT)</small>", "onlyfirst": "Solo se aplica a tu primer depósito", "bonususage": "Ratio de uso del bono", "note2": "Promoción de la comunidad. Se aplican requisitos y términos. El bono no se puede retirar directamente. Operar implica riesgo.", "tradeh": "Opera con Cisco, todos los días", "f1h": "Noticias diarias del mercado", "f1p": "Noticias de trading y análisis de mercado cada día, gratis para todos en la Comunidad de fans.", "f2h": "Señales de trading en vivo", "f2p": "Sigue las señales de trading en vivo de Cisco en la Comunidad de señales de trading.", "f3h": "Formación VIP", "f3p": "Análisis diario de las señales de Cisco, cursos profesionales de trading y Cisco en las conversaciones.", "chath": "Habla con Chloe", "chatp": "Chloe es la community manager de la Comunidad de Trading de Cisco. Envíale un mensaje por Telegram para unirte.", "disc": "<b>Aviso:</b> Cuidado con las cuentas falsas: nunca escribimos primero, ni seguimos, ni pedimos dinero. Verifica que entras a este enlace a través de {obs}.", "fine": "Operar implica riesgo. El contenido es solo educativo y no es asesoramiento financiero. © Comunidad de Trading de Cisco", "gateh": "Aviso", "ok": "Entendido", "tick": ["Noticias diarias", "Análisis de mercado", "Señales en vivo", "Cursos VIP", "BITUNIX"], "fanp": "Tenemos una comunidad de fans de Cisco, donde cada día se comparten noticias relacionadas con el trading y análisis de mercado. Todos son bienvenidos.", "fb1": "Una comunidad de fans de Cisco", "fb2": "Noticias relacionadas con el trading, cada día", "fb3": "Análisis de mercado, cada día", "fb4": "Todos son bienvenidos", "mkO": "Análisis de mercado compartido cada día por Onda", "mkS": "Análisis de mercado compartido cada día por Cisco", "vipS": "Señales de trading personalizadas de Cisco, compartidas en vivo", "tb": "Bronce", "ts": "Plata", "tg": "Oro"}, "fr": {"msg": "Écrire à Chloe", "msgnow": "Écrire à Chloe maintenant", "msgtg": "Écrire à Chloe sur Telegram", "groups": "Communautés", "h1": "Choisissez votre communauté", "sub1": "Chaque communauté se rejoint via Chloe sur Telegram. Dites-lui laquelle vous voulez.", "nocost": "Totalement gratuit", "fan": "Communauté de fans", "fan1": "Actus trading quotidiennes et analyse de marché de Cisco", "fan2": "Ouvert à tous", "fan3": "Aucun dépôt requis", "less500": "Moins de 500 $", "dep": "Dépôt", "sig": "Communauté de signaux de trading", "sig1": "Signaux de trading en direct et conseils d'Onda", "sig2": "Rejoignez en créant un compte BITUNIX et en effectuant un dépôt", "sig3": "Tous les montants acceptés, même moins de 500 USDT", "vip": "Communauté VIP", "vip1": "Analyse quotidienne des signaux de trading de Cisco", "vip2": "Formations de trading professionnelles", "vip3": "Cisco participe directement aux discussions de la communauté", "vip4": "Rejoignez en créant un compte BITUNIX et en déposant plus de 500 USDT", "howh": "Comment rejoindre", "howsub": "Un seul message suffit pour commencer.", "s1p": "Dites-lui quelle communauté vous voulez rejoindre.", "s2h": "Inscrivez-vous sur BITUNIX", "s2p": "Nécessaire pour la communauté de signaux et la communauté VIP.", "s3h": "Faites votre dépôt", "s3p": "N'importe quel montant pour les signaux. Plus de 500 USDT pour le VIP.", "event": "Événement", "bonush": "Bonus de bienvenue", "onlyh": "Uniquement via Chloe.", "onlyp": "Vous n'obtenez ces avantages que si vous écrivez à Chloe et rejoignez via le lien qu'elle vous envoie.", "newuser": "Nouvel utilisateur", "nur": "Récompense nouvel utilisateur", "voucher": "BON", "r1": "Inscrivez-vous", "r2": "Complétez le KYC", "r3": "Liez votre numéro de mobile", "r4": "Rejoignez la communauté Bitunix", "usage": "Taux d'utilisation", "days7": "7 jours", "valid": "Valable", "note1": "Conditions générales applicables. Les récompenses sont soumises à l'éligibilité et aux règles de la plateforme.", "commexcl": "Exclusivité communauté", "fnd": "Bonus du premier dépôt net", "upto": "Jusqu'à", "bonus": "BONUS", "fnd_small": "Premier dépôt net", "b5": "5 % DE BONUS", "b10": "10 % DE BONUS", "maxb": "Bonus maximum : <b class=\"hl\">200 USDT</b> <small>(calculé sur un dépôt éligible jusqu'à 2 000 USDT)</small>", "onlyfirst": "S'applique uniquement à votre premier dépôt", "bonususage": "Taux d'utilisation du bonus", "note2": "Promotion de la communauté. Éligibilité et conditions applicables. Le bonus n'est pas directement retirable. Le trading comporte des risques.", "tradeh": "Tradez avec Cisco, chaque jour", "f1h": "Actus quotidiennes du marché", "f1p": "Actualités trading et analyse de marché chaque jour, gratuit pour tous dans la communauté de fans.", "f2h": "Signaux de trading en direct", "f2p": "Suivez les signaux de trading en direct de Cisco dans la communauté de signaux de trading.", "f3h": "Formation VIP", "f3p": "Analyse quotidienne des signaux de Cisco, formations de trading professionnelles et Cisco dans les discussions.", "chath": "Discutez avec Chloe", "chatp": "Chloe est la community manager de la communauté de trading de Cisco. Écrivez-lui sur Telegram pour rejoindre.", "disc": "<b>Avertissement :</b> Méfiez-vous des faux comptes : nous n'écrivons jamais en premier, ne vous suivons pas et ne demandons jamais d'argent. Vérifiez que vous cliquez sur ce lien via {obs}.", "fine": "Le trading comporte des risques. Le contenu est uniquement éducatif et ne constitue pas un conseil financier. © Communauté de trading de Cisco", "gateh": "Avertissement", "ok": "J'ai compris", "tick": ["Actus quotidiennes", "Analyse de marché", "Signaux en direct", "Formations VIP", "BITUNIX"], "fanp": "Nous avons une communauté de fans pour Cisco, où l'actualité du trading et l'analyse du marché sont partagées chaque jour. Tout le monde est le bienvenu.", "fb1": "Une communauté de fans pour Cisco", "fb2": "Actualité du trading partagée chaque jour", "fb3": "Analyse du marché partagée chaque jour", "fb4": "Tout le monde est le bienvenu", "mkO": "Analyse du marché d'Onda partagée chaque jour", "mkS": "Analyse du marché de Cisco partagée chaque jour", "vipS": "Signaux de trading personnalisés de Cisco, partagés en direct", "tb": "Bronze", "ts": "Argent", "tg": "Or"}, "pt": {"msg": "Fale com a Chloe", "msgnow": "Fale com a Chloe agora", "msgtg": "Fale com a Chloe no Telegram", "groups": "Comunidades", "h1": "Escolha sua comunidade", "sub1": "Cada comunidade é acessada pela Chloe no Telegram. Diga a ela qual você quer.", "nocost": "Totalmente grátis", "fan": "Comunidade de Fãs", "fan1": "Notícias diárias de trading e análise de mercado do Cisco", "fan2": "Aberta a todos", "fan3": "Sem necessidade de depósito", "less500": "Menos de $500", "dep": "Depósito", "sig": "Comunidade de Sinais de Trading", "sig1": "Sinais de trading ao vivo e dicas da Onda", "sig2": "Entre criando uma conta BITUNIX e fazendo um depósito", "sig3": "Qualquer valor é aceito, até menos de 500 USDT", "vip": "Comunidade VIP", "vip1": "Análise diária dos sinais de trading do Cisco", "vip2": "Cursos profissionais de trading", "vip3": "O Cisco participa diretamente das conversas da comunidade", "vip4": "Entre criando uma conta BITUNIX e depositando mais de 500 USDT", "howh": "Como entrar", "howsub": "Basta uma mensagem para começar.", "s1p": "Diga a ela em qual comunidade você quer entrar.", "s2h": "Cadastre-se na BITUNIX", "s2p": "Necessário para a Comunidade de Sinais e a Comunidade VIP.", "s3h": "Faça seu depósito", "s3p": "Qualquer valor para Sinais. Mais de 500 USDT para o VIP.", "event": "Evento", "bonush": "Bônus de entrada", "onlyh": "Somente pela Chloe.", "onlyp": "Você só recebe esses benefícios se falar com a Chloe e entrar pelo link que ela enviar.", "newuser": "Novo usuário", "nur": "Recompensa para novos usuários", "voucher": "VOUCHER", "r1": "Cadastre-se", "r2": "Conclua o KYC", "r3": "Vincule seu número de celular", "r4": "Entre na comunidade Bitunix", "usage": "Taxa de uso", "days7": "7 dias", "valid": "Válido por", "note1": "Aplicam-se termos e condições. As recompensas dependem de elegibilidade e das regras da plataforma.", "commexcl": "Exclusivo da comunidade", "fnd": "Bônus do primeiro depósito líquido", "upto": "Até", "bonus": "BÔNUS", "fnd_small": "Primeiro depósito líquido", "b5": "5% DE BÔNUS", "b10": "10% DE BÔNUS", "maxb": "Bônus máximo: <b class=\"hl\">200 USDT</b> <small>(calculado sobre um depósito qualificado de até 2.000 USDT)</small>", "onlyfirst": "Vale apenas para o seu primeiro depósito", "bonususage": "Taxa de uso do bônus", "note2": "Promoção da comunidade. Aplicam-se elegibilidade e termos. O bônus não pode ser sacado diretamente. Trading envolve risco.", "tradeh": "Opere com o Cisco, todos os dias", "f1h": "Notícias diárias do mercado", "f1p": "Notícias de trading e análise de mercado todos os dias, grátis para todos na Comunidade de Fãs.", "f2h": "Sinais de trading ao vivo", "f2p": "Acompanhe os sinais de trading ao vivo do Cisco na Comunidade de Sinais de Trading.", "f3h": "Educação VIP", "f3p": "Análise diária dos sinais do Cisco, cursos profissionais de trading e o Cisco nas conversas.", "chath": "Fale com a Chloe", "chatp": "A Chloe é a gerente da comunidade de trading do Cisco. Envie uma mensagem para ela no Telegram para entrar.", "disc": "<b>Aviso:</b> Cuidado com contas falsas: nós nunca chamamos primeiro, nem seguimos, nem pedimos dinheiro. Confira se você clica neste link por meio do {obs}.", "fine": "Trading envolve risco. O conteúdo é apenas educacional e não é aconselhamento financeiro. © Comunidade de Trading do Cisco", "gateh": "Aviso", "ok": "Entendi", "tick": ["Notícias diárias", "Análise de mercado", "Sinais ao vivo", "Cursos VIP", "BITUNIX"], "fanp": "Temos uma comunidade de fãs do Cisco, onde notícias sobre trading e análises de mercado são compartilhadas diariamente. Todos são bem-vindos.", "fb1": "Uma comunidade de fãs do Cisco", "fb2": "Notícias sobre trading compartilhadas diariamente", "fb3": "Análises de mercado compartilhadas diariamente", "fb4": "Todos são bem-vindos", "mkO": "Análises de mercado da Onda compartilhadas diariamente", "mkS": "Análises de mercado do Cisco compartilhadas diariamente", "vipS": "Sinais de trading personalizados do Cisco, compartilhados ao vivo", "tb": "Bronze", "ts": "Prata", "tg": "Ouro"}, "tr": {"msg": "Chloe'ye yaz", "msgnow": "Chloe'ye şimdi yaz", "msgtg": "Chloe'ye Telegram'dan yaz", "groups": "Topluluklar", "h1": "Topluluğunu seç", "sub1": "Her topluluğa Telegram'da Chloe aracılığıyla katılınır. Hangisini istediğini ona söyle.", "nocost": "Tamamen ücretsiz", "fan": "Hayran Topluluğu", "fan1": "Günlük trading haberleri ve Cisco'nin piyasa analizi", "fan2": "Herkese açık", "fan3": "Para yatırmak gerekmez", "less500": "500$'dan az", "dep": "Yatırım", "sig": "Trading Sinyal Topluluğu", "sig1": "Onda'dan canlı trading sinyalleri ve ipuçları", "sig2": "BITUNIX hesabı açıp para yatırarak katıl", "sig3": "Her tutar kabul edilir, 500 USDT'nin altı bile", "vip": "VIP Topluluğu", "vip1": "Cisco'nin trading sinyallerinin günlük analizi", "vip2": "Profesyonel trading eğitimleri", "vip3": "Cisco topluluk sohbetlerine doğrudan katılır", "vip4": "BITUNIX hesabı açıp 500 USDT'den fazla yatırarak katıl", "howh": "Nasıl katılırsın", "howsub": "Başlamak için tek bir mesaj yeterli.", "s1p": "Hangi topluluğa katılmak istediğini ona söyle.", "s2h": "BITUNIX'e kaydol", "s2p": "Sinyal Topluluğu ve VIP Topluluğu için gereklidir.", "s3h": "Yatırımını yap", "s3p": "Sinyaller için herhangi bir tutar. VIP için 500 USDT'den fazla.", "event": "Etkinlik", "bonush": "Katılım bonusları", "onlyh": "Yalnızca Chloe üzerinden.", "onlyp": "Bu avantajları yalnızca Chloe'ye yazıp onun verdiği bağlantıyla katılırsan alırsın.", "newuser": "Yeni kullanıcı", "nur": "Yeni Kullanıcı Ödülü", "voucher": "KUPON", "r1": "Kaydol", "r2": "KYC'yi tamamla", "r3": "Cep telefonu numaranı bağla", "r4": "Bitunix Topluluğuna katıl", "usage": "Kullanım oranı", "days7": "7 gün", "valid": "Geçerlilik", "note1": "Şartlar ve koşullar geçerlidir. Ödüller uygunluk ve platform kurallarına tabidir.", "commexcl": "Topluluğa özel", "fnd": "İlk Net Yatırım Bonusu", "upto": "En fazla", "bonus": "BONUS", "fnd_small": "İlk net yatırım", "b5": "%5 BONUS", "b10": "%10 BONUS", "maxb": "Maksimum bonus: <b class=\"hl\">200 USDT</b> <small>(2.000 USDT'ye kadar uygun yatırım üzerinden hesaplanır)</small>", "onlyfirst": "Yalnızca ilk yatırımın için geçerlidir", "bonususage": "Bonus kullanım oranı", "note2": "Topluluk promosyonu. Uygunluk ve şartlar geçerlidir. Bonus doğrudan çekilemez. Trading risk içerir.", "tradeh": "Her gün Cisco ile trade yap", "f1h": "Günlük piyasa haberleri", "f1p": "Her gün trading haberleri ve piyasa analizi, Hayran Topluluğunda herkese ücretsiz.", "f2h": "Canlı trading sinyalleri", "f2p": "Cisco'nin canlı trading sinyallerini Trading Sinyal Topluluğunda takip et.", "f3h": "VIP eğitim", "f3p": "Cisco'nin sinyallerinin günlük analizi, profesyonel trading eğitimleri ve sohbetlerde Cisco.", "chath": "Chloe ile sohbet et", "chatp": "Chloe, Cisco'nin Trading Topluluğunun topluluk yöneticisidir. Katılmak için ona Telegram'dan mesaj gönder.", "disc": "<b>Uyarı:</b> Sahte hesaplara dikkat et; asla ilk biz yazmayız, takip etmeyiz ve para istemeyiz. Bu bağlantıya {obs} üzerinden tıkladığından emin ol.", "fine": "Trading risk içerir. İçerik yalnızca eğitim amaçlıdır ve finansal tavsiye değildir. © Cisco'nin Trading Topluluğu", "gateh": "Uyarı", "ok": "Anladım", "tick": ["Günlük haberler", "Piyasa analizi", "Canlı sinyaller", "VIP eğitim", "BITUNIX"], "fanp": "Cisco için bir hayran topluluğumuz var; burada trading ile ilgili haberler ve piyasa analizleri her gün paylaşılıyor. Herkes katılabilir.", "fb1": "Cisco için bir hayran topluluğu", "fb2": "Trading ile ilgili haberler her gün paylaşılır", "fb3": "Piyasa analizleri her gün paylaşılır", "fb4": "Herkes katılabilir", "mkO": "Onda'dan her gün paylaşılan piyasa analizleri", "mkS": "Cisco'den her gün paylaşılan piyasa analizleri", "vipS": "Cisco'nin kişiye özel trading sinyalleri canlı olarak paylaşılır", "tb": "Bronz", "ts": "Gümüş", "tg": "Altın"}, "ru": {"msg": "Написать Chloe", "msgnow": "Написать Chloe сейчас", "msgtg": "Написать Chloe в Telegram", "groups": "Сообщества", "h1": "Выберите своё сообщество", "sub1": "В каждое сообщество попадают через Chloe в Telegram. Скажите ей, какое вам нужно.", "nocost": "Совершенно бесплатно", "fan": "Сообщество фанатов", "fan1": "Ежедневные новости трейдинга и рыночный анализ от Cisco", "fan2": "Открыто для всех", "fan3": "Депозит не нужен", "less500": "Меньше $500", "dep": "Депозит", "sig": "Сообщество торговых сигналов", "sig1": "Торговые сигналы в реальном времени и советы от Onda", "sig2": "Вступайте: зарегистрируйте аккаунт BITUNIX и внесите депозит", "sig3": "Принимается любая сумма, даже меньше 500 USDT", "vip": "VIP-сообщество", "vip1": "Ежедневный разбор торговых сигналов Cisco", "vip2": "Профессиональные курсы по трейдингу", "vip3": "Cisco лично участвует в обсуждениях сообщества", "vip4": "Вступайте: зарегистрируйте аккаунт BITUNIX и внесите больше 500 USDT", "howh": "Как вступить", "howsub": "Чтобы начать, достаточно одного сообщения.", "s1p": "Скажите ей, в какое сообщество хотите вступить.", "s2h": "Зарегистрируйтесь на BITUNIX", "s2p": "Нужно для сообщества сигналов и VIP-сообщества.", "s3h": "Внесите депозит", "s3p": "Любая сумма для сигналов. Больше 500 USDT для VIP.", "event": "Акция", "bonush": "Бонусы за вступление", "onlyh": "Только через Chloe.", "onlyp": "Эти бонусы вы получите, только если напишете Chloe и вступите по ссылке, которую она вам пришлёт.", "newuser": "Новый пользователь", "nur": "Награда новому пользователю", "voucher": "ВАУЧЕР", "r1": "Зарегистрируйтесь", "r2": "Пройдите KYC", "r3": "Привяжите номер телефона", "r4": "Вступите в сообщество Bitunix", "usage": "Доля использования", "days7": "7 дней", "valid": "Действует", "note1": "Действуют условия и положения. Награды зависят от соответствия требованиям и правил платформы.", "commexcl": "Только для сообщества", "fnd": "Бонус за первый чистый депозит", "upto": "До", "bonus": "БОНУС", "fnd_small": "Первый чистый депозит", "b5": "БОНУС 5%", "b10": "БОНУС 10%", "maxb": "Максимальный бонус: <b class=\"hl\">200 USDT</b> <small>(рассчитывается с депозита до 2 000 USDT)</small>", "onlyfirst": "Действует только на первый депозит", "bonususage": "Доля использования бонуса", "note2": "Промоакция сообщества. Действуют условия и требования. Бонус нельзя вывести напрямую. Трейдинг связан с риском.", "tradeh": "Торгуйте с Cisco каждый день", "f1h": "Ежедневные новости рынка", "f1p": "Новости трейдинга и рыночный анализ каждый день, бесплатно для всех в сообществе фанатов.", "f2h": "Торговые сигналы в реальном времени", "f2p": "Следите за торговыми сигналами Cisco в сообществе торговых сигналов.", "f3h": "VIP-обучение", "f3p": "Ежедневный разбор сигналов Cisco, профессиональные курсы по трейдингу и Cisco в обсуждениях.", "chath": "Напишите Chloe", "chatp": "Chloe — комьюнити-менеджер торгового сообщества Cisco. Напишите ей в Telegram, чтобы вступить.", "disc": "<b>Предупреждение:</b> Остерегайтесь мошеннических аккаунтов: мы никогда не пишем первыми, не подписываемся и не просим деньги. Убедитесь, что вы переходите по этой ссылке через {obs}.", "fine": "Трейдинг связан с риском. Материалы носят образовательный характер и не являются финансовой рекомендацией. © Торговое сообщество Cisco", "gateh": "Предупреждение", "ok": "Понятно", "tick": ["Новости дня", "Анализ рынка", "Сигналы онлайн", "VIP-курсы", "BITUNIX"], "fanp": "У нас есть сообщество фанатов Cisco, где каждый день публикуются новости о трейдинге и анализ рынка. Присоединиться может каждый.", "fb1": "Сообщество фанатов Cisco", "fb2": "Новости о трейдинге каждый день", "fb3": "Анализ рынка каждый день", "fb4": "Присоединиться может каждый", "mkO": "Анализ рынка от Onda каждый день", "mkS": "Анализ рынка от Cisco каждый день", "vipS": "Персональные торговые сигналы Cisco в реальном времени", "tb": "Бронза", "ts": "Серебро", "tg": "Золото"}, "vi": {"msg": "Nhắn tin cho Chloe", "msgnow": "Nhắn tin cho Chloe ngay", "msgtg": "Nhắn tin cho Chloe trên Telegram", "groups": "Cộng đồng", "h1": "Chọn cộng đồng của bạn", "sub1": "Mỗi cộng đồng đều tham gia qua Chloe trên Telegram. Hãy nói với cô ấy bạn muốn cộng đồng nào.", "nocost": "Hoàn toàn miễn phí", "fan": "Cộng đồng người hâm mộ", "fan1": "Tin tức giao dịch hằng ngày và phân tích thị trường của Cisco", "fan2": "Mở cho tất cả mọi người", "fan3": "Không cần nạp tiền", "less500": "Dưới $500", "dep": "Nạp tiền", "sig": "Cộng đồng Tín hiệu Giao dịch", "sig1": "Tín hiệu giao dịch trực tiếp và mẹo từ Onda", "sig2": "Tham gia bằng cách đăng ký tài khoản BITUNIX và nạp tiền", "sig3": "Chấp nhận mọi số tiền, kể cả dưới 500 USDT", "vip": "Cộng đồng VIP", "vip1": "Phân tích hằng ngày các tín hiệu giao dịch của Cisco", "vip2": "Khóa học giao dịch chuyên nghiệp", "vip3": "Cisco trực tiếp tham gia thảo luận cùng cộng đồng", "vip4": "Tham gia bằng cách đăng ký tài khoản BITUNIX và nạp hơn 500 USDT", "howh": "Cách tham gia", "howsub": "Chỉ cần một tin nhắn để bắt đầu.", "s1p": "Hãy nói với cô ấy bạn muốn tham gia cộng đồng nào.", "s2h": "Đăng ký BITUNIX", "s2p": "Cần cho Cộng đồng Tín hiệu và Cộng đồng VIP.", "s3h": "Thực hiện nạp tiền", "s3p": "Bất kỳ số tiền nào cho Tín hiệu. Trên 500 USDT cho VIP.", "event": "Sự kiện", "bonush": "Thưởng khi tham gia", "onlyh": "Chỉ thông qua Chloe.", "onlyp": "Bạn chỉ nhận được các ưu đãi này khi nhắn tin cho Chloe và tham gia qua liên kết do Chloe gửi cho bạn.", "newuser": "Người dùng mới", "nur": "Phần thưởng người dùng mới", "voucher": "VOUCHER", "r1": "Đăng ký", "r2": "Hoàn tất KYC", "r3": "Liên kết số điện thoại", "r4": "Tham gia cộng đồng Bitunix", "usage": "Tỷ lệ sử dụng", "days7": "7 ngày", "valid": "Có hiệu lực", "note1": "Áp dụng điều khoản và điều kiện. Phần thưởng tùy thuộc vào điều kiện đủ tư cách và quy định của nền tảng.", "commexcl": "Dành riêng cho cộng đồng", "fnd": "Thưởng nạp ròng đầu tiên", "upto": "Tối đa", "bonus": "THƯỞNG", "fnd_small": "Nạp ròng đầu tiên", "b5": "THƯỞNG 5%", "b10": "THƯỞNG 10%", "maxb": "Thưởng tối đa: <b class=\"hl\">200 USDT</b> <small>(tính trên khoản nạp đủ điều kiện tối đa 2.000 USDT)</small>", "onlyfirst": "Chỉ áp dụng cho lần nạp đầu tiên của bạn", "bonususage": "Tỷ lệ sử dụng tiền thưởng", "note2": "Khuyến mãi của cộng đồng. Áp dụng điều kiện và điều khoản. Tiền thưởng không thể rút trực tiếp. Giao dịch có rủi ro.", "tradeh": "Giao dịch cùng Cisco mỗi ngày", "f1h": "Tin thị trường hằng ngày", "f1p": "Tin tức giao dịch và phân tích thị trường mỗi ngày, miễn phí cho mọi người trong Cộng đồng người hâm mộ.", "f2h": "Tín hiệu giao dịch trực tiếp", "f2p": "Theo dõi tín hiệu giao dịch trực tiếp của Cisco trong Cộng đồng Tín hiệu Giao dịch.", "f3h": "Đào tạo VIP", "f3p": "Phân tích hằng ngày các tín hiệu của Cisco, khóa học giao dịch chuyên nghiệp và Cisco trong các buổi thảo luận.", "chath": "Trò chuyện với Chloe", "chatp": "Chloe là quản lý cộng đồng của Cộng đồng Giao dịch của Cisco. Hãy nhắn tin cho cô ấy trên Telegram để tham gia.", "disc": "<b>Lưu ý:</b> Hãy cẩn thận với các tài khoản lừa đảo, chúng tôi không bao giờ nhắn tin trước, theo dõi hay yêu cầu tiền. Hãy chắc chắn bạn nhấp vào liên kết này thông qua {obs}.", "fine": "Giao dịch có rủi ro. Nội dung chỉ nhằm mục đích giáo dục và không phải lời khuyên tài chính. © Cộng đồng Giao dịch của Cisco", "gateh": "Lưu ý", "ok": "Tôi đã hiểu", "tick": ["Tin hằng ngày", "Phân tích thị trường", "Tín hiệu trực tiếp", "Khóa học VIP", "BITUNIX"], "fanp": "Chúng tôi có một cộng đồng người hâm mộ Cisco, nơi tin tức liên quan đến giao dịch và phân tích thị trường được chia sẻ mỗi ngày. Ai cũng được chào đón tham gia.", "fb1": "Cộng đồng người hâm mộ Cisco", "fb2": "Tin tức liên quan đến giao dịch được chia sẻ mỗi ngày", "fb3": "Phân tích thị trường được chia sẻ mỗi ngày", "fb4": "Ai cũng được chào đón tham gia", "mkO": "Phân tích thị trường từ Onda được chia sẻ mỗi ngày", "mkS": "Phân tích thị trường từ Cisco được chia sẻ mỗi ngày", "vipS": "Tín hiệu giao dịch cá nhân hóa của Cisco được chia sẻ trực tiếp", "tb": "Đồng", "ts": "Bạc", "tg": "Vàng"}, "pl": {"msg": "Napisz do Chloe", "msgnow": "Napisz do Chloe teraz", "msgtg": "Napisz do Chloe na Telegramie", "groups": "Społeczności", "h1": "Wybierz swoją społeczność", "sub1": "Do każdej społeczności dołącza się przez Chloe na Telegramie. Powiedz jej, której chcesz.", "nocost": "Zupełnie za darmo", "fan": "Społeczność fanów", "fan1": "Codzienne newsy tradingowe i analiza rynku od Cisco'ego", "fan2": "Otwarta dla wszystkich", "fan3": "Wpłata nie jest potrzebna", "less500": "Poniżej 500 $", "dep": "Wpłata", "sig": "Społeczność sygnałów tradingowych", "sig1": "Sygnały tradingowe na żywo i wskazówki od Onda", "sig2": "Dołącz, zakładając konto BITUNIX i dokonując wpłaty", "sig3": "Przyjmujemy każdą kwotę, nawet poniżej 500 USDT", "vip": "Społeczność VIP", "vip1": "Codzienna analiza sygnałów tradingowych Cisco'ego", "vip2": "Profesjonalne kursy tradingu", "vip3": "Cisco bezpośrednio uczestniczy w dyskusjach społeczności", "vip4": "Dołącz, zakładając konto BITUNIX i wpłacając ponad 500 USDT", "howh": "Jak dołączyć", "howsub": "Wystarczy jedna wiadomość, aby zacząć.", "s1p": "Powiedz jej, do której społeczności chcesz dołączyć.", "s2h": "Zarejestruj się na BITUNIX", "s2p": "Wymagane dla Społeczności sygnałów i Społeczności VIP.", "s3h": "Dokonaj wpłaty", "s3p": "Dowolna kwota dla Sygnałów. Ponad 500 USDT dla VIP.", "event": "Wydarzenie", "bonush": "Bonusy za dołączenie", "onlyh": "Tylko przez Chloe.", "onlyp": "Te korzyści dostaniesz tylko wtedy, gdy napiszesz do Chloe i dołączysz przez link, który ci przekaże.", "newuser": "Nowy użytkownik", "nur": "Nagroda dla nowych użytkowników", "voucher": "VOUCHER", "r1": "Zarejestruj się", "r2": "Ukończ KYC", "r3": "Połącz numer telefonu", "r4": "Dołącz do społeczności Bitunix", "usage": "Współczynnik wykorzystania", "days7": "7 dni", "valid": "Ważne przez", "note1": "Obowiązują regulamin i warunki. Nagrody zależą od spełnienia kryteriów i zasad platformy.", "commexcl": "Tylko dla społeczności", "fnd": "Bonus za pierwszą wpłatę netto", "upto": "Do", "bonus": "BONUS", "fnd_small": "Pierwsza wpłata netto", "b5": "BONUS 5%", "b10": "BONUS 10%", "maxb": "Maksymalny bonus: <b class=\"hl\">200 USDT</b> <small>(liczony od kwalifikowanej wpłaty do 2000 USDT)</small>", "onlyfirst": "Dotyczy tylko pierwszej wpłaty", "bonususage": "Współczynnik wykorzystania bonusu", "note2": "Promocja społeczności. Obowiązują kryteria i warunki. Bonusu nie można wypłacić bezpośrednio. Trading wiąże się z ryzykiem.", "tradeh": "Handluj z Ciscom, każdego dnia", "f1h": "Codzienne wiadomości z rynku", "f1p": "Newsy tradingowe i analiza rynku każdego dnia, za darmo dla wszystkich w Społeczności fanów.", "f2h": "Sygnały tradingowe na żywo", "f2p": "Śledź sygnały tradingowe Cisco'ego na żywo w Społeczności sygnałów tradingowych.", "f3h": "Edukacja VIP", "f3p": "Codzienna analiza sygnałów Cisco'ego, profesjonalne kursy tradingu i Cisco w dyskusjach.", "chath": "Porozmawiaj z Chloe", "chatp": "Chloe jest community managerką Społeczności Tradingowej Cisco'ego. Napisz do niej na Telegramie, aby dołączyć.", "disc": "<b>Ostrzeżenie:</b> Uważaj na fałszywe konta: nigdy nie piszemy pierwsi, nie obserwujemy i nie prosimy o pieniądze. Upewnij się, że klikasz ten link przez {obs}.", "fine": "Trading wiąże się z ryzykiem. Treści mają charakter wyłącznie edukacyjny i nie są poradą finansową. © Społeczność Tradingowa Cisco'ego", "gateh": "Ostrzeżenie", "ok": "Rozumiem", "tick": ["Codzienne newsy", "Analiza rynku", "Sygnały na żywo", "Kursy VIP", "BITUNIX"], "fanp": "Mamy społeczność fanów Cisco'ego, w której codziennie udostępniamy newsy związane z tradingiem i analizę rynku. Każdy jest mile widziany.", "fb1": "Społeczność fanów Cisco'ego", "fb2": "Codzienne newsy związane z tradingiem", "fb3": "Codzienna analiza rynku", "fb4": "Każdy jest mile widziany", "mkO": "Codzienna analiza rynku od Onda", "mkS": "Codzienna analiza rynku od Cisco'ego", "vipS": "Spersonalizowane sygnały tradingowe Cisco'ego udostępniane na żywo", "tb": "Brąz", "ts": "Srebro", "tg": "Złoto"}, "ja": {"msg": "Chloeにメッセージ", "msgnow": "今すぐChloeにメッセージ", "msgtg": "TelegramでChloeにメッセージ", "groups": "コミュニティ", "h1": "コミュニティを選ぶ", "sub1": "どのコミュニティもTelegramでChloeを通じて参加します。希望のコミュニティを伝えてください。", "nocost": "完全無料", "fan": "ファンコミュニティ", "fan1": "毎日のトレードニュースとCiscoの市場分析", "fan2": "誰でも参加OK", "fan3": "入金は不要", "less500": "$500未満", "dep": "入金", "sig": "トレードシグナルコミュニティ", "sig1": "Ondaからのライブトレードシグナルとヒント", "sig2": "BITUNIXアカウントを登録して入金すると参加できます", "sig3": "金額は問いません。500 USDT未満でもOK", "vip": "VIPコミュニティ", "vip1": "Ciscoのトレードシグナルを毎日分析", "vip2": "プロ向けトレード講座", "vip3": "Ciscoがコミュニティの議論に直接参加", "vip4": "BITUNIXアカウントを登録して500 USDT超を入金すると参加できます", "howh": "参加方法", "howsub": "最初はメッセージを1通送るだけ。", "s1p": "参加したいコミュニティを伝えてください。", "s2h": "BITUNIXに登録", "s2p": "シグナルコミュニティとVIPコミュニティに必要です。", "s3h": "入金する", "s3p": "シグナルは金額不問。VIPは500 USDT超。", "event": "イベント", "bonush": "参加ボーナス", "onlyh": "Chloe経由のみ。", "onlyp": "これらの特典は、Chloeにメッセージを送り、Chloeが送るリンクから参加した場合のみ受け取れます。", "newuser": "新規ユーザー", "nur": "新規ユーザー特典", "voucher": "バウチャー", "r1": "登録", "r2": "KYCを完了", "r3": "携帯電話番号を連携", "r4": "Bitunixコミュニティに参加", "usage": "利用率", "days7": "7日間", "valid": "有効期間", "note1": "利用規約が適用されます。特典は資格要件およびプラットフォームのルールに従います。", "commexcl": "コミュニティ限定", "fnd": "初回ネット入金ボーナス", "upto": "最大", "bonus": "ボーナス", "fnd_small": "初回ネット入金", "b5": "5%ボーナス", "b10": "10%ボーナス", "maxb": "最大ボーナス：<b class=\"hl\">200 USDT</b> <small>（対象入金は最大2,000 USDTまで計算）</small>", "onlyfirst": "初回入金のみ対象", "bonususage": "ボーナス利用率", "note2": "コミュニティ向けプロモーション。資格要件と規約が適用されます。ボーナスは直接出金できません。トレードにはリスクが伴います。", "tradeh": "毎日Ciscoと一緒にトレード", "f1h": "毎日のマーケットニュース", "f1p": "トレードニュースと市場分析を毎日配信。ファンコミュニティなら誰でも無料。", "f2h": "ライブトレードシグナル", "f2p": "トレードシグナルコミュニティでCiscoのライブシグナルをチェック。", "f3h": "VIP教育", "f3p": "Ciscoのシグナルの毎日の分析、プロ向けトレード講座、そして議論に参加するCisco。", "chath": "Chloeとチャット", "chatp": "ChloeはCiscoのトレーディングコミュニティのコミュニティマネージャーです。参加するにはTelegramでメッセージを送ってください。", "disc": "<b>注意：</b>詐欺アカウントにご注意ください。私たちから先にDMを送ったり、フォローしたり、お金を求めたりすることは決してありません。このリンクは必ず{obs}経由でクリックしてください。", "fine": "トレードにはリスクが伴います。コンテンツは教育目的のみであり、投資助言ではありません。© Ciscoのトレーディングコミュニティ", "gateh": "注意", "ok": "理解しました", "tick": ["毎日のニュース", "市場分析", "ライブシグナル", "VIPコース", "BITUNIX"], "fanp": "Ciscoのファンコミュニティでは、トレード関連のニュースや市場分析を毎日共有しています。どなたでも参加できます。", "fb1": "Ciscoのファンコミュニティ", "fb2": "トレード関連のニュースを毎日共有", "fb3": "市場分析を毎日共有", "fb4": "どなたでも参加できます", "mkO": "Ondaによる市場分析を毎日共有", "mkS": "Ciscoによる市場分析を毎日共有", "vipS": "Ciscoのパーソナライズされたトレードシグナルをライブで共有", "tb": "ブロンズ", "ts": "シルバー", "tg": "ゴールド"}};
+  var NAMES = { en: "EN", ar: "AR", es: "ES", fr: "FR", pt: "PT", tr: "TR", ru: "RU", vi: "VI", pl: "PL", ja: "JA" };
+  var plain = document.querySelectorAll("[data-i18n]"), rich = document.querySelectorAll("[data-i18n-html]");
+  plain.forEach(function (el) { el.__en = el.textContent; });
+  function richText(code, key) {
+    var d = T[code] || {}, en = T.en;
+    var v = d[key];
+    if (key === "gatep") { var s = d.disc || en.disc; v = s.replace(/^<b>.*?<\/b>\s*/, ""); }
+    if (v == null) v = (key === "gatep") ? en.disc.replace(/^<b>.*?<\/b>\s*/, "") : en[key];
+    return v.replace("{obs}", OBS);
+  }
+  var cur = "en";
+  function setLang(code) {
+    if (!T[code]) code = "en";
+    cur = code;
+    var de = document.documentElement;
+    de.lang = code; de.dir = code === "ar" ? "rtl" : "ltr";
+    plain.forEach(function (el) {
+      var v = code === "en" ? null : T[code][el.getAttribute("data-i18n")];
+      el.textContent = v == null ? el.__en : v;
+    });
+    rich.forEach(function (el) { el.innerHTML = richText(code, el.getAttribute("data-i18n-html")); });
+    buildStrip(code);
+    document.getElementById("langCode").textContent = NAMES[code];
+    document.querySelectorAll("#langMenu [data-lang]").forEach(function (b) { b.setAttribute("aria-current", b.getAttribute("data-lang") === code ? "true" : "false"); });
+    document.querySelectorAll(".chip").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-lang") === code ? "true" : "false"); });
+    try { localStorage.setItem("cisco-lang", code); } catch (e) {}
+  }
+  var langBox = document.getElementById("lang"), langBtn = document.getElementById("langBtn"), langMenu = document.getElementById("langMenu");
+  function menu(open) { langMenu.hidden = !open; langBtn.setAttribute("aria-expanded", open ? "true" : "false"); }
+  langBtn.addEventListener("click", function () { menu(langMenu.hidden); });
+  document.addEventListener("click", function (e) { if (!langMenu.hidden && !langBox.contains(e.target)) menu(false); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !langMenu.hidden) { menu(false); langBtn.focus(); } });
+  document.querySelectorAll("[data-lang]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var inMenu = langMenu.contains(b);
+      setLang(b.getAttribute("data-lang"));
+      if (inMenu) { menu(false); langBtn.focus(); }
+    });
+  });
+
+  var start = "en";
+  try { start = localStorage.getItem("cisco-lang") || "en"; } catch (e) {}
+  try { var q = new URLSearchParams(location.search).get("lang"); if (q && T[q]) start = q; } catch (e) {}
+  setLang(start);
+
+  /* decorative candle chart behind the hero */
+  var cv = document.getElementById("bg"), ctx = cv.getContext("2d");
+  var N = 64, seed = 5;
+  function rnd() { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }
+  var candles = [], price = 100;
+  function next() { var o = price, c = o + (rnd() - 0.45) * 7; var h = Math.max(o, c) + rnd() * 3, l = Math.min(o, c) - rnd() * 3; price = c; return { o: o, c: c, h: h, l: l }; }
+  for (var k = 0; k < N; k++) candles.push(next());
+  function draw() {
+    var dpr = window.devicePixelRatio || 1, w = cv.clientWidth, h = cv.clientHeight;
+    if (!w || !h) return;
+    cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
+    var hi = -1e9, lo = 1e9;
+    candles.forEach(function (c) { hi = Math.max(hi, c.h); lo = Math.min(lo, c.l); });
+    var pad = 40, span = hi - lo || 1;
+    function y(v) { return pad + (hi - v) / span * (h - pad * 2); }
+    var slot = w / N, bw = Math.max(3, slot * 0.6);
+    candles.forEach(function (c, idx) {
+      var x = idx * slot + slot / 2, up = c.c >= c.o;
+      ctx.strokeStyle = ctx.fillStyle = up ? "#c8f31d" : "#ff4d5e"; ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.moveTo(x, y(c.h)); ctx.lineTo(x, y(c.l)); ctx.stroke();
+      ctx.fillRect(x - bw / 2, y(Math.max(c.o, c.c)), bw, Math.max(2, Math.abs(y(c.o) - y(c.c))));
+    });
+  }
+  draw();
+  if (window.ResizeObserver) new ResizeObserver(draw).observe(cv);
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reduce) setInterval(function () { if (document.hidden) return; candles.shift(); candles.push(next()); draw(); }, 1200);
+})();
+</script>
+</body>
+</html>

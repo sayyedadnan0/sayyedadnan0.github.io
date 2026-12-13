@@ -1,0 +1,1693 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Live Plan Desk · Demo</title>
+
+<meta name="theme-color" content="#6A5AE0">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Plan Desk">
+<meta name="description" content="Live Plan Desk: hosts send a plan before each livestream, approvers approve it, live monitors follow the stream and send feedback.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+:root{
+  --bg:#F4F2FC; --panel:#FFFFFF; --panel2:#F6F5FC; --line:#ECEAF6; --line2:#DCD9EC;
+  --fg:#1B1A2E; --mute:#6E6C85; --dim:#A6A4BA;
+  --accent:#6A5AE0; --accent-soft:#EEEBFD; --grad:linear-gradient(135deg,#8C7CF7 0%,#5B49D6 100%);
+  --up:#15835C; --up-soft:#E4F5EC; --down:#D03A55; --down-soft:#FCE9ED; --warn:#B25E00; --warn-soft:#FFF1DF;
+  --sh:0 12px 30px -18px rgba(74,58,190,.35);
+  --sans:Inter,Arial,Helvetica,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;color:var(--fg);font:14px/1.5 var(--sans);-webkit-font-smoothing:antialiased;
+  background:radial-gradient(900px 500px at 90% -10%,#E7E2FD 0%,rgba(231,226,253,0) 60%),radial-gradient(700px 500px at -10% 30%,#EFEAFE 0%,rgba(239,234,254,0) 60%),var(--bg);background-attachment:fixed}
+button,input,select,textarea{font:inherit;color:inherit}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:820px;margin:0 auto;padding:0 18px}
+.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+
+main{padding:26px 0 130px}
+main.form{padding-bottom:40px}
+h1{font-size:24px;margin:0;font-weight:700;letter-spacing:-.4px}
+h2{font-size:15px;margin:0 0 10px;font-weight:600;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+h3{font-size:13px;margin:14px 0 6px;font-weight:600}
+.sec-t{font-size:18px;font-weight:700;margin:26px 0 12px;display:flex;align-items:center;justify-content:space-between;letter-spacing:-.2px}
+.sec-t a,.link{font-size:13px;font-weight:600;color:var(--accent);cursor:pointer;background:none;border:0;padding:0}
+.phead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.phead .tt{flex:1;min-width:0}
+.sub{color:var(--mute);font-size:13px;margin-top:2px}
+.backb{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--panel);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:var(--sh);flex:none}
+.backb:hover{border-color:var(--accent);color:var(--accent)}
+.small{font-size:12.5px}
+.muted{color:var(--mute)}
+.intro{font-size:12px;color:var(--mute);margin:0;max-width:68ch}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px;min-width:0;box-shadow:var(--sh)}
+.gap16>*+*{margin-top:12px}
+.empty{padding:26px 10px;text-align:center;color:var(--mute)}
+.empty.dash{border:1.5px dashed var(--line2);border-radius:18px;background:rgba(255,255,255,.5);box-shadow:none}
+.sp{flex:1}
+
+/* home */
+.hello{display:flex;align-items:center;gap:16px;margin-bottom:22px}
+.hello .tt{flex:1;min-width:0}
+.hello h1{font-size:40px;font-weight:800;letter-spacing:-1.2px;line-height:1.1;margin:2px 0 4px}
+.bigav{width:84px;height:84px;border-radius:50%;border:4px solid #fff;background:var(--grad);color:#fff;font-size:30px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 14px 30px -12px rgba(91,73,214,.6);cursor:pointer;flex:none}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:var(--sh)}
+.stat b{display:block;font-size:30px;font-weight:700;line-height:1.1;margin-top:12px;font-variant-numeric:tabular-nums}
+.stat small{color:var(--mute);font-size:13px}
+.sic{width:42px;height:42px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff}
+.sic.p{background:linear-gradient(135deg,#B9A6FA,#7C63EE)} .sic.b{background:linear-gradient(135deg,#8DB2FA,#5B7FEA)} .sic.c{background:linear-gradient(135deg,#FFA595,#F2705E)}
+.hero{position:relative;overflow:hidden;margin-top:16px;border-radius:24px;padding:22px 24px;background:var(--grad);color:#fff;box-shadow:0 22px 40px -22px rgba(91,73,214,.75);cursor:pointer;border:0;width:100%;text-align:start;display:block}
+.hero .mnt{position:absolute;inset-inline-end:0;bottom:0;width:62%;height:100%;pointer-events:none}
+.hero .lbl{display:flex;align-items:center;gap:8px;font-size:14px;opacity:.92;font-weight:500}
+.hero h2{font-size:28px;font-weight:800;margin:10px 0 4px;letter-spacing:-.6px;color:#fff;max-width:80%}
+.hero p{margin:0;opacity:.9;font-size:14px;max-width:78%;position:relative}
+.harrow{position:absolute;inset-inline-end:22px;top:22px;width:54px;height:54px;border-radius:50%;background:#fff;color:var(--accent);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 20px -8px rgba(0,0,0,.3)}
+.hbar{display:flex;align-items:center;gap:12px;margin-top:22px;position:relative}
+.hbar div{flex:1;height:8px;border-radius:99px;background:rgba(255,255,255,.28);overflow:hidden}
+.hbar i{display:block;height:100%;background:#fff;border-radius:99px}
+.hbar b{font-size:14px;min-width:38px;text-align:end}
+[dir=rtl] .hero .mnt{transform:scaleX(-1)}
+[dir=rtl] input:not([type=date]):not([type=time]):not([type=number]),[dir=rtl] textarea{unicode-bidi:plaintext}
+[dir=rtl] .trbox,[dir=rtl] .fb,[dir=rtl] .vseg,[dir=rtl] .li-note,[dir=rtl] dd{unicode-bidi:plaintext;text-align:start}
+[dir=rtl] .backb .ic,[dir=rtl] .harrow .ic{transform:scaleX(-1)}
+.langsw{display:inline-flex;border:1px solid var(--line2);border-radius:99px;padding:3px;background:var(--panel)}
+.langsw button{border:0;background:none;border-radius:99px;padding:5px 14px;cursor:pointer;font-weight:600;color:var(--mute)}
+.langsw button.on{background:var(--grad);color:#fff}
+.langsw .ar{font-family:Arial,Tahoma,sans-serif}
+.excard{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.excard .sic{background:var(--accent-soft);color:var(--accent)}
+
+/* bottom nav */
+.bnav{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:25;width:min(560px,calc(100vw - 20px));background:rgba(255,255,255,.97);border:1px solid var(--line);border-radius:28px;box-shadow:0 18px 40px -16px rgba(60,45,160,.35);display:flex;padding:8px 6px}
+.bnav button{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;color:var(--mute);font-size:12px;font-weight:500;padding:2px 0;min-width:0}
+.bnav .ni{position:relative;width:44px;height:30px;border-radius:12px;display:flex;align-items:center;justify-content:center}
+.bnav button.on{color:var(--accent);font-weight:600}
+.bnav button.on .ni{background:var(--accent-soft)}
+.bnav .ctr .ni{width:56px;height:56px;border-radius:50%;background:var(--grad);color:#fff;margin-top:-30px;border:4px solid #fff;box-shadow:0 12px 24px -8px rgba(91,73,214,.7)}
+.bnav .ctr.on .ni{background:var(--grad)}
+.nb{position:absolute;top:-4px;right:-2px;background:var(--down);color:#fff;font-style:normal;font-size:10.5px;font-weight:700;border-radius:99px;min-width:17px;height:17px;line-height:17px;text-align:center;padding:0 4px;border:2px solid #fff}
+.ctr .nb{top:-2px;right:-2px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line2);background:var(--panel);border-radius:12px;padding:9px 16px;cursor:pointer;font-weight:600;white-space:nowrap;text-decoration:none;color:var(--fg)}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.pri{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 10px 20px -12px rgba(91,73,214,.9)}
+.btn.pri:hover{filter:brightness(1.07);color:#fff}
+.btn.ghost{border-color:transparent;background:none}
+.btn.ghost:hover{background:var(--panel2)}
+.btn.sm{padding:5px 11px;font-size:12.5px;border-radius:10px}
+.btn.danger{color:var(--down)}
+.btn.dangerf{background:var(--down);border-color:var(--down);color:#fff}
+.btn:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
+.btn.wide{width:100%}
+.btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:560px){.choice{grid-template-columns:1fr}}
+.big{display:flex;align-items:center;gap:12px;text-align:start;border:1px solid var(--line);background:var(--panel);border-radius:20px;padding:16px;cursor:pointer;box-shadow:var(--sh);width:100%}
+.big:hover{border-color:var(--accent)}
+.big b{display:block;font-size:15px;font-weight:600}
+.big small{display:block;color:var(--mute);font-size:12.5px}
+.big .bi{width:42px;height:42px;border-radius:50%;background:var(--grad);color:#fff;display:inline-flex;align-items:center;justify-content:center;flex:none}
+
+.list{padding:6px}
+.li{display:flex;align-items:center;gap:12px;width:100%;text-align:start;background:none;border:0;border-radius:14px;padding:12px;cursor:pointer}
+.li+.li,.gh+.li{border-top:1px solid var(--line)}
+.li:hover{background:var(--panel2)}
+.li-main{flex:1;min-width:0}
+.li-t{font-weight:600;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.li-s{color:var(--mute);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.li-note{font-size:12.5px;color:var(--down);margin-top:2px}
+.li-r{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.chev{color:var(--dim);font-size:20px}
+.gh{padding:10px 12px 4px;font-size:11.5px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.5px}
+.lav{width:38px;height:38px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:inline-flex;align-items:center;justify-content:center;font-weight:700;flex:none}
+
+.pill{display:inline-flex;align-items:center;gap:4px;border-radius:99px;padding:1px 9px;font-size:12px;font-weight:600;white-space:nowrap}
+.pill.warn{background:var(--warn-soft);color:var(--warn)}
+.pill.ok{background:var(--up-soft);color:var(--up)}
+.pill.bad{background:var(--down-soft);color:var(--down)}
+.pill.new{background:var(--accent);color:#fff}
+.pill.soft{background:var(--panel2);color:var(--mute)}
+.pill.acc{background:var(--accent-soft);color:var(--accent)}
+.tag{font-size:11px;font-weight:600;color:var(--mute);border:1px solid var(--line2);border-radius:6px;padding:0 5px}
+.tag.ar{color:var(--accent);border-color:#CFC8F8;background:var(--accent-soft)}
+.sc{font-variant-numeric:tabular-nums;font-size:12px;font-weight:700;border-radius:7px;padding:1px 7px;white-space:nowrap}
+.sc.hi{background:var(--up-soft);color:var(--up)} .sc.mid{background:var(--warn-soft);color:var(--warn)} .sc.lo{background:var(--down-soft);color:var(--down)}
+
+.banner{display:flex;gap:10px;align-items:flex-start;border-radius:16px;padding:12px 14px;font-size:13.5px}
+.banner.ok{background:var(--up-soft);color:#0E5A3E}
+.banner.warn{background:var(--warn-soft);color:#6E3C00}
+.banner.bad{background:var(--down-soft);color:#86203A}
+.banner.info{background:var(--accent-soft);color:#3B2FA0}
+.banner .ic{margin-top:1px}
+
+.fld{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+.fld>label{font-size:12.5px;font-weight:500;color:var(--mute)}
+input[type=text],input[type=number],input[type=date],input[type=time],input[type=email],input[type=password],select,textarea{width:100%;background:var(--panel);border:1px solid var(--line2);border-radius:12px;padding:10px 12px;outline:none;min-width:0}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+textarea{resize:vertical;min-height:80px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media (max-width:560px){.three{grid-template-columns:1fr}}
+
+.sec{background:var(--panel);border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh)}
+.sec>summary{list-style:none;cursor:pointer;padding:15px 18px;font-weight:600;display:flex;align-items:center;gap:8px}
+.sec>summary::-webkit-details-marker{display:none}
+.sec>summary::after{content:"";margin-inline-start:auto;width:7px;height:7px;border-right:2px solid var(--dim);border-bottom:2px solid var(--dim);transform:rotate(45deg);transition:transform .15s}
+.sec[open]>summary::after{transform:rotate(-135deg)}
+.sec-b{padding:0 18px 18px}
+.sec.req{border-color:#F0D2A8}
+
+.seg{border:1px solid var(--line);border-radius:16px;padding:12px;background:var(--panel2);margin-bottom:10px}
+.seg-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;gap:8px}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:14px;cursor:pointer;background:var(--panel)}
+.chk+.chk{margin-top:8px}
+.chk input{margin-top:1px;width:20px;height:20px;accent-color:var(--up);flex:none;cursor:pointer}
+.chk.done{border-color:#BFE3D0;background:var(--up-soft)}
+.chk.now{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+
+.dd{position:relative;display:inline-block}
+.dd>summary{list-style:none}
+.dd>summary::-webkit-details-marker{display:none}
+.ddlist{position:absolute;z-index:30;top:calc(100% + 6px);inset-inline-start:0;min-width:230px;max-width:min(320px,calc(100vw - 32px));background:var(--panel);border:1px solid var(--line2);border-radius:16px;box-shadow:0 16px 36px -12px rgba(40,30,110,.28);padding:6px}
+.dd.right .ddlist{inset-inline-start:auto;inset-inline-end:0}
+.ddh{font-size:11px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.5px;padding:8px 10px 4px}
+.opt{display:flex;align-items:center;gap:8px;width:100%;text-align:start;border:0;background:none;padding:9px 10px;border-radius:10px;cursor:pointer}
+.opt:hover{background:var(--panel2)}
+.opt.on{color:var(--accent);font-weight:600}
+.opt.danger{color:var(--down)}
+.opt input[type=checkbox]{accent-color:var(--accent);width:16px;height:16px}
+.opt input[type=date]{width:auto;padding:3px 8px;margin-inline-start:auto}
+.ddsep{height:1px;background:var(--line);margin:6px 4px}
+.selbtn{width:100%;justify-content:space-between;font-weight:400}
+
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.bar.end{justify-content:flex-end}
+.stickybar{position:sticky;bottom:12px;z-index:15;background:rgba(255,255,255,.97);border:1px solid var(--line);border-radius:18px;padding:10px 12px;box-shadow:0 12px 30px -14px rgba(60,45,160,.35)}
+
+.file{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:16px;padding:12px;flex-wrap:wrap}
+.file .fi{width:42px;height:42px;border-radius:12px;background:var(--down-soft);color:var(--down);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.drop{display:flex;flex-direction:column;align-items:center;gap:6px;border:1.5px dashed var(--line2);border-radius:16px;padding:30px 16px;cursor:pointer;text-align:center;background:none;width:100%}
+.drop:hover{border-color:var(--accent);color:var(--accent)}
+
+.aihd{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+.bigsc{font-size:30px;font-weight:800;line-height:1;border-radius:16px;padding:12px 14px;flex:none;font-variant-numeric:tabular-nums}
+.bigsc small{font-size:12px;opacity:.7;font-weight:500}
+.bigsc.hi{background:var(--up-soft);color:var(--up)} .bigsc.mid{background:var(--warn-soft);color:var(--warn)} .bigsc.lo{background:var(--down-soft);color:var(--down)}
+.parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:620px){.parts{grid-template-columns:1fr}}
+.pt{display:flex;justify-content:space-between;font-weight:500;font-size:13px}
+.meter{height:6px;border-radius:99px;background:var(--panel2);overflow:hidden;margin:4px 0}
+.meter i{display:block;height:100%;background:var(--grad);border-radius:99px}
+.kv{display:grid;grid-template-columns:150px minmax(0,1fr);gap:6px 12px;margin:0}
+.kv dt{color:var(--mute);font-size:12.5px}
+.kv dd{margin:0;white-space:pre-wrap}
+@media (max-width:560px){.kv{grid-template-columns:1fr}.kv dd{margin-bottom:6px}}
+.vseg{border-inline-start:3px solid var(--accent);padding:4px 12px;margin-bottom:10px}
+.vseg .c{font-size:12.5px;color:var(--accent);margin-top:3px}
+
+/* translation */
+.trn{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--accent);background:var(--accent-soft);border-radius:99px;padding:2px 10px;margin-top:8px}
+.trn .ic{width:14px;height:14px}
+.orig{margin-top:8px}
+.orig>summary{cursor:pointer;font-size:12.5px;color:var(--mute);font-weight:500}
+.trbox{background:var(--panel2);border-radius:14px;padding:14px;white-space:pre-wrap;margin:0;font-size:13.5px}
+.fb[dir=rtl],.trbox[dir=rtl]{font-family:Arial,Tahoma,sans-serif}
+
+/* live monitor */
+.mtop{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:560px){.mtop{grid-template-columns:1fr}}
+.timer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.clock{font-size:38px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-1px}
+.tl{position:relative;display:flex;gap:3px;height:28px;margin-top:14px;border-radius:9px;overflow:hidden}
+.tl div{display:flex;align-items:center;justify-content:center;font-size:11px;background:var(--line);color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px;min-width:0}
+.tl .s-now{background:var(--accent);color:#fff}
+.tl .s-d{background:var(--up);color:#fff}
+.tl-now{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--fg);border-radius:2px}
+.gaps{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.gapb{display:flex;justify-content:space-between;align-items:center;background:var(--panel2);border-radius:12px;padding:8px 12px;font-size:12.5px;color:var(--mute)}
+.gapb b{color:var(--fg);font-variant-numeric:tabular-nums}
+.gapb.warn{background:var(--warn-soft);color:var(--warn)} .gapb.warn b{color:var(--warn)}
+.gapb.bad{background:var(--down-soft);color:var(--down)} .gapb.bad b{color:var(--down)}
+.panels{display:flex;gap:2px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:4px;overflow-x:auto;margin:14px 0;box-shadow:var(--sh)}
+.panels button{flex:1;border:0;background:none;border-radius:12px;padding:9px 10px;cursor:pointer;color:var(--mute);font-weight:500;white-space:nowrap;display:inline-flex;gap:6px;justify-content:center;align-items:center}
+.panels button.on{background:var(--grad);color:#fff;font-weight:600}
+.panels .c{font-size:11.5px;opacity:.8;font-variant-numeric:tabular-nums}
+.crow{display:flex;align-items:center;gap:12px;padding:12px 2px;border-top:1px solid var(--line)}
+.crow:first-of-type{border-top:0}
+.crow .t{font-size:12.5px;color:var(--accent);font-weight:600}
+.crow .s{font-size:12.5px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tally{display:flex;align-items:center;gap:4px;flex:none}
+.tally button{width:42px;height:42px;border-radius:12px;border:1px solid var(--line2);background:var(--panel);cursor:pointer;font-size:20px;line-height:1}
+.tally button.plus{background:var(--grad);border-color:transparent;color:#fff}
+.tally .n{min-width:56px;text-align:center;font-weight:700;font-size:17px;font-variant-numeric:tabular-nums}
+.tally .n small{color:var(--dim);font-weight:500;font-size:13px}
+.tally .n.met{color:var(--up)}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-top:10px}
+.thumb{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line2);aspect-ratio:9/14;background:var(--panel2)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb button{position:absolute;top:4px;inset-inline-end:4px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(23,23,28,.7);color:#fff;cursor:pointer}
+.plat{border:1px solid var(--line);border-radius:16px;padding:12px}
+.plat+.plat{margin-top:10px}
+.ai{list-style:none;padding:0;margin:0}
+.ai li{display:flex;gap:8px;align-items:flex-start;padding:5px 0}
+.ai li::before{content:"";width:8px;height:8px;border-radius:50%;margin-top:7px;flex:none;background:var(--up)}
+.ai li.warn::before{background:var(--warn)}
+.need{display:flex;gap:8px;align-items:center;padding:5px 0;font-size:13.5px}
+.need .y{color:var(--up)} .need .x{color:var(--down)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media (max-width:560px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpis div{background:var(--panel2);border-radius:14px;padding:10px 12px}
+.kpis small{display:block;color:var(--mute);font-size:11.5px}
+.kpis b{font-size:19px;font-variant-numeric:tabular-nums}
+.fb{background:var(--panel2);border-radius:14px;padding:12px 14px;margin:0;white-space:pre-wrap}
+details.live{border-top:1px solid var(--line)}
+details.live:first-child{border-top:0}
+details.live>summary{list-style:none;display:flex;gap:12px;align-items:center;padding:12px;cursor:pointer;border-radius:14px}
+details.live>summary::-webkit-details-marker{display:none}
+details.live>summary:hover{background:var(--panel2)}
+.live-b{padding:4px 12px 16px}
+
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:start;color:var(--mute);font-weight:500;font-size:12px;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:10px;border-bottom:1px solid var(--line);white-space:nowrap;font-variant-numeric:tabular-nums}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:var(--panel2)}
+.prow{display:flex;align-items:center;gap:12px;padding:10px 2px;border-top:1px solid var(--line);flex-wrap:wrap}
+.prow:first-child{border-top:0}
+
+.auth{min-height:calc(100vh - 32px);display:flex;align-items:center;justify-content:center;padding:24px 16px}
+.authc{width:100%;max-width:390px;background:var(--panel);border:1px solid var(--line);border-radius:26px;padding:30px;box-shadow:0 30px 60px -30px rgba(60,45,160,.45)}
+.authc h1{margin:16px 0 4px;font-size:28px;font-weight:800}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700}
+.logo i{width:38px;height:38px;border-radius:12px;background:var(--grad);display:inline-flex;align-items:center;justify-content:center;color:#fff;font-style:normal}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:1px solid var(--line2);background:var(--panel);border-radius:12px;padding:11px;cursor:pointer;font-weight:600}
+.gbtn:hover{border-color:var(--accent)}
+.or{display:flex;align-items:center;gap:10px;color:var(--dim);font-size:12px;margin:16px 0}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+
+.toast{position:fixed;left:50%;bottom:118px;transform:translateX(-50%);background:var(--fg);color:#fff;padding:10px 16px;border-radius:12px;z-index:60;max-width:calc(100vw - 32px);font-size:13.5px}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(27,26,46,.4);display:flex;align-items:center;justify-content:center;padding:16px}
+.mbox{background:var(--panel);border-radius:22px;padding:22px;max-width:460px;width:100%;box-shadow:0 30px 60px -20px rgba(20,20,40,.45);max-height:calc(100vh - 32px);overflow:auto}
+.mbox p{margin:6px 0 0}
+.busy{display:flex;gap:12px;align-items:center;font-weight:500}
+.spin{width:22px;height:22px;border-radius:50%;border:3px solid var(--accent-soft);border-top-color:var(--accent);animation:sp .8s linear infinite;flex:none}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (max-width:560px){
+  .hello h1{font-size:32px}.bigav{width:64px;height:64px;font-size:24px}
+  .stats{gap:8px}.stat{padding:12px;border-radius:16px}.stat b{font-size:24px;margin-top:8px}.stat small{font-size:12px}.sic{width:34px;height:34px}.sic .ic{width:16px;height:16px}
+  .hero h2{font-size:22px}.harrow{width:44px;height:44px;inset-inline-end:16px;top:16px}
+  h1{font-size:21px}
+}
+
+main{padding-top:calc(26px + env(safe-area-inset-top,0px))}
+.bnav{bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+/* sign-in screen (drawn by shim.js) */
+#auth{position:fixed;inset:0;z-index:80;overflow:auto;display:flex;flex-direction:column;align-items:center;padding:20px 16px 40px;
+  background:radial-gradient(900px 500px at 90% -10%,#E7E2FD 0%,rgba(231,226,253,0) 60%),radial-gradient(700px 500px at -10% 30%,#EFEAFE 0%,rgba(239,234,254,0) 60%),var(--bg)}
+#auth .atop{width:100%;max-width:390px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:8px 0 18px}
+#auth .brand{display:flex;align-items:center;gap:10px;font-weight:700}
+#auth .brand i{width:38px;height:38px;border-radius:12px;background:var(--grad);display:inline-flex;align-items:center;justify-content:center;color:#fff;font-style:normal}
+#auth .join{width:100%;max-width:390px;flex:1;display:flex;align-items:center}
+#auth .jcard{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:26px;padding:30px;box-shadow:0 30px 60px -30px rgba(60,45,160,.45)}
+#auth .badge{width:46px;height:46px;border-radius:14px;background:var(--accent-soft);color:var(--accent);display:inline-flex;align-items:center;justify-content:center}
+#auth .ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#auth h1{margin:16px 0 4px;font-size:28px;font-weight:800}
+#auth .jcard>p{color:var(--mute);margin:0 0 20px}
+#auth .aor{display:flex;align-items:center;gap:10px;color:var(--dim);font-size:12px;margin:16px 0}
+#auth .aor::before,#auth .aor::after{content:"";flex:1;height:1px;background:var(--line)}
+#auth .jf{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+#auth .jf label{font-size:12.5px;font-weight:500;color:var(--mute)}
+#auth .jhint{font-size:12px;color:var(--dim)}
+#auth .jgo{display:flex;width:100%;align-items:center;justify-content:center;border:0;border-radius:12px;padding:11px;cursor:pointer;font-weight:600;background:var(--grad);color:#fff;box-shadow:0 10px 20px -12px rgba(91,73,214,.9);margin-top:4px}
+#auth .jgo:disabled{opacity:.5}
+#auth .jsec{display:block;width:100%;margin-top:10px;background:none;border:1px solid var(--line2);border-radius:12px;padding:9px;cursor:pointer;font-weight:600}
+#auth .jsec:hover{border-color:var(--accent);color:var(--accent)}
+#auth .alink{display:block;margin:12px auto 0;background:none;border:0;color:var(--accent);font-weight:600;cursor:pointer;font-size:13px}
+#auth .jerr{color:var(--down);font-size:13px;min-height:18px;margin-top:8px}
+/* app additions */
+.prog{height:6px;border-radius:99px;background:var(--panel2);overflow:hidden;margin-top:10px}
+.prog i{display:block;height:100%;background:var(--grad)}
+.tgl{display:inline-flex;border:1px solid var(--line2);border-radius:99px;padding:2px;background:var(--panel)}
+.tgl button{border:0;background:none;border-radius:99px;padding:3px 11px;cursor:pointer;font-size:12px;font-weight:600;color:var(--mute)}
+.tgl button.on{background:var(--accent-soft);color:var(--accent)}
+.blist{margin:4px 0 0;padding-inline-start:18px}
+.blist li{margin:3px 0}
+.conn{display:flex;gap:8px;align-items:center;margin-bottom:12px}
+.pdfrow+.pdfrow{margin-top:8px}
+.li-main{flex:1 1 55%}
+.li-r{flex:0 1 auto;max-width:45%}
+.sec.plain{border:0;box-shadow:none;background:none;border-top:1px solid var(--line);border-radius:0;margin-top:12px}
+.sec.plain>summary{padding:12px 0 4px}
+.sec.plain .sec-b{padding:0 0 4px}
+</style>
+</head>
+<body>
+<div id="auth" hidden></div>
+<main class="wrap" id="app"><div class="empty" style="padding-top:30vh"><span class="spin" style="display:inline-block"></span></div></main>
+<nav class="bnav" id="bnav" aria-label="Main" hidden></nav>
+<div class="toast" id="toast" role="status" hidden></div>
+<div class="modal" id="modal" hidden></div>
+<input type="file" id="pdfPick" accept="application/pdf,.pdf" hidden>
+<input type="file" id="shotPick" accept="image/*" multiple hidden>
+
+
+
+<script src="seed.js"></script><script src="mock-backend.js"></script>
+
+<script>
+/* ===== 01-utils.js ===== */
+(function(){
+"use strict";
+/* ---------- utils ---------- */
+const CFG=window.LPD_CONFIG||{}, APP=CFG.app||{};
+const $=(s,r)=>(r||document).querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const clone=o=>JSON.parse(JSON.stringify(o));
+const num=(v,d)=>{ const n=parseFloat(v); return isFinite(n)?n:(d==null?0:d); };
+const iso=d=>d.toISOString().slice(0,10);
+function tzOffMs(){ const m=/^([+-])(\d\d):(\d\d)$/.exec(APP.tz||""); return m?(m[1]==="-"?-1:1)*(+m[2]*60+ +m[3])*60e3:-new Date().getTimezoneOffset()*60e3; }
+const today=()=>iso(new Date(Date.now()+tzOffMs()));
+let TODAY=today();
+const addD=(d,n)=>{const x=new Date(d+"T00:00:00Z");x.setUTCDate(x.getUTCDate()+n);return iso(x);};
+const fmtDay=d=>!d?"":d===TODAY?tr("Today"):d===addD(TODAY,-1)?tr("Yesterday"):d===addD(TODAY,1)?tr("Tomorrow"):new Date(d+"T00:00:00Z").toLocaleDateString(L()==="ar"?"ar-u-nu-latn":"en-GB",{weekday:"short",day:"numeric",month:"short",timeZone:"UTC"});
+const fmtTime=ms=>new Date(ms).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"});
+const kb=n=>n>1048576?(n/1048576).toFixed(1)+" MB":Math.max(1,Math.round(n/1024))+" KB";
+const sum=a=>a.reduce((x,y)=>x+y,0);
+const hasAr=s=>/[؀-ۿ]/.test(s||"");
+function fmtClock(min){ const s=Math.max(0,Math.floor(min*60)),h=Math.floor(s/3600),m=Math.floor(s%3600/60),ss=s%60; return (h?h+":":"")+String(m).padStart(h?2:1,"0")+":"+String(ss).padStart(2,"0"); }
+const greet=()=>{ const h=new Date().getHours(); return h<12?"Good morning":h<18?"Good afternoon":"Good evening"; };
+const listJoin=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" and "+a[a.length-1];
+function store(k,v){ try{ if(v===undefined) return JSON.parse(localStorage.getItem(k)||"null"); if(v===null) localStorage.removeItem(k); else localStorage.setItem(k,JSON.stringify(v)); }catch(e){ return null; } }
+function tabGet(k){ try{ const s=sessionStorage.getItem(k); return s!==null?JSON.parse(s):null; }catch(e){ return null; } }
+function tabSet(k,v){ try{ sessionStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+async function sha(t){ const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(String(t||"").trim().toLowerCase())); return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,"0")).join(""); }
+const hostKey=s=>String(s||"").trim().toLowerCase();
+const initial=s=>esc((String(s||"?").trim()[0]||"?").toUpperCase());
+function planPlatforms(p){
+  let a=Array.isArray(p&&p.platforms)?p.platforms:String((p&&p.platform)||"").split(/\s*\+\s*/);
+  a=a.map(x=>String(x||"").trim()).filter(Boolean); a=a.filter((x,i)=>a.indexOf(x)===i);
+  return a.length?a:["TikTok"];
+}
+function download(name,text,type){ const a=document.createElement("a"); a.href=URL.createObjectURL(text instanceof Blob?text:new Blob([text],{type})); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },1500); }
+const fileSafe=s=>String(s||"").toLowerCase().replace(/[^a-z0-9؀-ۿ]+/g,"-").replace(/^-|-$/g,"")||"host";
+
+
+/* ===== 02-i18n.js ===== */
+/* ---------- app language (each person picks English or Arabic) ---------- */
+function L(){ return (S&&S.ui)||"en"; }
+const AR={
+"Prototype":"نموذج تجريبي","Demo data only. Nothing is saved or sent.":"بيانات تجريبية فقط. لا يُحفظ أو يُرسل شيء.","Reset demo":"إعادة ضبط العرض",
+"Home":"الرئيسية","My plans":"خططي","New":"جديد","My lives":"بثوثي","Profile":"الملف الشخصي","Live check":"المراجعة المباشرة","Review":"المراجعة","Lives":"البثوث","Team":"الفريق",
+"Welcome back":"مرحباً بعودتك","Sign in to continue.":"سجّل الدخول للمتابعة.","Continue with Google":"المتابعة باستخدام Google","or":"أو","Email":"البريد الإلكتروني","Password":"كلمة المرور","Sign in":"تسجيل الدخول",
+"Choose a demo account":"اختر حساباً تجريبياً","Each person sees only their own part of the app.":"يرى كل شخص الجزء الخاص به فقط من التطبيق.","Writes in Arabic":"يكتب بالعربية",
+"Host":"مقدّم","writes plans, sees approval and feedback":"يكتب الخطط ويرى الموافقة والملاحظات","Owner":"المالك","approves, checks lives, manages the team":"يوافق ويراجع البثوث ويدير الفريق","Approves plans and checks lives":"يوافق على الخطط ويراجع البثوث","Cancel":"إلغاء",
+"New plan":"خطة جديدة","New plan (blank)":"خطة جديدة (فارغة)","Write it step by step":"اكتبها خطوة بخطوة","Upload PDF plan":"رفع خطة PDF","English or Arabic, up to 15 MB":"بالإنجليزية أو العربية، حتى 15 ميغابايت",
+"Good morning":"صباح الخير","Good afternoon":"مساء الخير","Good evening":"مساء الخير",
+"Your plans and lives, in one place.":"خططك وبثوثك في مكان واحد.","Everything your team does, in one place.":"كل ما يفعله فريقك في مكان واحد.","Today's plans and lives, in one place.":"خطط اليوم والبثوث في مكان واحد.",
+"Approved":"تمت الموافقة","Avg live score":"متوسط تقييم البث","Plans today":"خطط اليوم","Live checks done":"مراجعات منجزة",
+"Today":"اليوم","Yesterday":"أمس","Tomorrow":"غداً","Waiting for you":"بانتظارك",
+"No plan for today yet":"لا توجد خطة لليوم بعد","Write one or upload a PDF to get approved.":"اكتب خطة أو ارفع ملف PDF للحصول على الموافقة.","You're approved to go live":"تمت الموافقة، يمكنك بدء البث",
+"Changes requested":"مطلوب تعديلات","Your plan is under approval":"خطتك قيد الموافقة","Read each plan and its AI score, then approve or ask for changes.":"اقرأ كل خطة وتقييمها، ثم وافق أو اطلب تعديلات.",
+"No plans yet today":"لا توجد خطط اليوم بعد","Plans show up here as soon as hosts send them.":"تظهر الخطط هنا فور إرسالها من المقدّمين.","All caught up":"لا شيء متبقٍ","Approved plans are ready to follow in Live check.":"الخطط الموافق عليها جاهزة للمتابعة في المراجعة المباشرة.",
+"New feedback":"ملاحظات جديدة","See all":"عرض الكل","No plans yet.":"لا توجد خطط بعد.","Today's streams":"بثوث اليوم","No plans for today yet.":"لا توجد خطط لليوم بعد.","Recent live checks":"آخر المراجعات المباشرة",
+"Export data":"تصدير البيانات","Every plan, review and live check as a file.":"كل الخطط والمراجعات في ملف.","Spreadsheet":"جدول بيانات","Full backup":"نسخة احتياطية كاملة",
+"Open it, read the note, edit and resubmit.":"افتحها، اقرأ الملاحظة، عدّل وأعد الإرسال.","Form":"نموذج","Under approval":"قيد الموافقة","English translation ready":"الترجمة الإنجليزية جاهزة",
+"Edit plan":"تعديل الخطة","Plan PDF":"ملف الخطة PDF","Open":"فتح","Replace":"استبدال","Remove":"إزالة","Arabic PDF.":"ملف PDF بالعربية.",
+"AI translates it to English when you submit, so reviewers can read and download it in English. Your original stays attached.":"يترجمه الذكاء الاصطناعي إلى الإنجليزية عند الإرسال، ليتمكن المراجعون من قراءته وتنزيله بالإنجليزية. يبقى ملفك الأصلي مرفقاً.",
+"Choose your plan PDF":"اختر ملف خطتك PDF","English or Arabic":"بالإنجليزية أو العربية","PDF only, up to 15 MB":"PDF فقط، حتى 15 ميغابايت","Stream details":"تفاصيل البث","Compliance & tech":"الالتزام والتقنية","Required":"مطلوب",
+"Date":"التاريخ","Start (local time)":"البداية (بالتوقيت المحلي)","Duration (min)":"المدة (دقيقة)","Platforms":"المنصات","Choose platforms":"اختر المنصات","Other":"أخرى",
+"Fill this in before every live. Write the exact words you plan to say. Arabic is fine: reviewers get an English translation.":"املأ هذا قبل كل بث. اكتب الكلمات التي ستقولها بالضبط. العربية مقبولة: يحصل المراجعون على ترجمة إنجليزية.",
+"Basics":"الأساسيات","Markets":"الأسواق","Today's theme":"موضوع اليوم","What's the one idea viewers leave with?":"ما الفكرة التي يخرج بها المشاهدون؟","Goals for this stream":"أهداف هذا البث","Followers, retention, community…":"متابعون، احتفاظ، مجتمع…",
+"New followers target":"هدف المتابعين الجدد","Peak viewers target":"هدف ذروة المشاهدين","Avg watch time target":"هدف متوسط المشاهدة","Run of show":"تسلسل البث","Name":"الاسم","Opening / Market review / …":"الافتتاحية / مراجعة السوق / …",
+"From minute":"من الدقيقة","To minute":"إلى الدقيقة","What I will cover":"ما سأغطيه","Key points, levels, what viewers should understand":"النقاط الرئيسية والمستويات وما يجب أن يفهمه المشاهدون",
+"CTA in this segment (exact words)":"الدعوة في هذه الفقرة (بالكلمات نفسها)","e.g. New here? Tap follow so you catch tomorrow's levels.":"مثال: جديد هنا؟ اضغط متابعة لتلحق بمستويات الغد.","No segments yet.":"لا توجد فقرات بعد.","Add segment":"إضافة فقرة",
+"CTA plan":"خطة الدعوات (CTA)","Type":"النوع","Follow":"متابعة","Join group (TG / VIP)":"الانضمام للمجموعة (TG / VIP)","Sign up (link / referral code)":"التسجيل (رابط / كود إحالة)","Deposit / trading event":"إيداع / فعالية تداول",
+"Like":"إعجاب","share":"مشاركة","comment":"تعليق","Live notification":"تنبيه البث","Announce next stream":"الإعلان عن البث القادم","Exact words you will say":"الكلمات التي ستقولها بالضبط","Times":"عدد المرات","When":"متى","Opening, every recap…":"الافتتاحية، كل ملخص…",
+"No CTAs yet. Aim for one every 15 minutes.":"لا توجد دعوات بعد. استهدف دعوة كل 15 دقيقة.","Add CTA":"إضافة دعوة","Retention & engagement":"الاحتفاظ والتفاعل","Recap + welcome newcomers every (min)":"ملخص + ترحيب بالجدد كل (دقيقة)",
+"Questions to ask viewers (one per line)":"أسئلة للمشاهدين (سؤال في كل سطر)","If the market is quiet, I will teach…":"إذا كان السوق هادئاً، سأشرح…",
+"I will say the risk disclaimer in the opening and pin it":"سأذكر إخلاء المسؤولية عن المخاطر في الافتتاحية وأثبّته","I will not promise profits or a win rate":"لن أعد بأرباح أو نسبة ربح","I explain stop loss and invalidation before every entry":"أشرح وقف الخسارة ونقطة الإلغاء قبل كل دخول","Camera, audio, light, connection and chart labels checked":"تم فحص الكاميرا والصوت والإضاءة والاتصال وتسميات الرسم البياني",
+"Discard":"تجاهل","Load example":"تحميل مثال","Save & resubmit":"حفظ وإعادة الإرسال","Submit plan":"إرسال الخطة","Add your PDF first":"أضف ملف PDF أولاً","Tick all 4 compliance checks to submit":"ضع علامة على بنود الالتزام الأربعة للإرسال",
+"Set the date and start time":"حدد التاريخ ووقت البداية","Pick at least one platform":"اختر منصة واحدة على الأقل","Add at least one segment to the run of show":"أضف فقرة واحدة على الأقل إلى تسلسل البث","Tick all 4 compliance checks":"ضع علامة على بنود الالتزام الأربعة",
+"AI is translating your plan to English and scoring it…":"الذكاء الاصطناعي يترجم خطتك إلى الإنجليزية ويقيّمها…","AI is scoring your plan…":"الذكاء الاصطناعي يقيّم خطتك…","AI is translating the feedback to English…":"الذكاء الاصطناعي يترجم الملاحظات إلى الإنجليزية…",
+"Example loaded. Edit it to fit today.":"تم تحميل المثال. عدّله ليناسب اليوم.","PDF removed.":"تمت إزالة ملف PDF.","Write what the host should change.":"اكتب ما يجب على المقدّم تعديله.","Downloaded the plan with its AI score.":"تم تنزيل الخطة مع تقييمها.","Downloaded the English translation.":"تم تنزيل الترجمة الإنجليزية.",
+"Marked as read.":"تم التعليم كمقروء.","Pick the follower first.":"اختر المتابِع أولاً.","Stream ended. Finish the checklist and send the feedback.":"انتهى البث. أكمل القائمة وأرسل الملاحظات.","AI analysis ready.":"تحليل الذكاء الاصطناعي جاهز.",
+"Spreadsheet downloaded.":"تم تنزيل جدول البيانات.","Backup downloaded.":"تم تنزيل النسخة الاحتياطية.","Marked as left.":"تم التعليم كمغادر.","Add a name.":"أضف اسماً.","Add a valid email.":"أضف بريداً إلكترونياً صحيحاً.","Saved.":"تم الحفظ.",
+"Copied into a new plan for today.":"تم النسخ إلى خطة جديدة لليوم.","Plan withdrawn.":"تم سحب الخطة.","Demo reset. Sign in again.":"تمت إعادة ضبط العرض. سجّل الدخول مجدداً.","The file must be a PDF.":"يجب أن يكون الملف PDF.","The file is over 15 MB.":"الملف أكبر من 15 ميغابايت.",
+"Arabic PDF added. It's translated to English when you submit.":"تمت إضافة ملف PDF بالعربية. ستتم ترجمته إلى الإنجليزية عند الإرسال.","PDF added. Fill the stream details and tick the compliance checks.":"تمت إضافة ملف PDF. املأ تفاصيل البث وضع علامة على بنود الالتزام.",
+"Your Arabic text will be translated to English for the team.":"سيُترجم نصك العربي إلى الإنجليزية للفريق.","Language set to English.":"تم ضبط لغة الكتابة على الإنجليزية.",
+"Discard your changes?":"تجاهل التغييرات؟","You have changes that are not submitted. If you leave now they are lost.":"لديك تغييرات لم تُرسل. إذا غادرت الآن ستضيع.","Discard changes":"تجاهل التغييرات","Keep editing":"متابعة التعديل",
+"Withdraw this plan?":"سحب هذه الخطة؟","It is removed from the approval list. You can submit a new one any time.":"ستُزال من قائمة الموافقة. يمكنك إرسال خطة جديدة في أي وقت.","Withdraw":"سحب","Discard this plan?":"تجاهل هذه الخطة؟","Everything you typed or uploaded here is removed.":"سيُحذف كل ما كتبته أو رفعته هنا.",
+"Discard this live check?":"تجاهل هذه المراجعة؟","Counts, ticks, screenshots and feedback for this stream are removed.":"ستُحذف الأعداد والعلامات ولقطات الشاشة والملاحظات لهذا البث.","Keep going":"متابعة","Switch stream?":"تبديل البث؟","Counts, ticks and screenshots for the current stream are removed.":"ستُحذف الأعداد والعلامات ولقطات الشاشة للبث الحالي.","Switch":"تبديل",
+"Request changes":"طلب تعديلات","The host sees this note on their plan.":"يرى المقدّم هذه الملاحظة على خطته.","What should the host change?":"ما الذي يجب على المقدّم تعديله؟","Send to host":"إرسال إلى المقدّم",
+"Waiting for your approval.":"بانتظار موافقتك.","Read the plan and its AI score, then approve it or ask for changes.":"اقرأ الخطة وتقييمها، ثم وافق أو اطلب تعديلات.","Under approval.":"قيد الموافقة.",
+"Download plan + AI score":"تنزيل الخطة + التقييم","Approve":"موافقة","Approved plans are locked":"الخطط الموافق عليها مقفلة","Edit & resubmit":"تعديل وإعادة إرسال","Edit":"تعديل","Use as template":"استخدام كقالب",
+"Plan AI score":"تقييم الذكاء الاصطناعي للخطة","Scored by AI when you submitted":"قيّمها الذكاء الاصطناعي عند إرسالك","Structure":"الهيكل","CTAs":"الدعوات","Compliance":"الالتزام","Clarity":"الوضوح",
+"Run of show covers the whole stream.":"تسلسل البث يغطي البث كاملاً.","Add segments so the whole stream is planned.":"أضف فقرات لتخطيط البث كاملاً.","Good CTA mix, exact words written.":"مزيج جيد من الدعوات، والكلمات مكتوبة.","Plan at least one CTA every 15 minutes.":"خطط لدعوة واحدة على الأقل كل 15 دقيقة.",
+"All four compliance points confirmed.":"تم تأكيد بنود الالتزام الأربعة.","Some compliance points are not confirmed.":"بعض بنود الالتزام غير مؤكدة.","Exact words are written out.":"الكلمات مكتوبة بالضبط.","Write the exact words you will say.":"اكتب الكلمات التي ستقولها بالضبط.",
+"Scored from the English translation. Opening, analysis and closing parts found.":"تم التقييم من الترجمة الإنجليزية. وُجدت أجزاء الافتتاحية والتحليل والختام.","Opening, analysis and closing parts found.":"وُجدت أجزاء الافتتاحية والتحليل والختام.","CTA lines found; give each one a reason to act.":"وُجدت جمل الدعوات؛ أعطِ كل واحدة سبباً للتفاعل.","Readable; a couple of sections are long.":"مقروءة؛ بعض الأقسام طويلة.",
+"Overall AI score":"التقييم الإجمالي","Segments covered":"الفقرات المنجزة","CTAs said":"الدعوات المذكورة","Checks passed":"البنود المحققة","Translated from Arabic by AI":"مترجم من العربية بالذكاء الاصطناعي","Original (Arabic)":"النص الأصلي (العربية)",
+"AI analysis of the screenshots":"تحليل الذكاء الاصطناعي للقطات الشاشة","Risk disclaimer is pinned in the chat":"إخلاء المسؤولية مثبّت في الدردشة","Risk disclaimer not visible in any screenshot":"إخلاء المسؤولية غير ظاهر في أي لقطة","Chart labels are readable and key levels are marked":"تسميات الرسم واضحة والمستويات الرئيسية محددة",
+"Chat is active and viewer questions are being answered":"الدردشة نشطة ويتم الرد على أسئلة المشاهدين","Few chat replies visible; ask viewers a question more often":"ردود قليلة في الدردشة؛ اسأل المشاهدين أكثر","Not seen during the live":"لم يُلاحظ أثناء البث",
+"Risk disclaimer said and pinned":"ذُكر إخلاء المسؤولية وثُبّت","Stop loss explained before every entry":"شُرح وقف الخسارة قبل كل دخول","No profit promises":"لا وعود بالأرباح","Recapped for newcomers":"تلخيص للمنضمين الجدد","Answered viewer questions":"الرد على أسئلة المشاهدين","Calm trading, no revenge trades":"تداول هادئ بلا صفقات انتقامية","Video and audio stayed clear":"الصوت والصورة واضحان","No long silences":"لا فترات صمت طويلة",
+"Not live checked yet":"لم تتم المراجعة المباشرة بعد","Follow this stream to count CTAs, tick the checks and send feedback.":"تابع هذا البث لعدّ الدعوات ووضع العلامات وإرسال الملاحظات.","Start live check":"بدء المراجعة المباشرة",
+"Arabic":"العربية","original":"الأصلي","Open PDF":"فتح PDF","Demo file":"ملف تجريبي","English translation":"الترجمة الإنجليزية","Download English":"تنزيل بالإنجليزية","Original text (Arabic)":"النص الأصلي (العربية)",
+"Theme":"الموضوع","Goals":"الأهداف","Targets":"الأهداف الرقمية","Recap every":"ملخص كل","Questions":"الأسئلة","If quiet":"إذا كان هادئاً","No segments.":"لا توجد فقرات.","No CTAs.":"لا توجد دعوات.",
+"No lives yet. After the stream, the score and feedback show up here.":"لا توجد بثوث بعد. بعد البث يظهر التقييم والملاحظات هنا.","Waiting for live check":"بانتظار المراجعة المباشرة","Got it":"فهمت","Read":"مقروء","Open plan":"فتح الخطة",
+"Live monitor":"مراقب البث","Ops":"العمليات","Approves plans":"يوافق على الخطط","I write in":"أكتب بـ","English":"الإنجليزية","Arabic (العربية), translated to English for the team":"العربية، تُترجم إلى الإنجليزية للفريق","Sign out":"تسجيل الخروج","App language":"لغة التطبيق",
+"Today & upcoming":"اليوم والقادم","Last 7 days":"آخر 7 أيام","All dates":"كل التواريخ","Pick a date":"اختر تاريخاً","All hosts":"كل المقدّمين","Status":"الحالة","All plans":"كل الخطط","Approved, not checked yet":"موافق عليها، لم تُراجع بعد","Live checked":"تمت مراجعتها","Show all dates":"عرض كل التواريخ",
+"Stream":"البث","Choose an approved plan…":"اختر خطة موافقاً عليها…","checked":"تمت المراجعة","Follower":"المتابِع","Who is following?":"من يتابع؟","Plan translated AR → EN":"الخطة مترجمة من العربية",
+"Only approved plans can be followed.":"يمكن متابعة الخطط الموافق عليها فقط.","No approved plans yet.":"لا توجد خطط موافق عليها بعد.","Stream ended":"انتهى البث","Stream time":"وقت البث","Start stream":"بدء البث","Resume":"استئناف","Pause":"إيقاف مؤقت","End stream":"إنهاء البث",
+"Since last CTA":"منذ آخر دعوة","Since last recap":"منذ آخر ملخص","Count":"العد","Checks":"البنود","Screenshots":"لقطات الشاشة","Finish":"الإنهاء","Engagement":"التفاعل","Recap + welcome newcomers":"ملخص + ترحيب بالجدد","Questions asked to viewers":"أسئلة طُرحت على المشاهدين",
+"Any CTA":"أي دعوة","This plan is a PDF, so count every CTA here":"هذه الخطة PDF، لذا عُدّ كل الدعوات هنا","One less":"واحد أقل","One more":"واحد أكثر","Now":"الآن","During the live":"أثناء البث","Tick each one you saw. Leave it empty if it didn't happen.":"ضع علامة على ما رأيته. اتركه فارغاً إن لم يحدث.",
+"Add at least one per platform. AI reads them and reports what it sees.":"أضف لقطة واحدة على الأقل لكل منصة. يقرأها الذكاء الاصطناعي ويخبرك بما يراه.","Add":"إضافة","Analyse with AI":"التحليل بالذكاء الاصطناعي","Analyse again":"تحليل مجدداً","AI output":"نتيجة الذكاء الاصطناعي","Demo output":"نتيجة تجريبية",
+"Checklist":"قائمة التحقق","Follower picked":"تم اختيار المتابِع","Analyse the screenshots first.":"حلّل لقطات الشاشة أولاً.","Use Arabic example":"استخدام مثال عربي","What went well, what to change next time… (English or Arabic)":"ما الذي سار جيداً، وما الذي يجب تغييره في المرة القادمة… (بالإنجليزية أو العربية)",
+"Arabic detected.":"تم اكتشاف العربية.","AI translates it to English when you send. Everyone sees the English, and the original is kept.":"يترجمها الذكاء الاصطناعي إلى الإنجليزية عند الإرسال. يرى الجميع النسخة الإنجليزية، ويُحفظ الأصل.","Finish the checklist to send":"أكمل القائمة للإرسال",
+"Team roster":"قائمة الفريق","Host overview":"نظرة على المقدّمين","Export spreadsheet":"تصدير جدول البيانات","Plans":"الخطط","Changes":"تعديلات","Plan AI":"تقييم الخطة","Live checks":"المراجعات","Live AI":"تقييم البث","None":"لا شيء",
+"Show":"عرض","Active":"نشط","Left":"غادر","left":"غادر","All":"الكل","KOL hosts":"المقدّمون (KOL)","Ops / live monitors":"العمليات / مراقبو البث","Add person":"إضافة شخص","Nobody here.":"لا أحد هنا.","Mark as left":"تعليم كمغادر","Mark as active again":"إعادة التفعيل",
+"Name / nickname":"الاسم / اللقب","e.g. Rio":"مثال: ريو","Invite email":"بريد الدعوة","Role":"الدور","Writes in":"يكتب بـ","Can approve plans":"يمكنه الموافقة على الخطط","Invited on":"تاريخ الدعوة","Save":"حفظ","More":"المزيد","Back":"رجوع"
+};
+const andAr=s=>s.replace(/, /g,"، ").replace(/ and /g," و");
+const PAT=[
+ [/^Hello, (.+)$/,m=>"مرحباً، "+m[1]],
+ [/^(\d+) plans? to approve$/,m=>"بانتظار الموافقة: "+m[1]],
+ [/^(\d+) streams? to live check$/,m=>"للمراجعة المباشرة: "+m[1]],
+ [/^Approved by (.+?)\. Plan AI score (\d+)\.$/,m=>"وافق عليها "+m[1]+". تقييم الخطة "+m[2]+"."],
+ [/^Waiting for (.+)\. Plan AI score (\d+)\.$/,m=>"بانتظار "+andAr(m[1])+". تقييم الخطة "+m[2]+"."],
+ [/^Read (.+)'s note, edit and resubmit\.$/,m=>"اقرأ ملاحظة "+m[1]+"، عدّل وأعد الإرسال."],
+ [/^(.+) live · from (.+)$/,m=>"بث "+m[1]+" · من "+m[2]],
+ [/^(\d+) plans? needs? changes\.$/,m=>"خطط تحتاج تعديلات: "+m[1]+"."],
+ [/^Live (\d+)$/,m=>"البث "+m[1]],
+ [/^Overall (\d+)$/,m=>"الإجمالي "+m[1]],
+ [/^Segment (\d+)$/,m=>"الفقرة "+m[1]],
+ [/^CTA (\d+)$/,m=>"دعوة "+m[1]],
+ [/^Submitted\. AI score (\d+)(, English translation ready)?\. Waiting for (.+)\.$/,m=>"تم الإرسال. تقييم الذكاء الاصطناعي "+m[1]+(m[2]?"، الترجمة الإنجليزية جاهزة":"")+". بانتظار "+andAr(m[3])+"."],
+ [/^Signed in as (.+)\.$/,m=>"تم تسجيل الدخول باسم "+m[1]+"."],
+ [/^Approved\. (.+) can go live\.$/,m=>"تمت الموافقة. يمكن لـ"+m[1]+" بدء البث."],
+ [/^Sent to (.+?)( \(translated to English\))?\. It shows in their lives\.$/,m=>"تم الإرسال إلى "+m[1]+(m[2]?" (مترجمة إلى الإنجليزية)":"")+". تظهر في بثوثه."],
+ [/^Sent to (.+)\.$/,m=>"تم الإرسال إلى "+m[1]+"."],
+ [/^Write feedback for (.+)\.$/,m=>"اكتب ملاحظات لـ"+m[1]+"."],
+ [/^(.+) added\.$/,m=>"تمت إضافة "+m[1]+"."],
+ [/^(.+)'s plan$/,m=>"خطة "+m[1]],
+ [/^Plan for (.+)$/,m=>"خطة "+m[1]],
+ [/^(\d+) min$/,m=>m[1]+" دقيقة"],
+ [/^(\d+) min planned$/,m=>m[1]+" دقيقة مخططة"],
+ [/^([−+]1) min$/,m=>m[1]+" دقيقة"],
+ [/^Every (\d+) min$/,m=>"كل "+m[1]+" دقيقة"],
+ [/^Approved by (.+)$/,m=>"وافق عليها "+m[1]],
+ [/^at (\S+)\. The host can go live\.$/,m=>"الساعة "+m[1]+". يمكن للمقدّم بدء البث."],
+ [/^at (\S+)\. You can go live with this plan\.$/,m=>"الساعة "+m[1]+". يمكنك بدء البث بهذه الخطة."],
+ [/^Changes requested by (.+):$/,m=>"طلب "+m[1]+" تعديلات:"],
+ [/^You can read and download plans\. (.+) approve them\.$/,m=>"يمكنك قراءة الخطط وتنزيلها. "+andAr(m[1])+" يوافقون عليها."],
+ [/^(.+) approve plans(\.?)$/,m=>andAr(m[1])+" يوافقون على الخطط"+m[2]],
+ [/^Scored by AI when (.+) submitted$/,m=>"قيّمها الذكاء الاصطناعي عند إرسال "+m[1]],
+ [/^[Cc]hecked by (.+)$/,m=>"راجعها "+m[1]],
+ [/^Feedback from (.+)$/,m=>"ملاحظات من "+m[1]],
+ [/^Feedback for (.+)$/,m=>"ملاحظات لـ"+m[1]],
+ [/^Send to (.+)$/,m=>"إرسال إلى "+m[1]],
+ [/^Peak viewers visible: about (\d+)$/,m=>"ذروة المشاهدين الظاهرة: حوالي "+m[1]],
+ [/^Follow \/ Telegram CTA on screen in (\d+) of (\d+) screenshots$/,m=>"دعوة المتابعة / تلغرام ظاهرة في "+m[1]+" من "+m[2]+" لقطات"],
+ [/^Now: (.+)$/,m=>"الآن: "+m[1]],
+ [/^AI is reading (\d+) screenshots?…$/,m=>"الذكاء الاصطناعي يقرأ "+m[1]+" لقطات…"],
+ [/^Screenshots: (.+) \((\d+)\)$/,m=>"لقطات الشاشة: "+m[1]+" ("+m[2]+")"],
+ [/^(Screenshots|segments|CTAs|checks) (\S+) \((\d+%)\)$/,m=>({Screenshots:"لقطات الشاشة",segments:"الفقرات",CTAs:"الدعوات",checks:"البنود"})[m[1]]+" "+m[2]+" ("+m[3]+")"],
+ [/^No plans for (.+)\.$/,()=>"لا توجد خطط في هذه الفترة."],
+ [/^invited (.+)$/,m=>"دُعي في "+m[1]],
+ [/^(\d+) plans$/,m=>m[1]+" خطط"],
+ [/^(\d+) lives$/,m=>m[1]+" بثوث"],
+ [/^Edit (.+)$/,m=>"تعديل "+m[1]]
+];
+function tr(s){
+  if(L()!=="ar"||s==null) return s;
+  const t=String(s).trim(); if(!t||!/[A-Za-z]/.test(t)) return s;
+  if(AR[t]) return AR[t];
+  for(const [re,fn] of PAT){ const m=t.match(re); if(m) return fn(m); }
+  if(t.includes(" · ")) return t.split(" · ").map(x=>tr(x)).join(" · ");
+  return t;
+}
+const SKIP=".fb,.trbox,.vseg,dd,textarea,script,style,[data-nt],.li-note";
+const ORIG=new WeakMap();
+function xl(root){
+  if(!root) return;
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT); let n; const list=[];
+  while((n=w.nextNode())) list.push(n);
+  if(L()!=="ar"){ list.forEach(n=>{ if(ORIG.has(n)){ n.nodeValue=ORIG.get(n); ORIG.delete(n); } }); return; }
+  list.forEach(n=>{ const p=n.parentElement; if(!p||p.closest(SKIP)) return; const raw=n.nodeValue, t=raw.trim(); if(!t||!/[A-Za-z]/.test(t)) return; const o=tr(t); if(o!==t){ ORIG.set(n,raw); n.nodeValue=raw.replace(t,o); } });
+  root.querySelectorAll("[placeholder],[aria-label]").forEach(el=>{ if(el.closest("[data-nt]")) return; ["placeholder","aria-label"].forEach(a=>{ const v=el.getAttribute(a); if(v) el.setAttribute(a,tr(v)); }); });
+}
+function applyLang(){ const ar=L()==="ar"; document.documentElement.lang=ar?"ar":"en"; document.documentElement.dir=ar?"rtl":"ltr"; }
+const langSw=()=>'<div class="langsw" data-nt role="group" aria-label="App language"><button type="button" data-a="setui" data-v="en" class="'+(L()==="en"?"on":"")+'">English</button><button type="button" data-a="setui" data-v="ar" class="ar '+(L()==="ar"?"on":"")+'" lang="ar">العربية</button></div>';
+
+const svg=p=>'<svg class="ic" viewBox="0 0 24 24">'+p+'</svg>';
+const IC={
+  home:svg('<path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>'),
+  doc:svg('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>'),
+  plus:svg('<path d="M12 5v14M5 12h14"/>'),
+  play:svg('<circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/>'),
+  user:svg('<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'),
+  users:svg('<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>'),
+  live:svg('<circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4M7.8 16.2a6 6 0 0 1 0-8.4M19.1 4.9a10 10 0 0 1 0 14.2M4.9 19.1a10 10 0 0 1 0-14.2"/>'),
+  review:svg('<path d="M11 6h10M11 12h10M11 18h10"/><path d="m3 6 1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/>'),
+  check:svg('<path d="M20 6 9 17l-5-5"/>'),
+  okc:svg('<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>'),
+  clock:svg('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
+  x:svg('<path d="M18 6 6 18M6 6l12 12"/>'),
+  dl:svg('<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>'),
+  cal:svg('<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>'),
+  img:svg('<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/>'),
+  spark:svg('<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/>'),
+  down:'<svg class="ic" viewBox="0 0 24 24" style="width:15px;height:15px"><path d="m6 9 6 6 6-6"/></svg>',
+  right:svg('<path d="m9 6 6 6-6 6"/>'),
+  left:svg('<path d="M19 12H5M11 6l-6 6 6 6"/>'),
+  lock:svg('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'),
+  target:svg('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/>'),
+  globe:svg('<path d="M4 5h8M8 3v2M6 5c0 4 3 7 6 8M10 5c0 4-3 7-7 8"/><path d="m13 21 4-9 4 9M14.5 18h5"/>'),
+  g:'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="#4285F4" d="M22.6 12.3c0-.8-.1-1.5-.2-2.3H12v4.3h6a5.1 5.1 0 0 1-2.2 3.4v2.8h3.6c2-1.9 3.2-4.7 3.2-8.2z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.4-2.7l-3.6-2.8c-1 .7-2.3 1.1-3.8 1.1-2.9 0-5.4-2-6.3-4.6H2v2.9A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.7 14c-.2-.7-.4-1.4-.4-2.1s.1-1.4.4-2.1V7H2A11 11 0 0 0 2 17l3.7-3z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.6l3.2-3.2A11 11 0 0 0 2 7l3.7 2.9C6.6 7.3 9.1 5.4 12 5.4z"/></svg>'
+};
+const MNT='<svg class="mnt" viewBox="0 0 300 160" preserveAspectRatio="none" aria-hidden="true"><circle cx="250" cy="14" r="22" fill="rgba(255,255,255,.10)"/><path d="M0 160 L120 30 L185 100 L235 60 L300 115 L300 160Z" fill="rgba(255,255,255,.10)"/><path d="M70 160 L180 75 L300 160Z" fill="rgba(255,255,255,.12)"/></svg>';
+
+const PLATFORMS=["TikTok","Facebook","YouTube","Binance Square","X / Twitter","Other"];
+const CTA_TYPES=[["follow","Follow"],["community","Join group (TG / VIP)"],["register","Sign up (link / referral code)"],["event","Deposit / trading event"],["engage","Like · share · comment"],["notify","Live notification"],["next","Announce next stream"],["other","Other"]];
+const ctaLabel=t=>(CTA_TYPES.find(c=>c[0]===t)||[0,"Other"])[1];
+const COMP=[["risk","I will say the risk disclaimer in the opening and pin it"],["noPromise","I will not promise profits or a win rate"],["slFirst","I explain stop loss and invalidation before every entry"],["tech","Camera, audio, light, connection and chart labels checked"]];
+const CHECKS=[["disclaimer","Risk disclaimer said and pinned"],["sl","Stop loss explained before every entry"],["nopromise","No profit promises"],["recap","Recapped for newcomers"],["chat","Answered viewer questions"],["calm","Calm trading, no revenge trades"],["tech","Video and audio stayed clear"],["nodead","No long silences"]];
+const ROLE={host:"Host",assistant:"Live monitor",ops:"Ops",owner:"Owner"};
+
+const EX={
+  market:"BTC, ETH, Gold (XAU)",topic:"Daily trend vs 15m pullback: where buyers must hold today",
+  goals:"Grow followers daily with value content. Keep viewers through recaps every 15 min. Move engaged viewers into the Telegram community.",
+  tFollow:"300",tPeak:"450",tWatch:"4:00",recap:"15",duration:"120",
+  questions:"Are you bullish or bearish on BTC right now?\nWhat timeframe are you watching?\nWant me to explain this FVG?",
+  quiet:"Teach one beginner concept: higher highs / higher lows, and how to tell a pullback from a reversal.",
+  segments:[
+    {name:"Opening",from:"0",to:"10",content:"Welcome everyone, remind them we are live daily at 8pm. Today's agenda: BTC daily trend, 15m pullback, 1-2 planned setups. Say the educational disclaimer.",cta:"New here? Tap follow so you catch tomorrow's live at 8pm, BTC and gold every day."},
+    {name:"Market review",from:"10",to:"30",content:"Daily + 4H: key levels, trend, liquidity, order blocks, FVGs. Give bullish and bearish scenarios with the level that decides between them.",cta:"Comment bullish or bearish, I'll read your answers in the next recap."},
+    {name:"Live analysis",from:"30",to:"100",content:"Only planned setups. Before any entry: setup, entry, invalidation, stop loss, target, R:R. Skip weak setups and say why. Recap every 15 min for newcomers.",cta:"Today's full level map is pinned in our Telegram, link in bio, free to join."},
+    {name:"Closing",from:"100",to:"120",content:"Recap every trade (TP / SL / BE) and one lesson. Answer last questions. Preview tomorrow's topic.",cta:"Same time tomorrow: market structure. Follow and turn on live alerts so you don't miss it."}
+  ],
+  ctas:[
+    {type:"follow",script:"If this breakdown helped, tap follow. I'm live every day at 8pm with the same level map.",times:"5",when:"Opening, every recap, closing"},
+    {type:"community",script:"Today's levels and the trade log are in our Telegram group, link in bio, free to join, no pressure to trade.",times:"3",when:"After market review, mid-session, closing"},
+    {type:"engage",script:"Drop a like if you want me to explain this FVG step by step.",times:"3",when:"During analysis"},
+    {type:"next",script:"Tomorrow: market structure, break of structure vs change of character. Same time.",times:"1",when:"Closing"}
+  ]
+};
+
+/* ===== 03-data.js ===== */
+
+ROLE.other="Other";
+const PDF_MAX=15*1048576, PDF_PART=700000;
+
+/* ---------- state ---------- */
+const S={
+  ui:store("lpd-sl")==="ar"?"ar":"en", uiFromServer:false,
+  boot:"load", user:null, uid:null, isOwner:false, me:{email:"",name:""}, acctEh:"", db:null, sample:null, assets:null,
+  plans:[], checks:{}, fb:{}, hostList:[], staff:[], roster:[], members:{}, seen:{},
+  ld:{plans:false,hosts:false,staff:false}, rosterLoaded:false, membersLoaded:false, connErr:false,
+  r:{tab:"home",v:"list"}, hist:[], draft:null, dirty:false, open:{}, mcb:null, stale:false,
+  rf:{range:"today",day:"",host:"",status:"all"}, of:{range:"today",day:""}, oview:"roster", rshow:"active",
+  monId:tabGet("lpd-mon")||"", panel:"count", aiBusy:{}, analysing:"", shotBusy:0, pdfBusy:0, showOrig:{}, fbDraft:{}
+};
+
+/* ---------- who is signed in ---------- */
+const ownerName=()=>APP.ownerName||(S.me.name||"").split(" ")[0]||"Owner";
+const ehHit=x=>!!(x&&!x.uid&&x.eh&&S.acctEh&&x.eh===S.acctEh);
+function myHost(){ if(!S.uid) return null; return S.hostList.find(h=>h.uid===S.uid)||S.hostList.find(ehHit)||null; }
+function myStaff(){ if(!S.uid) return null; return S.staff.find(s=>s.uid&&s.uid===S.uid)||S.staff.find(ehHit)||null; }
+function defaultApprover(name){ return (APP.defaultApprovers||[]).map(hostKey).indexOf(hostKey(name))>=0; }
+const staffApprover=s=>!!s&&s.role!=="host"&&(typeof s.approver==="boolean"?s.approver:defaultApprover(s.name));
+const rosterApprover=r=>!!r&&r.role!=="host"&&(typeof r.approver==="boolean"?r.approver:defaultApprover(r.name));
+function role(){ if(S.isOwner) return "owner"; if(myHost()) return "host"; const s=myStaff(); return s?(s.role==="assistant"?"assistant":s.role==="ops"?"ops":"other"):null; }
+function me(){
+  const r=role();
+  if(r==="owner") return {id:"owner",name:ownerName(),role:"owner",email:S.me.email,approver:true};
+  if(r==="host"){ const h=myHost(); return {id:h.id,name:h.name,role:"host",email:S.me.email,approver:false}; }
+  const s=myStaff()||{}; return {id:s.id||"",name:s.name||S.me.name||"",role:r||"other",email:S.me.email,approver:staffApprover(s)};
+}
+const isHost=()=>role()==="host";
+const isOwner=()=>S.isOwner;
+const canApprove=()=>!!me().approver;
+function approverNames(){ return listJoin([ownerName()].concat(S.staff.filter(staffApprover).map(s=>s.name))); }
+function staffName(id){ if(!id) return ""; if(id==="owner") return ownerName(); const s=S.staff.find(x=>x.id===id)||S.roster.find(x=>x.id===id); return s?s.name:""; }
+
+/* ---------- plans ---------- */
+function normPlan(d,id){
+  const p=Object.assign({},d); p.id=id;
+  p.host=String(d.host||""); p.date=String(d.date||""); p.start=String(d.start||""); p.duration=num(d.duration,120);
+  p.platforms=planPlatforms(d);
+  p.segments=Array.isArray(d.segments)?d.segments:[]; p.ctas=Array.isArray(d.ctas)?d.ctas:[];
+  p.pdfs=(Array.isArray(d.pdfs)?d.pdfs:[]).filter(x=>x&&x.id);
+  p.source=d.source==="pdf"||d.source==="form"?d.source:(p.segments.length||!p.pdfs.length?"form":"pdf");
+  p.pdf=p.pdfs[0]||null;
+  p.status=["review","approved","changes"].indexOf(d.status)>=0?d.status:(p.date>=TODAY?"review":"old");
+  return p;
+}
+const planById=id=>S.plans.find(p=>p.id===id);
+const aiScore=p=>p&&p.ai&&p.ai.score!=null&&isFinite(+p.ai.score)?Math.round(+p.ai.score):null;
+const isMine=p=>{ const m=myHost(); return !!m&&((S.uid&&p.authorId===S.uid)||hostKey(p.host)===hostKey(m.name)); };
+const myPlans=()=>S.plans.filter(isMine).sort((a,b)=>b.date.localeCompare(a.date)||b.start.localeCompare(a.start));
+const planText=p=>[p.topic,p.goals,p.questions,p.quiet].concat(p.segments.map(s=>s.name+" "+s.content+" "+s.cta),p.ctas.map(c=>c.script+" "+c.when)).join(" ");
+const planIsAr=p=>p.srcLang==="ar"||!!(p.ai&&p.ai.lang==="ar")||hasAr(planText(p));
+const pdfIsAr=p=>!!(p.ai&&p.ai.lang==="ar")||hasAr(p.pdf&&p.pdf.name);
+function pdfUsed(id,exceptPlan){ return S.plans.some(p=>p.id!==exceptPlan&&p.pdfs.some(x=>x.id===id)); }
+
+/* ---------- live checks (checks/<planId>) ---------- */
+const cntChecks=o=>CHECKS.filter(c=>o&&o[c[0]]).length;
+const segDone=(c,i)=>!!(c&&c.segs&&c.segs[i]&&c.segs[i].s==="d");
+const ctaKeys=p=>p.ctas.length?p.ctas.map((x,i)=>String(i)):["any"];
+const ctaN=(c,k)=>((c&&c.cta&&c.cta[k])||[]).length;
+function elapsed(c){ if(!c||!c.startedAt) return 0; return ((c.endedAt||c.pausedAt||Date.now())-c.startedAt)/60000+num(c.offset); }
+const started=c=>!!(c&&c.startedAt);
+const running=c=>started(c)&&!c.endedAt&&!c.pausedAt;
+function execScore(p,c){
+  c=c||{};
+  const n=p.segments.length, segD=p.segments.filter((s,i)=>segDone(c,i)).length, segPct=n?segD/n*100:100;
+  const planned=sum(p.ctas.map(x=>num(x.times,1))), said=sum(Object.keys(c.cta||{}).map(k=>(c.cta[k]||[]).length));
+  const ctaPct=planned?Math.min(100,said/planned*100):100, chk=cntChecks(c.chk), chkPct=chk/CHECKS.length*100, ai=c.ai&&c.ai.score!=null?num(c.ai.score):0;
+  return {total:Math.round(ai*0.4+segPct*0.2+ctaPct*0.2+chkPct*0.2),segD,ai,said,planned,chk};
+}
+function legacyFb(pid){ const f=S.fb[pid]; return ((f&&f.items)||[]).map(x=>String(x.zh||x.text||"")).filter(Boolean).join("\n\n"); }
+function liveFor(pid){
+  const c=S.checks[pid], p=planById(pid); if(!c||!p) return null;
+  const legacy=!c.done&&!!c.endedAt; if(!c.done&&!legacy) return null;
+  const ex=execScore(p,c);
+  return {id:pid,planId:pid,host:p.host,monitor:c.byName||staffName(c.watcher)||"—",at:c.doneAt||c.endedAt||c.updatedAt||0,
+    score:c.score!=null?Math.round(num(c.score)):(p.streamAi&&p.streamAi.score!=null?Math.round(num(p.streamAi.score)):ex.total),
+    seg:{d:ex.segD,n:p.segments.length},ctaSaid:ex.said,ctaPlanned:ex.planned,checks:c.chk||{},ai:c.ai||null,
+    feedback:c.feedback||legacyFb(pid)||"",orig:c.orig||"",read:legacy||!!c.read,legacy};
+}
+const allLives=()=>S.plans.map(p=>liveFor(p.id)).filter(Boolean);
+
+/* the stream this tab follows: local copy first, saved shortly after each change */
+let ckPend=null, ckT=null;
+function ckOf(id){ return (ckPend&&ckPend.id===id)?ckPend.data:(S.checks[id]||{}); }
+function mutCk(fn,id){
+  id=id||S.monId; if(!id) return;
+  const cur=clone(ckOf(id));
+  if(!cur.watcher&&!S.isOwner&&me().id) cur.watcher=me().id;
+  fn(cur); cur.updatedAt=Date.now(); cur.checker=S.uid||null;
+  ckPend={id,data:cur}; S.checks[id]=cur; render();
+  clearTimeout(ckT); ckT=setTimeout(flushCk,600);
+}
+async function flushCk(){
+  if(!ckPend||!S.db) return; const x=ckPend;
+  try{ await S.db.doc("checks/"+x.id).set(x.data); if(ckPend===x) ckPend=null; }
+  catch(e){ toast("Not saved yet. Check your connection."); clearTimeout(ckT); ckT=setTimeout(flushCk,4000); }
+}
+
+/* ---------- start-up ---------- */
+async function boot(){
+  render();
+  if(!window.claude||!window.claude.use){ S.boot="offline"; render(); return; }
+  try{
+    S.user=await window.claude.use("user");
+    S.uid=await S.user.id(); S.isOwner=await S.user.isOwner(); S.me=await S.user.me()||{email:"",name:""};
+    S.acctEh=S.me.email?await sha(S.me.email):"";
+    S.db=await window.claude.use("db");
+  }catch(e){ S.boot="offline"; render(); return; }
+  window.claude.use("sample").then(s=>{ S.sample=s; }).catch(()=>{});
+  window.claude.use("assets").then(a=>{ S.assets=a; }).catch(()=>{});
+  if(window.lpdIsMember&&!window.lpdIsMember()){ S.boot="wait"; render(); return; }
+  const db=S.db, err=()=>{ S.connErr=true; softRender(); };
+  db.doc("seen/"+S.uid).onSnapshot(s=>{ const d=s.exists?s.data():null; if(d&&(d.ui==="ar"||d.ui==="en")&&!S.uiFromServer){ S.uiFromServer=true; if(d.ui!==S.ui){ S.ui=d.ui; store("lpd-sl",d.ui); softRender(); } } S.uiFromServer=true; },()=>{});
+  db.collection("plans").orderBy("updatedAt","desc").limit(1000).onSnapshot(snap=>{
+    S.plans=snap.docs.map(d=>normPlan(d.data(),d.id)); S.ld.plans=true; S.connErr=false; ready(); softRender();
+  },err);
+  db.collection("checks").limit(1000).onSnapshot(snap=>{
+    const m={}; snap.docs.forEach(d=>{ m[d.id]=d.data(); }); if(ckPend) m[ckPend.id]=ckPend.data; S.checks=m; softRender();
+  },()=>{});
+  db.collection("feedback").limit(1000).onSnapshot(snap=>{ const m={}; snap.docs.forEach(d=>{ m[d.id]=d.data(); }); S.fb=m; softRender(); },()=>{});
+  db.doc("hosts/list").onSnapshot(s=>{ const d=s.exists?s.data():null; S.hostList=(d&&Array.isArray(d.list))?d.list:[]; S.ld.hosts=true; if(S.isOwner) syncStaff(); ready(); softRender(); },()=>{ S.ld.hosts=true; ready(); });
+  db.doc("staff/list").onSnapshot(s=>{ const d=s.exists?s.data():null; S.staff=(d&&Array.isArray(d.list))?d.list:[]; S.ld.staff=true; if(S.isOwner) syncStaff(); ready(); softRender(); },()=>{ S.ld.staff=true; ready(); });
+  if(S.isOwner){
+    db.collection("roster").limit(500).onSnapshot(snap=>{
+      S.roster=snap.docs.map(d=>Object.assign({},d.data(),{id:d.id})); S.rosterLoaded=true;
+      hashRoster(()=>{ syncStaff(); ownerSync(); }); softRender();
+    },()=>{});
+    db.collection("seen").limit(500).onSnapshot(snap=>{ const m={}; snap.docs.forEach(d=>{ m[d.id]=d.data(); }); S.seen=m; ownerSync(); softRender(); },()=>{});
+    db.collection("members").limit(500).onSnapshot(snap=>{ const m={}; snap.docs.forEach(d=>{ m[d.id]=d.data(); }); S.members=m; S.membersLoaded=true; ownerSync(); },()=>{});
+  }
+}
+function ready(){
+  if(S.boot!=="load") { if(S.boot==="norole"&&role()){ S.boot="ready"; } return; }
+  if(!S.ld.plans||!S.ld.hosts||!S.ld.staff) return;
+  S.boot=role()?"ready":"norole"; render();
+}
+
+/* ---------- owner: keep the shared lists, invites and access in step with the team roster ---------- */
+const ROLE_ORDER={assistant:0,ops:1,other:2,host:3};
+function hashRoster(cb){
+  Promise.all(S.roster.map(r=>r.email?sha(r.email).then(h=>[r.id,h]):Promise.resolve([r.id,null])))
+    .then(a=>{ const m={}; a.forEach(x=>{ if(x[1]) m[x[0]]=x[1]; }); S.ehById=m; S.ehReady=true; cb&&cb(); })
+    .catch(()=>{ S.ehReady=true; cb&&cb(); });
+}
+function syncStaff(){
+  if(!S.isOwner||!S.db||!S.rosterLoaded||!S.ehReady) return;
+  if(S.ld.hosts){
+    const hl=S.roster.filter(r=>r.status!=="left"&&r.role==="host").map(r=>({id:r.id,name:r.name||"",uid:r.uid||null,eh:S.ehById[r.id]||null})).sort((a,b)=>a.name.localeCompare(b.name));
+    const ha=JSON.stringify(hl), hb=JSON.stringify(S.hostList.map(x=>({id:x.id,name:x.name,uid:x.uid||null,eh:x.eh||null})));
+    if(ha!==hb&&S.hostsWriting!==ha){ S.hostsWriting=ha; S.db.doc("hosts/list").set({list:hl,updatedAt:Date.now()}).catch(()=>{ S.hostsWriting=null; }); }
+  }
+  if(!S.ld.staff) return;
+  const list=S.roster.filter(r=>r.status!=="left"&&r.role!=="host").map(r=>({id:r.id,name:r.name||"",role:r.role||"other",uid:r.uid||null,review:true,approver:rosterApprover(r),eh:S.ehById[r.id]||null}))
+    .sort((a,b)=>(ROLE_ORDER[a.role]-ROLE_ORDER[b.role])||a.name.localeCompare(b.name));
+  const a=JSON.stringify(list), b=JSON.stringify(S.staff.map(x=>({id:x.id,name:x.name,role:x.role,uid:x.uid||null,review:true,approver:!!x.approver,eh:x.eh||null})));
+  if(a===b||S.staffWriting===a) return; S.staffWriting=a;
+  S.db.doc("staff/list").set({list,updatedAt:Date.now()}).catch(()=>{ S.staffWriting=null; });
+}
+function ownerSync(){
+  if(!S.isOwner||!S.db||!S.rosterLoaded) return;
+  if(!S.roster.length&&!S.seeded&&Array.isArray(CFG.seedRoster)&&CFG.seedRoster.length){
+    S.seeded=true;
+    CFG.seedRoster.forEach(r=>{ S.db.collection("roster").add({name:r.name,email:r.email||"",role:r.role||"host",review:r.role!=="host",kol:"",note:"",invited:r.invited||TODAY,status:"active",uid:null,createdAt:Date.now(),updatedAt:Date.now()}).catch(()=>{}); });
+    return;
+  }
+  const want={};
+  S.roster.forEach(r=>{ const em=String(r.email||"").trim().toLowerCase(); if(em&&r.status!=="left") want[em]={role:r.role||"other",name:r.name||"",approver:rosterApprover(r)}; });
+  const sig=JSON.stringify(want);
+  if(sig!==S.invSig){ S.invSig=sig;
+    S.db.collection("invites").get().then(q=>{
+      const have={}; q.docs.forEach(d=>{ have[d.id]=d.data(); });
+      Object.keys(want).forEach(em=>{ const h=have[em]; if(!h||h.role!==want[em].role||h.name!==want[em].name||!!h.approver!==want[em].approver) S.db.doc("invites/"+em).set(want[em]).catch(()=>{}); });
+      Object.keys(have).forEach(em=>{ if(!want[em]) S.db.doc("invites/"+em).delete().catch(()=>{}); });
+    }).catch(()=>{ S.invSig=null; });
+  }
+  S.linking=S.linking||{};
+  /* people who signed up before they were added: link their login by email */
+  Object.keys(S.seen).forEach(uid=>{
+    const em=String((S.seen[uid]||{}).pemail||"").toLowerCase(); if(!em||S.roster.some(r=>r.uid===uid)) return;
+    const x=S.roster.find(r=>!r.uid&&r.status!=="left"&&String(r.email||"").trim().toLowerCase()===em);
+    if(x&&!S.linking[x.id]){ S.linking[x.id]=1; S.db.doc("roster/"+x.id).update({uid,updatedAt:Date.now()}).catch(()=>{ S.linking[x.id]=0; }); }
+  });
+  if(!S.membersLoaded) return;
+  Object.keys(S.members).forEach(uid=>{
+    const m=S.members[uid]||{}, em=String(m.email||"").toLowerCase();
+    if(m.role==="owner") return;
+    const r=S.roster.find(x=>x.uid===uid);
+    if(!r&&em){ const x=S.roster.find(y=>!y.uid&&String(y.email||"").trim().toLowerCase()===em); if(x&&!S.linking[x.id]){ S.linking[x.id]=1; S.db.doc("roster/"+x.id).update({uid,updatedAt:Date.now()}).catch(()=>{ S.linking[x.id]=0; }); } }
+    if(r&&r.status==="left") S.db.doc("members/"+uid).delete().catch(()=>{});
+    if(r&&r.status!=="left"){ const ap=rosterApprover(r); if(m.role!==r.role||!!m.approver!==ap) S.db.doc("members/"+uid).update({role:r.role||"other",approver:ap}).catch(()=>{}); }
+  });
+  S.roster.forEach(r=>{ if(r.uid&&r.status!=="left"&&!S.members[r.uid]) S.db.doc("members/"+r.uid).set({role:r.role||"other",approver:rosterApprover(r),email:String(r.email||"").toLowerCase(),at:Date.now(),via:"team list"}).catch(()=>{}); });
+}
+
+/* ---------- PDFs (stored in parts in the database) ---------- */
+async function uploadPdf(f){
+  const data=await new Promise((res,rej)=>{ const fr=new FileReader(); fr.onload=()=>{ const u=String(fr.result); res(u.slice(u.indexOf(",")+1)); }; fr.onerror=rej; fr.readAsDataURL(f); });
+  const n=Math.ceil(data.length/PDF_PART), ref=S.db.collection("files").doc();
+  await ref.set({name:f.name,size:f.size,type:"application/pdf",parts:n,by:S.uid||null,at:Date.now(),done:false});
+  for(let i=0;i<n;i++){ await ref.collection("parts").doc(String(i)).set({d:data.slice(i*PDF_PART,(i+1)*PDF_PART)}); S.pdfBusy=Math.max(1,Math.round((i+1)/n*100)); const b=$("#pdfProg"); if(b) b.style.width=S.pdfBusy+"%"; }
+  await ref.update({done:true});
+  return {id:ref.id,name:f.name.slice(0,120),size:f.size,at:Date.now()};
+}
+function deletePdf(id){ if(!id||!S.db) return; const ref=S.db.collection("files").doc(id); ref.get().then(s=>{ const n=s.exists?num(s.data().parts):0; for(let i=0;i<n;i++) ref.collection("parts").doc(String(i)).delete().catch(()=>{}); ref.delete().catch(()=>{}); }).catch(()=>{}); }
+async function openPdf(id,name,btn){
+  const old=btn?btn.innerHTML:"";
+  try{
+    if(btn){ btn.disabled=true; btn.textContent="…"; }
+    const meta=await S.db.collection("files").doc(id).get(); if(!meta.exists) throw 0;
+    const n=num(meta.data().parts), parts=[];
+    for(let i=0;i<n;i++){ const s=await S.db.collection("files").doc(id).collection("parts").doc(String(i)).get(); parts.push(s.exists?s.data().d:""); }
+    const bin=atob(parts.join("")), u8=new Uint8Array(bin.length); for(let k=0;k<bin.length;k++) u8[k]=bin.charCodeAt(k);
+    const url=URL.createObjectURL(new Blob([u8],{type:"application/pdf"}));
+    const w=window.open(url,"_blank");
+    if(!w){ const a=document.createElement("a"); a.href=url; a.download=name||"plan.pdf"; document.body.appendChild(a); a.click(); a.remove(); }
+    setTimeout(()=>URL.revokeObjectURL(url),120000);
+  }catch(e){ toast("Couldn't open the file."); }
+  if(btn){ btn.disabled=false; btn.innerHTML=old; }
+}
+
+/* ---------- screenshots ---------- */
+function loadImgEl(f){ return new Promise((res,rej)=>{ const u=URL.createObjectURL(f),im=new Image(); im.onload=()=>res(im); im.onerror=()=>{ URL.revokeObjectURL(u); rej({code:"decode"}); }; im.src=u; }); }
+const loadImg=f=>window.createImageBitmap?createImageBitmap(f).catch(()=>loadImgEl(f)):loadImgEl(f);
+async function prepShot(f){
+  if(["image/png","image/jpeg","image/webp"].indexOf(f.type)>=0&&f.size<=4*1048576) return {blob:f,type:f.type};
+  const im=await loadImg(f), w=im.width||im.naturalWidth, h=im.height||im.naturalHeight; if(!w||!h) throw {code:"decode"};
+  const k=Math.min(1,2400/Math.max(w,h)), cv=document.createElement("canvas"); cv.width=Math.round(w*k); cv.height=Math.round(h*k);
+  cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);
+  const b=await new Promise(res=>cv.toBlob(res,"image/jpeg",0.88)); if(!b||!b.size) throw {code:"decode"};
+  return {blob:b,type:"image/jpeg"};
+}
+async function uploadShot(f){
+  const x=await prepShot(f);
+  try{ return await S.assets.upload(x.blob,{type:x.type}); }
+  catch(e){ await new Promise(r=>setTimeout(r,1500)); return await S.assets.upload(x.blob,{type:x.type}); }
+}
+const shotSrc=id=>window.shotSrc?window.shotSrc(id):"";
+
+/* ---------- AI ---------- */
+function aiErr(e){
+  const c=e&&e.code;
+  return c==="unavailable"?"AI is not set up on the server yet.":c==="not_granted"?"Your account can't use the AI yet.":c==="rate_limited"?"The AI is busy. Try again in a minute.":
+    c==="quota_exceeded"||c==="upstream_auth"?"The AI key has no credit or is not valid. Ask the owner to check it.":c==="invalid_json"?"The AI reply was incomplete. Try again.":"The AI didn't answer. Try again.";
+}
+const PLAN_ROLE="You are the content director for a team of crypto and gold trading livestreamers on TikTok and other platforms. Hosts stream in Arabic or English to an audience in the Middle East. The team grows followers and moves viewers into its Telegram community and exchange sign-ups via referral codes, while staying compliant (education only, no profit promises).";
+const REVIEW_RULES="Review the plan as a strict but practical manager, writing in English. Score: structure 0-25, cta 0-30, retention 0-20, compliance 0-15, specificity 0-10; score = their sum. Check: a clear hook in the first 1-2 minutes; timing covers the whole stream; a CTA at least every 15 minutes, with a reason to act, spread across opening / middle / closing, not just 'follow me'; recaps for newcomers; viewer questions; a quiet-market plan; risk disclaimer; stop loss before entry. Any profit or win-rate promise is a serious issue. Fixes must be concrete enough for the host to paste into the next plan. Give 3-5 items in strengths, issues and fixes, and 3-4 betterCtas (orig = a natural spoken line in the plan's language, en = its English meaning). The `ar` object repeats summary, strengths, issues and fixes in natural Arabic, same order and count.";
+async function runAi(pid){
+  if(!S.sample||S.aiBusy[pid]) return;
+  S.aiBusy[pid]=true; softRender();
+  try{
+    const snap=await S.db.doc("plans/"+pid).get(); if(!snap.exists) throw {code:"gone"};
+    const p=normPlan(snap.data(),pid), pdf=p.source==="pdf";
+    const out='"score":0,"dims":{"structure":0,"cta":0,"retention":0,"compliance":0,"specificity":0},"summary":"one-sentence verdict","strengths":[],"issues":[],"fixes":[],"betterCtas":[{"orig":"","en":"","when":""}],"ar":{"summary":"","strengths":[],"issues":[],"fixes":[]}';
+    let q;
+    if(pdf){
+      q=[PLAN_ROLE,"The host's pre-stream plan is in the attached PDF. It is written in Arabic or English. Stream details: "+JSON.stringify({date:p.date,start:p.start,durationMinutes:p.duration,platforms:p.platforms,complianceConfirmed:{riskDisclaimer:!!p.risk,noProfitPromise:!!p.noPromise,stopLossFirst:!!p.slFirst,techChecked:!!p.tech}}),
+        "Do two things:",
+        "1) Set `lang` to \"ar\" if the PDF is mostly Arabic, otherwise \"en\". Write a faithful, complete English translation of the whole PDF as plain text in `en`: keep its order and headings, one line per item, keep trading terms (FVG, order block, TP/SL, R:R, BOS) as they are. If the PDF is already English, put its text in `en` as it is.",
+        "2) "+REVIEW_RULES,
+        "Reply with ONLY this JSON, no other text:",
+        '{"lang":"ar","en":"",'+out+'}'].join("\n");
+    } else {
+      const plan={date:p.date,start:p.start,durationMinutes:p.duration,platforms:p.platforms,markets:p.market||"",topic:p.topic||"",goals:p.goals||"",targets:{followers:p.tFollow||"",peakViewers:p.tPeak||"",avgWatch:p.tWatch||""},
+        segments:p.segments.map(s=>({name:s.name,from:s.from,to:s.to,content:s.content,cta:s.cta})),ctas:p.ctas.map(c=>({type:c.type,script:c.script,times:c.times,when:c.when})),
+        recapEveryMinutes:p.recap,questions:p.questions||"",quiet:p.quiet||"",complianceConfirmed:{riskDisclaimer:!!p.risk,noProfitPromise:!!p.noPromise,stopLossFirst:!!p.slFirst,techChecked:!!p.tech}};
+      q=[PLAN_ROLE,"Below is one host's pre-stream plan as JSON, written in Arabic or English. Do two things:",
+        "1) Set `lang` to \"ar\" if the plan is mostly Arabic, otherwise \"en\". Translate every free-text field faithfully into clear English in the `zh` object (that field name is kept for compatibility; its content is English). If a field is already English, keep it. Keep trading terms as they are. Keep arrays the same length and order as the input.",
+        "2) "+REVIEW_RULES,
+        "Reply with ONLY this JSON, no other text:",
+        '{"lang":"en","zh":{"topic":"","goals":"","questions":"","quiet":"","segments":[{"name":"","content":"","cta":""}],"ctas":[{"script":"","when":""}]},'+out+'}',
+        "PLAN:",JSON.stringify(plan)].join("\n");
+    }
+    const r=await S.sample.json(q,pdf?{files:p.pdfs.slice(0,3).map(x=>x.id)}:{});
+    if(!r||typeof r!=="object"||r.score==null) throw {code:"invalid_json"};
+    const d=r.dims||{}, total=["structure","cta","retention","compliance","specificity"].reduce((a,k)=>a+num(d[k]),0);
+    const arr=a=>Array.isArray(a)?a.slice(0,8).map(String):[];
+    const ai={score:Math.max(0,Math.min(100,Math.round(num(r.score,total)))),dims:d,lang:r.lang==="ar"?"ar":"en",summary:String(r.summary||""),strengths:arr(r.strengths),issues:arr(r.issues),fixes:arr(r.fixes),
+      betterCtas:Array.isArray(r.betterCtas)?r.betterCtas.slice(0,5):[],at:Date.now()};
+    if(r.ar&&r.ar.summary) ai.ar={summary:String(r.ar.summary),strengths:arr(r.ar.strengths),issues:arr(r.ar.issues),fixes:arr(r.ar.fixes)};
+    if(pdf) ai.en=String(r.en||""); else if(r.zh&&typeof r.zh==="object") ai.zh=r.zh;
+    await S.db.doc("plans/"+pid).update({ai,srcLang:ai.lang});
+  }catch(e){ if(!(e&&e.code==="gone")) toast(aiErr(e)); }
+  S.aiBusy[pid]=false; softRender();
+}
+async function translateToEn(text){
+  const r=await S.sample.json("Translate this feedback, written by a livestream monitor for a crypto and gold trading livestream host, into clear natural English. Keep trading terms (CTA, FVG, stop loss, Telegram) as they are. Reply with ONLY JSON {\"en\":\"\"}.\n\n"+text,{modelTier:"quick"});
+  if(!r||!r.en) throw {code:"invalid_json"}; return String(r.en);
+}
+async function analyseShots(pid){
+  const p=planById(pid), c=ckOf(pid); if(!p||!S.sample) return;
+  const ids=[].concat(...Object.values(c.shots||{})).map(x=>x.id).filter(Boolean).slice(0,6); if(!ids.length) return;
+  S.analysing=pid; render();
+  const q=["You check a crypto and gold trading livestream for the operations team, using "+ids.length+" screenshot(s) of the stream and its stats, attached above. Platforms: "+p.platforms.join(", ")+".",
+    "Report what you can see: viewer numbers, whether a risk disclaimer is visible or pinned, whether follow / Telegram / sign-up calls to action are on screen, chart readability, chat activity, and the end-of-stream numbers if a stats screen is included. Never guess a number that is not visible.",
+    "Score 0-100 how good the stream looks from these screenshots (presentation, compliance signs, calls to action, engagement, numbers).",
+    "Reply with ONLY this JSON, no other text:",
+    '{"score":0,"lines":[{"ok":true,"en":"one short finding in English","ar":"the same finding in Arabic"}],"numbers":[{"name":"","value":""}]}',
+    "Give 4-6 lines; ok is false for problems."].join("\n");
+  try{
+    const r=await S.sample.json(q,{images:ids});
+    if(!r||r.score==null) throw {code:"invalid_json"};
+    const ai={score:Math.max(0,Math.min(100,Math.round(num(r.score)))),lines:(Array.isArray(r.lines)?r.lines:[]).slice(0,8).map(x=>({ok:x.ok!==false,en:String(x.en||""),ar:String(x.ar||"")})),
+      numbers:(Array.isArray(r.numbers)?r.numbers:[]).slice(0,12).map(x=>({name:String(x.name||""),value:String(x.value||"")})).filter(x=>x.name&&x.value),n:ids.length,at:Date.now()};
+    S.analysing=""; mutCk(x=>{ x.ai=ai; },pid); toast("AI analysis ready.");
+  }catch(e){ S.analysing=""; render(); toast(aiErr(e)); }
+}
+
+/* ===== 04-ui.js ===== */
+
+/* ---------- navigation ---------- */
+function leave(fn){
+  if(!S.dirty) return fn();
+  confirmBox("Discard your changes?","You have changes that are not submitted. If you leave now they are lost.","Discard changes","Keep editing",()=>{ dropDraft(); fn(); },true);
+}
+function dropDraft(){ const d=S.draft; if(d&&d.pdf&&d.pdf.id!==d.origPdfId&&!pdfUsed(d.pdf.id)) deletePdf(d.pdf.id); S.dirty=false; S.draft=null; }
+function go(r,prep){ leave(()=>{ S.hist.push(S.r); S.r=r; if(r.v!=="new"&&r.v!=="pdf") S.draft=null; if(prep) prep(); render(); scrollTo(0,0); }); }
+function back(){ leave(()=>{ S.r=S.hist.pop()||{tab:"home",v:"list"}; render(); scrollTo(0,0); }); }
+function home(msg){ S.dirty=false; S.draft=null; S.hist=[]; S.r={tab:"home",v:"list"}; render(); scrollTo(0,0); if(msg) toast(msg); }
+
+/* ---------- ui helpers ---------- */
+let toastT;
+function toast(m){ const t=$("#toast"); t.textContent=tr(m); t.hidden=false; clearTimeout(toastT); toastT=setTimeout(()=>t.hidden=true,3400); }
+function modal(html){ const m=$("#modal"); m.innerHTML='<div class="mbox" role="dialog" aria-modal="true">'+html+'</div>'; m.hidden=false; xl(m); }
+function closeModal(){ const m=$("#modal"); m.hidden=true; m.innerHTML=""; S.mcb=null; if(S.stale) softRender(); }
+function confirmBox(title,body,yes,no,cb,danger){ S.mcb=cb; modal('<h2>'+esc(title)+'</h2><p class="muted">'+esc(body)+'</p><div class="bar end"><button class="btn" data-a="mclose">'+esc(no)+'</button><button class="btn '+(danger?"dangerf":"pri")+'" data-a="mok">'+esc(yes)+'</button></div>'); }
+function busy(msg){ modal('<div class="busy"><span class="spin"></span>'+esc(msg)+'</div>'); }
+const pill=s=>s==="approved"?'<span class="pill ok">Approved</span>':s==="changes"?'<span class="pill bad">Changes requested</span>':s==="old"?'<span class="pill soft">Old plan</span>':'<span class="pill warn">Under approval</span>';
+const scCls=n=>n>=80?"hi":n>=65?"mid":"lo";
+const sc=(n,label)=>n==null?'':'<span class="sc '+scCls(n)+'">'+(label?label+" ":"")+n+'</span>';
+function sec(key,title,body,def,extra){ let o=S.open[key]; if(o==null) o=def; return '<details class="sec '+(extra||"")+'" data-k="'+key+'"'+(o?" open":"")+'><summary>'+title+'</summary><div class="sec-b">'+body+'</div></details>'; }
+const getPath=(o,p)=>p.split(".").reduce((a,k)=>a==null?a:a[k],o);
+function setPath(o,p,v){ const ks=p.split("."),last=ks.pop(); ks.reduce((a,k)=>a[k],o)[last]=v; }
+const fld=(label,inner)=>'<div class="fld"><label>'+esc(label)+'</label>'+inner+'</div>';
+function inp(path,type,ph){ const v=getPath(S.draft,path); return '<input type="'+(type||"text")+'" dir="auto" data-f="'+path+'" value="'+esc(v==null?"":v)+'"'+(ph?' placeholder="'+esc(ph)+'"':'')+'>'; }
+const ta=(path,ph)=>'<textarea dir="auto" data-f="'+path+'"'+(ph?' placeholder="'+esc(ph)+'"':'')+'>'+esc(getPath(S.draft,path)||"")+'</textarea>';
+function head(title,right,sub){ return '<div class="phead">'+(S.hist.length?'<button type="button" class="backb" data-a="back" aria-label="Back">'+IC.left+'</button>':'')+'<div class="tt"><h1>'+title+'</h1>'+(sub?'<div class="sub">'+sub+'</div>':'')+'</div>'+(right||'')+'</div>'; }
+function platDD(){
+  const d=S.draft;
+  return '<details class="dd" style="display:block"><summary class="btn selbtn"><span id="platLbl">'+esc(d.platforms.length?d.platforms.join(", "):"Choose platforms")+'</span>'+IC.down+'</summary><div class="ddlist">'+
+    PLATFORMS.map(x=>'<label class="opt"><input type="checkbox" data-plat="'+esc(x)+'"'+(d.platforms.indexOf(x)>=0?" checked":"")+'>'+esc(x)+'</label>').join("")+'</div></details>';
+}
+const compChecks=()=>COMP.map(c=>{ const on=!!S.draft[c[0]]; return '<label class="chk'+(on?" done":"")+'"><input type="checkbox" data-f="'+c[0]+'"'+(on?" checked":"")+'><span>'+esc(c[1])+'</span></label>'; }).join("");
+const rangeLabel=f=>f.range==="yesterday"?"Yesterday":f.range==="7"?"Last 7 days":f.range==="all"?"All dates":f.range==="upcoming"?"Today & upcoming":f.range==="day"&&f.day?fmtDay(f.day):"Today";
+function inRange(d,f){
+  if(f.range==="today") return d===TODAY;
+  if(f.range==="upcoming") return d>=TODAY;
+  if(f.range==="yesterday") return d===addD(TODAY,-1);
+  if(f.range==="7") return d>=addD(TODAY,-6)&&d<=TODAY;
+  if(f.range==="day") return d===f.day;
+  return true;
+}
+const RSTAT=[["all","All plans"],["review","Under approval"],["approved","Approved"],["changes","Changes requested"],["nolive","Approved, not checked yet"],["live","Live checked"]];
+function statusOk(p,s){ if(s==="all") return true; if(s==="nolive") return p.status==="approved"&&!liveFor(p.id); if(s==="live") return !!liveFor(p.id); return p.status===s; }
+function hostNames(){ const a=S.hostList.map(h=>h.name); S.plans.forEach(p=>{ if(p.host&&!a.some(x=>hostKey(x)===hostKey(p.host))) a.push(p.host); }); return a.filter(Boolean).sort((x,y)=>x.localeCompare(y)); }
+function filterBtn(key,full){
+  const f=S[key]; let lbl=rangeLabel(f);
+  if(full&&f.host) lbl+=" · "+f.host;
+  if(full&&f.status!=="all") lbl+=" · "+RSTAT.find(x=>x[0]===f.status)[1];
+  let h='<details class="dd right"><summary class="btn">'+IC.cal+'<span>'+esc(lbl)+'</span>'+IC.down+'</summary><div class="ddlist"><div class="ddh">Date</div>'+
+    [["today","Today"],["upcoming","Today & upcoming"],["yesterday","Yesterday"],["7","Last 7 days"],["all","All dates"]].map(x=>'<button class="opt'+(f.range===x[0]?" on":"")+'" data-a="frange" data-k="'+key+'" data-v="'+x[0]+'">'+x[1]+'</button>').join("")+
+    '<label class="opt'+(f.range==="day"?" on":"")+'">Pick a date<input type="date" data-a2="fday" data-k="'+key+'" value="'+(f.range==="day"?f.day:"")+'"></label>';
+  if(full){
+    h+='<div class="ddsep"></div><div class="ddh">Host</div><div style="padding:0 6px 4px"><select data-a2="fhost"><option value="">All hosts</option>'+hostNames().map(n=>'<option'+(hostKey(f.host)===hostKey(n)?" selected":"")+'>'+esc(n)+'</option>').join("")+'</select></div>'+
+      '<div class="ddh">Status</div>'+RSTAT.map(x=>'<button class="opt'+(f.status===x[0]?" on":"")+'" data-a="fstat" data-v="'+x[0]+'">'+x[1]+'<span class="muted small" style="margin-inline-start:auto">'+S.plans.filter(p=>inRange(p.date,f)&&(!f.host||hostKey(p.host)===hostKey(f.host))&&statusOk(p,x[0])).length+'</span></button>').join("");
+  }
+  return h+'</div></details>';
+}
+function trBlock(text,orig,key){
+  let h='<p class="fb" dir="auto">'+esc(text||"—")+'</p>';
+  if(orig){ let o=S.open[key]; if(o==null) o=L()==="ar";
+    h+='<div class="trn">'+IC.globe+' Translated from Arabic by AI</div><details class="orig" data-k="'+key+'"'+(o?" open":"")+'><summary>Original (Arabic)</summary><p class="fb" dir="rtl" lang="ar" style="margin-top:6px">'+esc(orig)+'</p></details>'; }
+  return h;
+}
+const frac=(a,b)=>b?a+"/"+b:String(a);
+const blist=a=>a&&a.length?'<ul class="blist" data-nt dir="auto">'+a.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul>':'';
+
+/* ---------- render ---------- */
+function render(){ TODAY=today(); renderInner(); applyLang(); xl(document.body); }
+let rT;
+function softRender(){
+  clearTimeout(rT);
+  rT=setTimeout(()=>{
+    const a=document.activeElement;
+    if((a&&a.closest&&a.closest("#app,#modal")&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))||document.querySelector("details.dd[open]")||!$("#modal").hidden){ S.stale=true; return; }
+    S.stale=false; const y=scrollY; render(); if(Math.abs(scrollY-y)>2) scrollTo(0,y);
+  },60);
+}
+document.addEventListener("focusout",()=>setTimeout(()=>{ if(S.stale) softRender(); },80));
+function renderInner(){
+  const app=$("#app");
+  if(S.boot!=="ready"){ $("#bnav").hidden=true; app.className="wrap"; app.innerHTML=gateScreen(); return; }
+  if(!role()){ S.boot="norole"; return renderInner(); }
+  const t=S.r.tab, v=S.r.v; let h="";
+  if(v==="view") h=planView(S.r.id,!isHost());
+  else if(t==="home") h=isHost()?hostHome():staffHome();
+  else if(t==="plans"&&isHost()) h=hostPlans();
+  else if(t==="lives") h=livesPage();
+  else if(t==="profile") h=profile();
+  else if(t==="review"&&!isHost()) h=reviewList();
+  else if(t==="monitor"&&!isHost()) h=monitor();
+  else if(t==="team"&&isOwner()) h=team();
+  else { S.r={tab:"home",v:"list"}; h=isHost()?hostHome():staffHome(); }
+  const form=v==="new"||v==="pdf";
+  app.className="wrap"+(form?" form":"");
+  app.innerHTML=(S.connErr?'<div class="banner warn conn">'+IC.clock+'<div>Can\'t reach the database. Check your connection; changes are saved when it is back.</div></div>':'')+h;
+  renderNav(form);
+  if(S.draft&&form) gate();
+}
+function gateScreen(){
+  const card=(icon,title,body,extra)=>'<div class="auth"><div class="authc"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><div class="logo" style="flex:1"><i>'+IC.live+'</i><span>Live Plan Desk</span></div>'+langSw()+'</div>'+
+    '<h1>'+title+'</h1><p class="muted" style="margin:0 0 18px">'+body+'</p>'+(extra||'')+'</div></div>';
+  const out='<button type="button" class="btn wide" data-a="signout">Sign out</button>';
+  if(S.boot==="offline") return card(IC.x,"Can't start","The app couldn't connect. Check your internet and reload the page.",'<button type="button" class="btn pri wide" data-a="reload">Reload</button>');
+  if(S.boot==="wait") return card(IC.lock,"Waiting for access","Ask "+esc(ownerName())+" to add <b data-nt>"+esc(S.me.email)+"</b> to the team. This page opens by itself once you're added.",out);
+  if(S.boot==="norole") return card(IC.user,"Almost there","Your account <b data-nt>"+esc(S.me.email)+"</b> isn't linked to a team name yet. Ask "+esc(ownerName())+" to add this email on the Team page.",out);
+  return '<div class="empty" style="padding-top:30vh"><span class="spin" style="display:inline-block"></span></div>';
+}
+function navItems(){
+  if(isHost()) return [["home","Home",IC.home],["plans","My plans",IC.doc],["new","New",IC.plus,1],["lives","My lives",IC.play],["profile","Profile",IC.user]];
+  return [["home","Home",IC.home],["monitor","Live check",IC.live],["review","Review",IC.review,1],["lives","Lives",IC.play],isOwner()?["team","Team",IC.users]:["profile","Profile",IC.user]];
+}
+function badge(k){
+  if(k==="lives"&&isHost()) return allLives().filter(l=>!l.read&&isMine(planById(l.planId))).length;
+  if(k==="review"&&canApprove()) return S.plans.filter(p=>p.status==="review").length;
+  if(k==="team"&&isOwner()) return signups().length;
+  return 0;
+}
+function renderNav(hide){
+  const n=$("#bnav"); n.hidden=!!hide; if(hide) return;
+  n.innerHTML=navItems().map(x=>{ const b=badge(x[0]), on=S.r.tab===x[0];
+    return '<button type="button" class="'+(x[3]?"ctr ":"")+(on?"on":"")+'" data-a="'+(x[0]==="new"?"newsheet":"tab")+'" data-v="'+x[0]+'"'+(on?' aria-current="page"':'')+'><span class="ni">'+x[2]+(b?'<i class="nb">'+b+'</i>':'')+'</span><span>'+x[1]+'</span></button>'; }).join("");
+}
+function newSheet(){
+  modal('<h2>New plan</h2><div class="gap16" style="margin-top:6px">'+
+    '<button type="button" class="big" data-a="new"><span class="bi">'+IC.plus+'</span><span><b>New plan (blank)</b><small>Write it step by step</small></span></button>'+
+    '<button type="button" class="big" data-a="newpdf"><span class="bi">'+IC.doc+'</span><span><b>Upload PDF plan</b><small>English or Arabic, up to 15 MB</small></span></button></div>'+
+    '<div class="bar end"><button class="btn" data-a="mclose">Cancel</button></div>');
+}
+
+/* ----- home ----- */
+function hello(sub){ const m=me(); return '<div class="hello"><div class="tt"><div class="muted">'+greet()+'</div><h1>Hello, '+esc(m.name)+'</h1><div class="muted">'+sub+'</div></div><button type="button" class="bigav" data-a="tab" data-v="profile" aria-label="Profile">'+initial(m.name)+'</button></div>'; }
+const stat=(cls,icon,n,label)=>'<div class="stat"><span class="sic '+cls+'">'+icon+'</span><b>'+n+'</b><small>'+label+'</small></div>';
+function hero(label,title,text,pct,act,v){
+  return '<button type="button" class="hero" data-a="'+act+'" data-v="'+esc(v||"")+'">'+MNT+'<span class="lbl">'+IC.target+' '+esc(label)+'</span><h2>'+esc(title)+'</h2><p>'+esc(text)+'</p><span class="harrow">'+IC.right+'</span>'+
+    '<span class="hbar"><div><i style="width:'+pct+'%"></i></div><b>'+pct+'%</b></span></button>';
+}
+const scoreLine=p=>{ const s=aiScore(p); return s!=null?" Plan AI score "+s+".":""; };
+function hostHome(){
+  const mine=myPlans(), myL=allLives().filter(l=>isMine(planById(l.planId))), avg=myL.length?Math.round(sum(myL.map(l=>l.score))/myL.length):"–";
+  const t=mine.filter(p=>p.date===TODAY).sort((a,b)=>a.start.localeCompare(b.start))[0];
+  let h=hello("Your plans and lives, in one place.")+'<div class="stats">'+stat("p",IC.doc,mine.length,"My plans")+stat("b",IC.okc,mine.filter(p=>p.status==="approved").length,"Approved")+stat("c",IC.live,avg,"Avg live score")+'</div>';
+  if(!t) h+=hero("Today","No plan for today yet","Write one or upload a PDF to get approved.",0,"newsheet");
+  else if(t.status==="approved") h+=hero("Today · "+t.start,"You're approved to go live","Approved by "+t.decidedBy+"."+scoreLine(t),100,"view",t.id);
+  else if(t.status==="changes") h+=hero("Today · "+t.start,"Changes requested","Read "+t.decidedBy+"'s note, edit and resubmit.",50,"view",t.id);
+  else h+=hero("Today · "+t.start,"Your plan is under approval","Waiting for "+approverNames()+"."+scoreLine(t),50,"view",t.id);
+  const un=myL.filter(l=>!l.read);
+  if(un.length) h+='<div class="sec-t">New feedback</div><div class="card list">'+un.map(l=>{ const p=planById(l.planId)||{}; return '<button type="button" class="li" data-a="tab" data-v="lives"><span class="lav">'+initial(l.monitor)+'</span><div class="li-main"><div class="li-t">'+esc(fmtDay(p.date))+' live · from '+esc(l.monitor)+' <span class="pill new">New</span></div><div class="li-s" data-nt>'+esc(l.feedback)+'</div></div>'+sc(l.score,"")+'<span class="chev">&rsaquo;</span></button>'; }).join("")+'</div>';
+  h+='<div class="sec-t">My plans <button type="button" class="link" data-a="tab" data-v="plans">See all</button></div>';
+  h+=mine.length?'<div class="card list">'+mine.slice(0,3).map(p=>planRow(p,false)).join("")+'</div>':'<div class="empty dash">No plans yet.</div>';
+  return h;
+}
+function staffHome(){
+  const td=S.plans.filter(p=>p.date===TODAY).sort((a,b)=>a.start.localeCompare(b.start));
+  const ok=td.filter(p=>p.status==="approved").length, checked=td.filter(p=>liveFor(p.id)).length, pend=S.plans.filter(p=>p.status==="review").length;
+  const pct=td.length?Math.round(ok/td.length*100):0;
+  let h=hello(isOwner()?"Everything your team does, in one place.":"Today's plans and lives, in one place.")+'<div class="stats">'+stat("p",IC.doc,td.length,"Plans today")+stat("b",IC.okc,ok,"Approved")+stat("c",IC.live,checked,"Live checks done")+'</div>';
+  if(canApprove()&&pend) h+=hero("Waiting for you",pend+" plan"+(pend>1?"s":"")+" to approve","Read each plan and its AI score, then approve or ask for changes.",pct,"gopending");
+  else if(!td.length) h+=hero("Today","No plans yet today","Plans show up here as soon as hosts send them.",0,"tab","review");
+  else { const toCheck=td.filter(p=>p.status==="approved"&&!liveFor(p.id)).length; h+=hero("Today",toCheck?toCheck+" stream"+(toCheck>1?"s":"")+" to live check":"All caught up","Approved plans are ready to follow in Live check.",pct,"tab","monitor"); }
+  if(isOwner()&&signups().length) h+='<button type="button" class="card excard" data-a="tab" data-v="team" style="margin-top:16px;width:100%;text-align:start;cursor:pointer"><span class="sic">'+IC.users+'</span><div style="flex:1;min-width:180px"><b>'+signups().length+' new sign-up'+(signups().length>1?"s":"")+' waiting</b><div class="small muted">Add them to the team so they can use the app.</div></div><span class="chev">&rsaquo;</span></button>';
+  h+='<div class="sec-t">Today\'s streams</div>';
+  h+=td.length?'<div class="card list">'+td.map(p=>planRow(p,true)).join("")+'</div>':'<div class="empty dash">No plans for today yet.</div>';
+  const rec=allLives().sort((a,b)=>b.at-a.at).slice(0,3);
+  if(rec.length) h+='<div class="sec-t">Recent live checks <button type="button" class="link" data-a="tab" data-v="lives">See all</button></div><div class="card list">'+rec.map(l=>{ const p=planById(l.planId)||{}; return '<button type="button" class="li" data-a="rv" data-id="'+l.planId+'"><span class="lav">'+initial(l.host)+'</span><div class="li-main"><div class="li-t">'+esc(l.host)+' · '+esc(fmtDay(p.date))+(l.orig?' <span class="tag ar">AR → EN</span>':'')+'</div><div class="li-s">Checked by '+esc(l.monitor)+'</div></div>'+sc(l.score,"")+'<span class="chev">&rsaquo;</span></button>'; }).join("")+'</div>';
+  if(isOwner()) h+='<div class="card excard" style="margin-top:16px"><span class="sic">'+IC.dl+'</span><div style="flex:1;min-width:180px"><b>Export data</b><div class="small muted">Every plan, review and live check as a file.</div></div><div class="btns"><button type="button" class="btn pri" data-a="export">Spreadsheet</button><button type="button" class="btn" data-a="backup">Full backup</button></div></div>';
+  return h;
+}
+
+/* ----- host: My plans ----- */
+const newDraft=source=>({source,editing:null,date:TODAY,start:"20:00",duration:"120",platforms:["TikTok"],market:"",topic:"",goals:"",tFollow:"",tPeak:"",tWatch:"",
+  segments:[],ctas:[],recap:"15",questions:"",quiet:"",risk:false,noPromise:false,slFirst:false,tech:false,pdf:null,origPdfId:null});
+function draftFrom(p){
+  const d=newDraft(p.source); d.editing=p.id;
+  ["date","start","market","topic","goals","tFollow","tPeak","tWatch","questions","quiet"].forEach(k=>d[k]=String(p[k]||""));
+  d.duration=String(p.duration||120); d.recap=String(p.recap||15); d.platforms=p.platforms.slice();
+  d.segments=p.segments.map(s=>({name:String(s.name||""),from:String(s.from==null?"":s.from),to:String(s.to==null?"":s.to),content:String(s.content||""),cta:String(s.cta||"")}));
+  d.ctas=p.ctas.map(c=>({type:c.type||"other",script:String(c.script||""),times:String(c.times||1),when:String(c.when||"")}));
+  ["risk","noPromise","slFirst","tech"].forEach(k=>d[k]=!!p[k]);
+  d.pdf=p.pdf?clone(p.pdf):null; d.origPdfId=p.pdf?p.pdf.id:null;
+  return d;
+}
+function hostPlans(){
+  const v=S.r.v;
+  if(v==="new"||v==="pdf"){ if(!S.draft) S.draft=newDraft(v==="pdf"?"pdf":"form"); return planForm(); }
+  const mine=myPlans(), ch=mine.filter(p=>p.status==="changes").length;
+  return head("My plans")+'<div class="gap16">'+
+    (ch?'<div class="banner bad">'+IC.x+'<div><b>'+ch+' plan'+(ch>1?"s need":" needs")+' changes.</b> Open it, read the note, edit and resubmit.</div></div>':'')+
+    '<div class="card list">'+(mine.length?mine.map(p=>planRow(p,false)).join(""):'<div class="empty">No plans yet.</div>')+'</div></div>';
+}
+function planRow(p,rev){
+  const l=liveFor(p.id), ar=p.source==="pdf"?pdfIsAr(p):planIsAr(p), s=aiScore(p);
+  return '<button type="button" class="li" data-a="rv" data-id="'+p.id+'">'+(rev?'<span class="lav">'+initial(p.host)+'</span>':'')+'<div class="li-main">'+
+    '<div class="li-t">'+(rev?esc(p.host)+' · '+esc(p.date===TODAY?p.start:fmtDay(p.date)+" "+p.start):esc(fmtDay(p.date))+' · '+esc(p.start))+' <span class="tag">'+(p.source==="pdf"?"PDF":"Form")+'</span>'+(ar?'<span class="tag ar">AR → EN</span>':'')+'</div>'+
+    '<div class="li-s">'+esc(p.platforms.join(", "))+(p.topic?' · <span data-nt dir="auto">'+esc(p.topic)+'</span>':p.pdf?' · <span data-nt>'+esc(p.pdf.name)+'</span>':"")+'</div>'+
+    (p.status==="changes"&&p.note&&!rev?'<div class="li-note" dir="auto">'+esc(p.note)+'</div>':'')+
+    '</div><div class="li-r">'+(s!=null?sc(s,"AI"):S.aiBusy[p.id]?'<span class="spin" style="width:16px;height:16px;border-width:2px"></span>':'')+(l?sc(l.score,"Live"):'')+pill(p.status)+'</div><span class="chev" aria-hidden="true">&rsaquo;</span></button>';
+}
+function planForm(){
+  const d=S.draft, pdf=d.source==="pdf";
+  let h=head(d.editing?"Edit plan":pdf?"Upload PDF plan":"New plan");
+  const basics=fld("Date",inp("date","date"))+'<div class="two">'+fld("Start (local time)",inp("start","time"))+fld("Duration (min)",inp("duration","number"))+'</div>'+fld("Platforms",platDD());
+  h+='<div class="gap16">';
+  if(pdf){
+    const ar=L()==="ar"||(d.pdf&&hasAr(d.pdf.name));
+    h+='<div class="card"><h2>1 · Plan PDF</h2>'+(S.pdfBusy?
+      '<div class="busy"><span class="spin"></span>Uploading your PDF…</div><div class="prog"><i id="pdfProg" style="width:'+S.pdfBusy+'%"></i></div>':
+      d.pdf?'<div class="file"><span class="fi">'+IC.doc+'</span><div style="flex:1;min-width:0"><b style="word-break:break-all;font-weight:600" data-nt dir="auto">'+esc(d.pdf.name)+'</b><div class="small muted">'+kb(d.pdf.size)+'</div></div><div class="btns">'+
+      '<button type="button" class="btn sm" data-a="openpdf" data-id="'+esc(d.pdf.id)+'" data-v="'+esc(d.pdf.name)+'">Open</button><button type="button" class="btn sm" data-a="pickpdf">Replace</button><button type="button" class="btn sm danger" data-a="pdfrm">Remove</button></div></div>'+
+      (ar?'<div class="banner info" style="margin-top:10px">'+IC.globe+'<div><b>Arabic PDF.</b> AI translates it to English when you submit, so reviewers can read and download it in English. Your original stays attached.</div></div>':'')
+      :'<button type="button" class="drop" data-a="pickpdf">'+IC.doc+'<b>Choose your plan PDF</b><span class="small muted">English or Arabic · PDF only, up to 15 MB</span></button>')+'</div>';
+    if(d.pdf&&!S.pdfBusy){
+      h+='<div class="card"><h2>2 · Stream details</h2>'+basics+'</div>';
+      h+='<div class="card" style="border-color:#F0D2A8"><h2>3 · Compliance &amp; tech <span class="pill warn">Required</span></h2>'+compChecks()+'</div>';
+    }
+  } else {
+    h+='<p class="intro">Fill this in before every live. Write the exact words you plan to say. Arabic is fine: reviewers get an English translation.</p>';
+    h+=sec("f-basics","1 · Basics",basics+fld("Markets",inp("market","text","BTC, ETH, Gold…"))+fld("Today's theme",inp("topic","text","What's the one idea viewers leave with?"))+
+      fld("Goals for this stream",ta("goals","Followers, retention, community…"))+
+      '<div class="three">'+fld("New followers target",inp("tFollow"))+fld("Peak viewers target",inp("tPeak"))+fld("Avg watch time target",inp("tWatch"))+'</div>',true);
+    h+=sec("f-ros","2 · Run of show <span class=\"pill soft\">"+d.segments.length+"</span>",
+      (d.segments.length?d.segments.map((s,i)=>'<div class="seg"><div class="seg-h"><b>Segment '+(i+1)+'</b><button type="button" class="btn sm ghost danger" data-a="rmseg" data-i="'+i+'">Remove</button></div>'+
+          fld("Name",inp("segments."+i+".name","text","Opening / Market review / …"))+
+          '<div class="two">'+fld("From minute",inp("segments."+i+".from","number"))+fld("To minute",inp("segments."+i+".to","number"))+'</div>'+
+          fld("What I will cover",ta("segments."+i+".content","Key points, levels, what viewers should understand"))+
+          fld("CTA in this segment (exact words)",ta("segments."+i+".cta","e.g. New here? Tap follow so you catch tomorrow's levels."))+'</div>').join(""):'<p class="muted small">No segments yet.</p>')+
+      '<button type="button" class="btn" data-a="addseg">'+IC.plus+' Add segment</button>',true);
+    h+=sec("f-cta","3 · CTA plan <span class=\"pill soft\">"+d.ctas.length+"</span>",
+      (d.ctas.length?d.ctas.map((c,i)=>'<div class="seg"><div class="seg-h"><b>CTA '+(i+1)+'</b><button type="button" class="btn sm ghost danger" data-a="rmcta" data-i="'+i+'">Remove</button></div>'+
+          fld("Type",'<select data-f="ctas.'+i+'.type">'+CTA_TYPES.map(t=>'<option value="'+t[0]+'"'+(c.type===t[0]?" selected":"")+'>'+t[1]+'</option>').join("")+'</select>')+
+          fld("Exact words you will say",ta("ctas."+i+".script"))+'<div class="two">'+fld("Times",inp("ctas."+i+".times","number"))+fld("When",inp("ctas."+i+".when","text","Opening, every recap…"))+'</div></div>').join(""):'<p class="muted small">No CTAs yet. Aim for one every 15 minutes.</p>')+
+      '<button type="button" class="btn" data-a="addcta">'+IC.plus+' Add CTA</button>',false);
+    h+=sec("f-ret","4 · Retention &amp; engagement",fld("Recap + welcome newcomers every (min)",inp("recap","number"))+fld("Questions to ask viewers (one per line)",ta("questions"))+fld("If the market is quiet, I will teach…",inp("quiet")),false);
+    h+=sec("f-comp","5 · Compliance &amp; tech <span class=\"pill warn\">Required</span>",compChecks(),true,"req");
+  }
+  h+='<div class="bar stickybar"><button type="button" class="btn" data-a="discard">Discard</button>'+(pdf?'':'<button type="button" class="btn ghost" data-a="example">Load example</button>')+
+    '<span class="sp"></span><span class="small muted" id="gateHint"></span><button type="button" class="btn pri" id="submitBtn" data-a="submit">'+(d.editing?"Save &amp; resubmit":"Submit plan")+'</button></div></div>';
+  return h;
+}
+function gate(){
+  const d=S.draft, b=$("#submitBtn"), hint=$("#gateHint"); if(!b) return;
+  const miss=d.source==="pdf"&&!d.pdf?"Add your PDF first":!COMP.every(c=>d[c[0]])?"Tick all 4 compliance checks to submit":"";
+  b.disabled=!!miss||!!S.pdfBusy; hint.textContent=tr(miss);
+  document.querySelectorAll(".chk").forEach(l=>{ const i=l.querySelector("input"); if(i) l.classList.toggle("done",i.checked); });
+}
+async function submitPlan(){
+  const d=S.draft; let miss="";
+  if(d.source==="pdf"&&!d.pdf) miss="Add your PDF first";
+  else if(!d.date||!d.start) miss="Set the date and start time";
+  else if(!d.platforms.length) miss="Pick at least one platform";
+  else if(d.source==="form"&&!d.segments.length) miss="Add at least one segment to the run of show";
+  else if(!COMP.every(c=>d[c[0]])) miss="Tick all 4 compliance checks";
+  if(miss) return toast(miss);
+  const m=me(), now=Date.now(), pdf=d.source==="pdf";
+  const o={host:m.name,authorId:S.uid||null,source:d.source,date:d.date,start:d.start,duration:num(d.duration,120),platforms:d.platforms.slice(),platform:d.platforms.join(" + "),
+    market:pdf?"":String(d.market||""),topic:pdf?"":String(d.topic||""),goals:pdf?"":String(d.goals||""),tFollow:pdf?"":String(d.tFollow||""),tPeak:pdf?"":String(d.tPeak||""),tWatch:pdf?"":String(d.tWatch||""),
+    segments:pdf?[]:d.segments.map(s=>({name:String(s.name||""),from:num(s.from),to:num(s.to),content:String(s.content||""),cta:String(s.cta||"")})),
+    ctas:pdf?[]:d.ctas.map(c=>({type:CTA_TYPES.some(t=>t[0]===c.type)?c.type:"other",script:String(c.script||""),times:Math.max(1,num(c.times,1)),when:String(c.when||"")})),
+    recap:num(d.recap,15),questions:pdf?"":String(d.questions||""),quiet:pdf?"":String(d.quiet||""),
+    risk:!!d.risk,noPromise:!!d.noPromise,slFirst:!!d.slFirst,tech:!!d.tech,pdfs:pdf&&d.pdf?[d.pdf]:[],
+    status:"review",decidedBy:"",decidedById:"",decidedAt:0,note:"",submittedAt:now,updatedAt:now,ai:null};
+  o.srcLang=!pdf&&hasAr(planText(normPlan(o,"x")))?"ar":pdf&&hasAr(d.pdf.name)?"ar":"en";
+  busy("Sending your plan…");
+  try{
+    let id=d.editing;
+    if(id) await S.db.doc("plans/"+id).set(o,{merge:true});
+    else { o.createdAt=now; const ref=S.db.collection("plans").doc(); await ref.set(o); id=ref.id; }
+    if(d.origPdfId&&(!d.pdf||d.pdf.id!==d.origPdfId)&&!pdfUsed(d.origPdfId,id)) deletePdf(d.origPdfId);
+    closeModal(); home(S.sample?"Submitted. AI is scoring it now. Waiting for "+approverNames()+".":"Submitted. Waiting for "+approverNames()+".");
+    runAi(id);
+  }catch(e){ closeModal(); toast("Not sent. Check your connection and try again."); }
+}
+
+/* ----- plan detail ----- */
+const DIMS=[["structure","Structure",25],["cta","CTAs",30],["retention","Retention",20],["compliance","Compliance",15],["specificity","Clarity",10]];
+function aiCard(p,rev){
+  const ai=p.ai, busyNow=!!S.aiBusy[p.id];
+  if(!ai) return '<div class="card"><h2>Plan AI score</h2>'+(busyNow?'<div class="busy"><span class="spin"></span>'+(p.source==="pdf"?"AI is reading the PDF, translating it to English and scoring it… 20–60 seconds":"AI is scoring this plan… 20–60 seconds")+'</div>':
+    '<p class="small muted" style="margin:0 0 10px">No AI score yet.</p>'+(S.sample?'<button type="button" class="btn pri" data-a="runai" data-id="'+p.id+'">'+IC.spark+' Run AI score</button>':''))+'</div>';
+  const t=L()==="ar"&&ai.ar?ai.ar:ai, d=ai.dims||{};
+  return '<div class="card"><div class="aihd"><div class="bigsc '+scCls(ai.score)+'">'+ai.score+'<small>/100</small></div><div style="flex:1;min-width:0"><h2 style="margin:0">Plan AI score</h2><div class="small muted">'+(rev?"Scored by AI when "+esc(p.host)+" submitted":"Scored by AI when you submitted")+'</div></div>'+
+    (S.sample&&rev?'<button type="button" class="btn sm ghost" data-a="runai" data-id="'+p.id+'"'+(busyNow?" disabled":"")+'>'+(busyNow?'<span class="spin" style="width:14px;height:14px;border-width:2px"></span>':IC.spark)+' Run again</button>':'')+'</div>'+
+    (t.summary?'<p style="margin:0 0 12px;font-weight:500" data-nt dir="auto">'+esc(t.summary)+'</p>':'')+
+    '<div class="parts">'+DIMS.map(x=>{ const got=Math.max(0,Math.min(x[2],num(d[x[0]]))); return '<div><div class="pt"><span>'+esc(x[1])+'</span><span class="num">'+got+'/'+x[2]+'</span></div><div class="meter"><i style="width:'+Math.round(got/x[2]*100)+'%"></i></div></div>'; }).join("")+'</div>'+
+    (t.issues&&t.issues.length?'<h3>To fix</h3>'+blist(t.fixes&&t.fixes.length?t.fixes:t.issues):'')+
+    (t.strengths&&t.strengths.length?sec("ais-"+p.id,"What works",blist(t.strengths),false,"plain"):'')+
+    (ai.betterCtas&&ai.betterCtas.length?sec("aic-"+p.id,"Better CTA lines",'<div data-nt>'+ai.betterCtas.map(c=>'<div class="vseg"><div dir="auto">'+esc(c.orig||"")+'</div>'+(c.en&&c.en!==c.orig?'<div class="small muted">'+esc(c.en)+'</div>':'')+(c.when?'<div class="c">'+esc(c.when)+'</div>':'')+'</div>').join("")+'</div>',false,"plain"):'')+
+    '</div>';
+}
+const compList=p=>COMP.map(c=>'<div class="small" style="display:flex;gap:6px;padding:3px 0;color:'+(p[c[0]]?"var(--up)":"var(--down)")+'">'+(p[c[0]]?IC.check:IC.x)+'<span style="color:var(--fg)">'+esc(c[1])+'</span></div>').join("");
+function viewPlan(p){
+  const z=p.ai&&p.ai.zh; if(!z||!planIsAr(p)||showOrig(p)) return p;
+  const v=Object.assign({},p);
+  ["topic","goals","questions","quiet"].forEach(k=>{ if(z[k]) v[k]=z[k]; });
+  v.segments=p.segments.map((s,i)=>Object.assign({},s,(z.segments||[])[i]||{}));
+  v.ctas=p.ctas.map((c,i)=>Object.assign({},c,(z.ctas||[])[i]||{}));
+  return v;
+}
+const showOrig=p=>{ const o=S.showOrig[p.id]; return o==null?isMine(p):o; };
+function planContent(p){
+  if(p.source==="pdf"){
+    const ai=p.ai, ar=pdfIsAr(p);
+    let h='<div class="card"><h2>Plan PDF'+(ar?' <span class="tag ar">Arabic</span>':'')+'</h2>'+(p.pdfs.length?p.pdfs.map(x=>'<div class="file pdfrow"><span class="fi">'+IC.doc+'</span><div style="flex:1;min-width:0"><b style="word-break:break-all;font-weight:600" dir="auto" data-nt>'+esc(x.name)+'</b><div class="small muted">'+kb(num(x.size))+(ar?' · original':'')+'</div></div>'+
+      '<button type="button" class="btn sm" data-a="openpdf" data-id="'+esc(x.id)+'" data-v="'+esc(x.name)+'">Open PDF</button></div>').join(""):'<p class="small muted">No file attached.</p>');
+    if(ai&&ai.en&&ai.lang==="ar"){
+      h+='<h3 style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:16px">English translation<span class="sp"></span><button type="button" class="btn sm pri" data-a="dlen" data-id="'+p.id+'">'+IC.dl+' Download English</button></h3>'+
+        '<pre class="trbox" style="font-family:inherit" dir="ltr">'+esc(ai.en)+'</pre><div class="trn">'+IC.globe+' Translated from Arabic by AI</div>';
+    } else if(!ai&&S.aiBusy[p.id]) h+='<p class="small muted" style="margin-top:12px">The English translation shows here when AI finishes.</p>';
+    return h+'<h3>Compliance &amp; tech</h3>'+compList(p)+'</div>';
+  }
+  const k="v-"+p.id+"-", v=viewPlan(p), tz=p.ai&&p.ai.zh&&planIsAr(p);
+  const sw=tz?'<div class="btns" style="justify-content:flex-end"><span class="small muted">Show</span><div class="tgl" data-nt><button type="button" class="'+(showOrig(p)?"":"on")+'" data-a="porig" data-id="'+p.id+'" data-v="0">'+tr("English (AI)")+'</button><button type="button" class="'+(showOrig(p)?"on":"")+'" data-a="porig" data-id="'+p.id+'" data-v="1">'+tr("Original")+'</button></div></div>':'';
+  return sw+sec(k+"b","Basics",'<dl class="kv"><dt>Markets</dt><dd>'+esc(v.market||"—")+'</dd><dt>Theme</dt><dd>'+esc(v.topic||"—")+'</dd><dt>Goals</dt><dd>'+esc(v.goals||"—")+'</dd><dt>Targets</dt><dd>'+esc([v.tFollow&&v.tFollow+" followers",v.tPeak&&v.tPeak+" peak viewers",v.tWatch&&v.tWatch+" avg watch"].filter(Boolean).join(" · ")||"—")+'</dd></dl>',true)+
+    sec(k+"r","Run of show <span class=\"pill soft\">"+v.segments.length+"</span>",v.segments.map(s=>'<div class="vseg"><b>'+esc(s.name)+'</b> <span class="small muted num">min '+esc(s.from)+'–'+esc(s.to)+'</span><div class="small">'+esc(s.content)+'</div>'+(s.cta?'<div class="c">CTA: '+esc(s.cta)+'</div>':'')+'</div>').join("")||'<p class="muted small">No segments.</p>',true)+
+    sec(k+"c","CTA plan <span class=\"pill soft\">"+v.ctas.length+"</span>",v.ctas.map(c=>'<div class="vseg"><b>'+esc(ctaLabel(c.type))+'</b> <span class="small muted">× '+esc(c.times)+'</span><div class="small">'+esc(c.script)+'</div><div class="small muted">'+esc(c.when)+'</div></div>').join("")||'<p class="muted small">No CTAs.</p>',false)+
+    sec(k+"e","Retention &amp; engagement",'<dl class="kv"><dt>Recap every</dt><dd>'+esc(v.recap||15)+' min</dd><dt>Questions</dt><dd>'+esc(v.questions||"—")+'</dd><dt>If quiet</dt><dd>'+esc(v.quiet||"—")+'</dd></dl>',false)+
+    sec(k+"p","Compliance &amp; tech",compList(p),true);
+}
+function aiLines(ai){ return '<ul class="ai" data-nt>'+(ai.lines||[]).map(x=>'<li class="'+(x.ok?"":"warn")+'" dir="auto">'+esc(L()==="ar"&&x.ar?x.ar:x.en)+'</li>').join("")+'</ul>'+
+  (ai.numbers&&ai.numbers.length?'<div class="kpis" style="margin-top:8px" data-nt>'+ai.numbers.map(n=>'<div><small>'+esc(n.name)+'</small><b>'+esc(n.value)+'</b></div>').join("")+'</div>':''); }
+function liveSummary(l){
+  const miss=CHECKS.filter(c=>!(l.checks||{})[c[0]]);
+  return '<div class="kpis"><div><small>Overall AI score</small><b>'+l.score+'</b></div><div><small>Segments covered</small><b>'+(l.seg.n?l.seg.d+'/'+l.seg.n:'—')+'</b></div><div><small>CTAs said</small><b>'+frac(l.ctaSaid,l.ctaPlanned)+'</b></div><div><small>Checks passed</small><b>'+cntChecks(l.checks)+'/'+CHECKS.length+'</b></div></div>'+
+    '<h3>Feedback from '+esc(l.monitor)+'</h3>'+trBlock(l.feedback,l.orig,"lo-"+l.id)+
+    (l.ai?'<h3>AI analysis of the screenshots</h3>'+aiLines(l.ai):'')+
+    (!l.legacy&&miss.length?'<h3>Not seen during the live</h3><ul class="ai">'+miss.map(c=>'<li class="warn">'+esc(c[1])+'</li>').join("")+'</ul>':'');
+}
+function planView(id,rev){
+  const p=planById(id); if(!p) return head("Plan")+'<div class="card empty">This plan is no longer here.</div>';
+  const l=liveFor(p.id), appr=rev&&canApprove();
+  let h=head(rev?esc(p.host)+"'s plan":"Plan for "+esc(fmtDay(p.date)),pill(p.status),esc(fmtDay(p.date))+' · '+esc(p.start)+' · '+esc(p.duration)+' min · '+esc(p.platforms.join(", ")))+'<div class="gap16">';
+  if(p.status==="approved") h+='<div class="banner ok">'+IC.check+'<div><b>Approved by '+esc(p.decidedBy||"—")+'</b>'+(p.decidedAt?' at '+fmtTime(p.decidedAt):'')+'. '+(rev?"The host can go live.":"You can go live with this plan.")+'</div></div>';
+  else if(p.status==="changes") h+='<div class="banner bad">'+IC.x+'<div><b>Changes requested by '+esc(p.decidedBy||"—")+':</b> <span data-nt dir="auto">'+esc(p.note)+'</span></div></div>';
+  else if(p.status==="old") h+='<div class="banner info">'+IC.clock+'<div>This plan is from before approvals were added.</div></div>';
+  else h+='<div class="banner warn">'+IC.clock+'<div>'+(appr?"<b>Waiting for your approval.</b> Read the plan and its AI score, then approve it or ask for changes.":"<b>Under approval.</b> "+esc(approverNames())+" approve plans.")+'</div></div>';
+  if(rev){
+    h+='<div class="btns"><button type="button" class="btn" data-a="dl" data-id="'+p.id+'">'+IC.dl+' Download plan + AI score</button><span class="sp"></span>'+
+      (appr?(p.status!=="changes"&&p.status!=="old"?'<button type="button" class="btn" data-a="changes" data-id="'+p.id+'">Request changes</button>':'')+(p.status!=="approved"&&p.status!=="old"?'<button type="button" class="btn pri" data-a="approve" data-id="'+p.id+'">'+IC.check+' Approve</button>':''):'<span class="small muted" style="display:inline-flex;gap:6px;align-items:center">'+IC.lock+' '+esc(approverNames())+' approve plans</span>')+'</div>';
+  } else {
+    h+='<div class="btns">'+(p.status==="approved"||p.status==="old"?'<span class="small muted" style="display:inline-flex;gap:6px;align-items:center">'+IC.lock+' Approved plans are locked</span>':'<button type="button" class="btn pri" data-a="edit" data-id="'+p.id+'">'+(p.status==="changes"?"Edit &amp; resubmit":"Edit")+'</button><button type="button" class="btn danger" data-a="withdraw" data-id="'+p.id+'">Withdraw</button>')+
+      '<span class="sp"></span>'+(p.source==="form"?'<button type="button" class="btn" data-a="template" data-id="'+p.id+'">Use as template</button>':'')+'</div>';
+  }
+  h+=aiCard(p,rev);
+  if(l) h+='<div class="card"><h2>Live check '+sc(l.score,"Overall")+'</h2><div class="small muted" style="margin:-6px 0 12px">Checked by '+esc(l.monitor)+(l.at?' · '+fmtTime(l.at):'')+'</div>'+liveSummary(l)+'</div>';
+  else if(rev&&p.status==="approved") h+='<div class="card" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><div style="flex:1"><b style="font-weight:600">Not live checked yet</b><div class="small muted">Follow this stream to count CTAs, tick the checks and send feedback.</div></div><button type="button" class="btn pri" data-a="openmon" data-id="'+p.id+'">'+IC.live+' Start live check</button></div>';
+  return h+planContent(p)+'</div>';
+}
+
+/* ----- lives ----- */
+function livesPage(){
+  const host=isHost();
+  const lives=allLives().filter(l=>!host||isMine(planById(l.planId))).sort((a,b)=>b.at-a.at);
+  const waiting=host?myPlans().filter(p=>p.status==="approved"&&!liveFor(p.id)&&p.date>=addD(TODAY,-2)):[];
+  let h=head(host?"My lives":"Lives")+'<div class="card list">';
+  if(!lives.length&&!waiting.length) h+='<div class="empty">No lives yet. After the stream, the score and feedback show up here.</div>';
+  waiting.forEach(p=>{ h+='<div class="li" style="cursor:default"><div class="li-main"><div class="li-t">'+esc(fmtDay(p.date))+' · '+esc(p.start)+'</div><div class="li-s">'+esc(p.platforms.join(", "))+'</div></div><span class="pill soft">Waiting for live check</span></div>'; });
+  lives.forEach(l=>{
+    const p=planById(l.planId)||{date:"",start:"",platforms:[]}, k="live-"+l.id; let o=S.open[k]; if(o==null) o=host&&!l.read;
+    h+='<details class="live" data-k="'+k+'"'+(o?" open":"")+'><summary>'+(host?'':'<span class="lav">'+initial(l.host)+'</span>')+'<div class="li-main"><div class="li-t">'+(host?'':esc(l.host)+' · ')+esc(fmtDay(p.date))+' · '+esc(p.start)+(host&&!l.read?' <span class="pill new">New feedback</span>':'')+(l.orig?' <span class="tag ar">AR → EN</span>':'')+'</div><div class="li-s">'+esc(p.platforms.join(", "))+' · checked by '+esc(l.monitor)+'</div></div>'+sc(l.score,"Overall")+'<span class="chev">&rsaquo;</span></summary>'+
+      '<div class="live-b">'+liveSummary(l)+
+      '<div class="bar">'+(host?(!l.read?'<button type="button" class="btn pri" data-a="gotit" data-id="'+l.id+'">'+IC.check+' Got it</button>':'<span class="small muted">Read</span>'):'<button type="button" class="btn sm" data-a="rv" data-id="'+l.planId+'">Open plan</button>')+'</div></div></details>';
+  });
+  return h+'</div>';
+}
+
+/* ----- profile ----- */
+function profile(){
+  const m=me();
+  return head("Profile")+'<div class="card" style="text-align:center;padding:26px 18px"><span class="bigav" style="cursor:default">'+initial(m.name)+'</span><h2 style="justify-content:center;font-size:20px;margin:12px 0 2px">'+esc(m.name)+'</h2><div class="muted small" data-nt>'+esc(m.email)+'</div>'+
+    '<div class="btns" style="justify-content:center;margin-top:10px"><span class="pill acc">'+ROLE[m.role]+'</span>'+(m.approver?'<span class="pill ok">Approves plans</span>':'')+'</div></div>'+
+    '<div class="card" style="margin-top:12px"><div class="fld"><label>App language</label><div>'+langSw()+'</div></div>'+
+    '<p class="small muted" style="margin:0 0 14px">Write plans and feedback in English or Arabic. Arabic is translated to English for the team automatically.</p>'+
+    '<button type="button" class="btn danger wide" data-a="signout">Sign out</button></div>';
+}
+
+/* ----- approvers: Review ----- */
+function reviewList(){
+  const f=S.rf, ps=S.plans.filter(p=>inRange(p.date,f)&&(!f.host||hostKey(p.host)===hostKey(f.host))&&statusOk(p,f.status));
+  ps.sort((a,b)=>b.date.localeCompare(a.date)||a.start.localeCompare(b.start));
+  const groups={}, order=[]; ps.forEach(p=>{ if(!groups[p.date]){ groups[p.date]=[]; order.push(p.date); } groups[p.date].push(p); });
+  let h=head("Review",filterBtn("rf",true));
+  if(!canApprove()) h+='<div class="banner info" style="margin-bottom:12px">'+IC.lock+'<div>You can read and download plans. '+esc(approverNames())+' approve them.</div></div>';
+  h+='<div class="card list">';
+  if(!ps.length) h+='<div class="empty">No plans for '+esc(rangeLabel(f).toLowerCase())+'.<div style="margin-top:10px"><button type="button" class="btn sm" data-a="frange" data-k="rf" data-v="all">Show all dates</button></div></div>';
+  order.forEach(d=>{ h+='<div class="gh">'+esc(fmtDay(d))+' · '+groups[d].length+'</div>'+groups[d].map(p=>planRow(p,true)).join(""); });
+  return h+'</div>';
+}
+const RCSS="body{font-family:Inter,Arial,sans-serif;max-width:760px;margin:30px auto;padding:0 16px;color:#1B1A2E;line-height:1.5}h1{margin:0}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ddd;padding:6px 8px;text-align:start;vertical-align:top}.s{font-size:40px;font-weight:800;color:#6A5AE0}pre{white-space:pre-wrap;font-family:inherit;background:#F6F5FC;padding:12px;border-radius:8px}";
+function planReport(p){
+  const l=liveFor(p.id), ai=p.ai, st={review:"under approval",approved:"approved",changes:"changes requested",old:"old plan"}[p.status];
+  /* the download is always in English */
+  const vv=(function(){ const o=S.showOrig[p.id]; S.showOrig[p.id]=false; const r=viewPlan(p); if(o==null) delete S.showOrig[p.id]; else S.showOrig[p.id]=o; return r; })();
+  const body=p.source==="pdf"?"<p>Plan file: <b>"+esc((p.pdf||{}).name||"")+"</b>"+(pdfIsAr(p)?" (Arabic original)":"")+"</p>"+(ai&&ai.en?"<h2>"+(ai.lang==="ar"?"English translation (AI)":"Plan text")+"</h2><pre>"+esc(ai.en)+"</pre>":""):
+    "<h2>Run of show</h2><table><tr><th>Segment</th><th>Min</th><th>Content</th><th>CTA</th></tr>"+vv.segments.map(s=>"<tr><td>"+esc(s.name)+"</td><td>"+esc(s.from)+"–"+esc(s.to)+"</td><td>"+esc(s.content)+"</td><td>"+esc(s.cta)+"</td></tr>").join("")+"</table>"+
+    "<h2>CTAs</h2><table><tr><th>Type</th><th>Words</th><th>Times</th><th>When</th></tr>"+vv.ctas.map(c=>"<tr><td>"+esc(ctaLabel(c.type))+"</td><td>"+esc(c.script)+"</td><td>"+esc(c.times)+"</td><td>"+esc(c.when)+"</td></tr>").join("")+"</table>"+
+    "<p><b>Theme:</b> "+esc(vv.topic||"—")+"<br><b>Goals:</b> "+esc(vv.goals||"—")+"<br><b>Questions:</b> "+esc(vv.questions||"—")+"<br><b>If quiet:</b> "+esc(vv.quiet||"—")+"</p>";
+  return "<!doctype html><html><head><meta charset=utf-8><title>"+esc(p.host)+" plan "+p.date+"</title><style>"+RCSS+"</style></head><body><h1>"+esc(p.host)+" · live plan</h1><p>"+p.date+" · "+esc(p.start)+" · "+esc(p.duration)+" min · "+esc(p.platforms.join(", "))+" · status: "+st+(p.decidedBy?" ("+esc(p.decidedBy)+")":"")+"</p>"+
+    (ai?"<h2>Plan AI score</h2><div class=s>"+ai.score+"/100</div><p>"+esc(ai.summary||"")+"</p><table><tr><th>Part</th><th>Score</th></tr>"+DIMS.map(x=>"<tr><td>"+x[1]+"</td><td>"+num((ai.dims||{})[x[0]])+" / "+x[2]+"</td></tr>").join("")+"</table>"+
+      (ai.issues&&ai.issues.length?"<h3>Issues</h3><ul>"+ai.issues.map(x=>"<li>"+esc(x)+"</li>").join("")+"</ul>":"")+(ai.fixes&&ai.fixes.length?"<h3>Fixes</h3><ul>"+ai.fixes.map(x=>"<li>"+esc(x)+"</li>").join("")+"</ul>":""):"<p><i>No AI score yet.</i></p>")+
+    "<h2>Compliance</h2><ul>"+COMP.map(c=>"<li>"+(p[c[0]]?"✔ ":"✘ ")+esc(c[1])+"</li>").join("")+"</ul>"+body+
+    (l?"<h2>Live check</h2><p>Overall AI score <b>"+l.score+"</b>, checked by "+esc(l.monitor)+"</p><pre>"+esc(l.feedback)+"</pre>"+(l.orig?"<p><i>Translated from Arabic by AI.</i></p>":""):"")+"</body></html>";
+}
+function enReport(p){ return "<!doctype html><html><head><meta charset=utf-8><title>"+esc(p.host)+" plan "+p.date+" (English)</title><style>"+RCSS+"</style></head><body><h1>"+esc(p.host)+" · live plan (English)</h1><p>"+p.date+" · "+esc(p.start)+" · "+esc(p.platforms.join(", "))+"</p><p><i>Translated from the Arabic PDF “"+esc((p.pdf||{}).name||"")+"” by AI.</i></p><pre>"+esc((p.ai||{}).en||"")+"</pre></body></html>"; }
+
+/* ===== 05-live-check-team.js ===== */
+
+/* ----- Live check ----- */
+function curSeg(p,c){ const m=elapsed(c); if(!started(c)||c.endedAt) return -1; return p.segments.findIndex(s=>m>=num(s.from)&&m<num(s.to)); }
+function gaps(p,c){
+  const el=elapsed(c), allC=[].concat(...Object.values(c.cta||{})), lc=allC.length?Math.max(...allC):0, rc=((c.tally||{}).recap)||[], lr=rc.length?Math.max(...rc):0;
+  const rec=num(p.recap,15)||15, thr=Math.min(15,rec), g1=el-lc, g2=el-lr;
+  return {cta:g1,recap:g2,c1:!started(c)?"":g1>=thr?"bad":g1>=thr*0.7?"warn":"",c2:!started(c)?"":g2>=rec?"bad":""};
+}
+function finishItems(p,c){
+  const items=[["Follower picked",!!c.watcher],["Stream ended",!!c.endedAt]];
+  p.platforms.forEach(pl=>{ const n=((c.shots||{})[pl]||[]).length; items.push(["Screenshots: "+pl+" ("+n+")",n>0]); });
+  items.push(["AI analysis of the screenshots",!!c.ai]);
+  return items;
+}
+const followerOf=c=>c.watcher||(S.isOwner?"":me().id);
+function monitor(){
+  const from=addD(TODAY,-2);
+  const opts=S.plans.filter(p=>p.status==="approved"&&(p.date>=from||p.id===S.monId)).sort((a,b)=>b.date.localeCompare(a.date)||a.start.localeCompare(b.start));
+  const p=S.monId&&planById(S.monId), c=p?ckOf(p.id):null;
+  const staff=S.staff.map(x=>({id:x.id,name:x.name})).concat([{id:"owner",name:ownerName()}]);
+  let h=head("Live check",p?'<button type="button" class="btn sm" data-a="rv" data-id="'+p.id+'">Open plan</button>':'')+'<div class="gap16">';
+  h+='<div class="card"><div class="mtop">'+fld("Stream",'<select data-a2="monplan"><option value="">Choose an approved plan…</option>'+
+    opts.map(o=>'<option value="'+o.id+'"'+(p&&p.id===o.id?" selected":"")+'>'+esc(o.host)+' · '+esc(fmtDay(o.date))+' '+esc(o.start)+(liveFor(o.id)?" · "+tr("checked"):"")+'</option>').join("")+'</select>')+
+    (p?fld("Follower",'<select data-a2="follower"><option value="">Who is following?</option>'+staff.map(x=>'<option value="'+esc(x.id)+'"'+(followerOf(c)===x.id?" selected":"")+'>'+esc(x.name)+'</option>').join("")+'</select>'):'')+'</div>'+
+    (p?'<div class="small muted">'+esc(p.platforms.join(" + "))+' · '+esc(p.duration)+' min planned'+(p.market?' · <span data-nt>'+esc(p.market)+'</span>':'')+(p.source==="pdf"&&pdfIsAr(p)?' · <span class="tag ar">Plan translated AR → EN</span>':'')+'</div>':'<div class="small muted">'+(opts.length?"Only approved plans can be followed.":"No approved plans yet.")+'</div>')+'</div>';
+  if(!p) return h+'</div>';
+  const cs=curSeg(p,c), g=gaps(p,c), ex=execScore(p,c), fol=followerOf(c);
+  h+='<div class="card"><div class="timer"><div><div class="small muted">'+(c.endedAt?"Stream ended":"Stream time")+'</div><div class="clock" id="clock">'+fmtClock(elapsed(c))+'</div><div class="small" id="curSeg" style="color:var(--accent);font-weight:600">'+(cs>=0?"Now: "+esc(p.segments[cs].name):"")+'</div></div><div class="btns">'+
+    (!started(c)?'<button type="button" class="btn pri" data-a="monstart"'+(fol?'':' disabled')+'>Start stream</button>':
+      c.endedAt?'<button type="button" class="btn" data-a="monresume">Resume</button>':
+      '<button type="button" class="btn sm" data-a="monadj" data-v="-1">−1 min</button><button type="button" class="btn sm" data-a="monadj" data-v="1">+1 min</button>'+(running(c)?'<button type="button" class="btn sm" data-a="monpause">Pause</button>':'<button type="button" class="btn sm" data-a="monstart">Resume</button>')+'<button type="button" class="btn sm danger" data-a="monend">End stream</button>')+'</div></div>'+
+    (!fol?'<div class="small" style="color:var(--warn);margin-top:6px">Pick the follower first.</div>':'')+
+    (p.segments.length?'<div class="tl">'+p.segments.map((s,i)=>{ const cls=segDone(c,i)?"s-d":(i===cs?"s-now":""); return '<div class="'+cls+'" data-tl="'+i+'" style="width:'+Math.max(0,(num(s.to)-num(s.from))/(p.duration||120)*100)+'%">'+esc(s.name)+'</div>'; }).join("")+
+      (started(c)?'<span class="tl-now" id="tlNow" style="inset-inline-start:'+Math.min(100,elapsed(c)/(p.duration||120)*100)+'%"></span>':'')+'</div>':'')+
+    '<div class="gaps"><div class="gapb '+g.c1+'" id="gapCta"><span>Since last CTA</span><b>'+(started(c)?Math.floor(g.cta)+"′":"—")+'</b></div><div class="gapb '+g.c2+'" id="gapRecap"><span>Since last recap</span><b>'+(started(c)?Math.floor(g.recap)+"′":"—")+'</b></div></div></div>';
+  const nShots=[].concat(...Object.values(c.shots||{})).length, fin=finishItems(p,c), finOk=fin.filter(x=>x[1]).length;
+  const P=[["count","Count",frac(ex.said,ex.planned)],["checks","Checks",(ex.segD+ex.chk)+"/"+(p.segments.length+CHECKS.length)],["shots","Screenshots",nShots],["finish","Finish",finOk+"/"+fin.length]];
+  h+='<div class="panels" role="tablist">'+P.map(x=>'<button type="button" role="tab" class="'+(S.panel===x[0]?"on":"")+'" data-a="panel" data-v="'+x[0]+'">'+x[1]+' <span class="c">'+x[2]+'</span></button>').join("")+'</div>';
+  if(S.panel==="count") h+=countPanel(p,c);
+  else if(S.panel==="checks") h+=checksPanel(p,c,cs);
+  else if(S.panel==="shots") h+=shotPanel(p,c);
+  else h+=finishPanel(p,c,fin,ex);
+  return h+'</div>';
+}
+function tallyRow(t,s,n,plan,aP,aM,k){
+  const met=plan&&n>=plan;
+  return '<div class="crow"><div style="flex:1;min-width:0"><div class="t">'+esc(t)+'</div>'+(s?'<div class="s" data-nt dir="auto">'+esc(s)+'</div>':'')+'</div><div class="tally"><button type="button" data-a="'+aM+'" data-v="'+k+'" aria-label="One less">−</button><span class="n'+(met?" met":"")+'">'+n+(plan!=null?'<small>/'+plan+'</small>':'')+'</span><button type="button" class="plus" data-a="'+aP+'" data-v="'+k+'" aria-label="One more">+</button></div></div>';
+}
+function countPanel(p,c){
+  const v=viewPlan(Object.assign({},p,{id:p.id}));
+  let h='<div class="card"><h2>CTAs said</h2>';
+  h+=p.ctas.length?v.ctas.map((x,i)=>tallyRow(ctaLabel(x.type),x.script,ctaN(c,String(i)),num(x.times,1),"ctap","ctam",String(i))).join(""):tallyRow("Any CTA","This plan is a PDF, so count every CTA here",ctaN(c,"any"),null,"ctap","ctam","any");
+  const t=c.tally||{};
+  h+='</div><div class="card"><h2>Engagement</h2>'+tallyRow("Recap + welcome newcomers","Every "+(p.recap||15)+" min",(t.recap||[]).length,null,"tallyp","tallym","recap")+
+    tallyRow("Questions asked to viewers",(v.questions||"").split("\n")[0],(t.ask||[]).length,null,"tallyp","tallym","ask")+'</div>';
+  return h;
+}
+function checksPanel(p,c,cs){
+  let h=''; const v=viewPlan(Object.assign({},p,{id:p.id}));
+  if(p.segments.length) h+='<div class="card"><h2>Segments covered</h2>'+v.segments.map((s,i)=>{ const on=segDone(c,i);
+    return '<label class="chk'+(on?" done":"")+(i===cs&&!on?" now":"")+'"><input type="checkbox" data-a2="segtick" data-i="'+i+'"'+(on?" checked":"")+'><span style="flex:1;min-width:0"><b style="font-weight:600" data-nt>'+esc(s.name)+'</b> <span class="small muted num">'+esc(s.from)+'–'+esc(s.to)+'′</span>'+(i===cs?' <span class="pill acc">Now</span>':'')+'<div class="small muted" data-nt dir="auto">'+esc(s.content)+'</div></span></label>'; }).join("")+'</div>';
+  h+='<div class="card"><h2>During the live</h2><p class="small muted" style="margin:-6px 0 10px">Tick each one you saw. Leave it empty if it didn\'t happen.</p>'+CHECKS.map(x=>{ const on=!!(c.chk||{})[x[0]];
+    return '<label class="chk'+(on?" done":"")+'"><input type="checkbox" data-a2="chk" data-c="'+x[0]+'"'+(on?" checked":"")+'><span>'+esc(x[1])+'</span></label>'; }).join("")+'</div>';
+  return h;
+}
+function shotPanel(p,c){
+  let h='<div class="card"><h2>Screenshots</h2><p class="small muted" style="margin:-4px 0 12px">Add at least one per platform. AI reads them and reports what it sees.</p>';
+  h+=p.platforms.map(pl=>{ const a=(c.shots||{})[pl]||[]; return '<div class="plat"><div class="seg-h" style="margin:0"><b style="font-weight:600">'+esc(pl)+' <span class="small muted">'+a.length+'</span></b><button type="button" class="btn sm" data-a="pickshots" data-v="'+esc(pl)+'"'+(S.shotBusy||!S.assets?" disabled":"")+'>'+IC.img+' Add</button></div>'+
+    (a.length?'<div class="thumbs">'+a.map((s,i)=>'<div class="thumb"><img src="'+esc(shotSrc(s.id))+'" data-shid="'+esc(s.id)+'" alt="'+esc(pl)+' screenshot '+(i+1)+'"><button type="button" data-a="rmshot" data-v="'+esc(pl)+'" data-i="'+i+'" aria-label="Remove">×</button></div>').join("")+'</div>':'')+'</div>'; }).join("");
+  if(S.shotBusy) h+='<div class="busy" style="margin-top:12px"><span class="spin"></span>Uploading screenshots…</div>';
+  const n=[].concat(...Object.values(c.shots||{})).length, an=S.analysing===p.id;
+  h+='<div class="bar"><button type="button" class="btn pri" data-a="analyse"'+(n&&!an&&S.sample&&!S.shotBusy?"":" disabled")+'>'+IC.spark+(c.ai?" Analyse again":" Analyse with AI")+'</button>'+(n>6?'<span class="small muted">AI reads the first 6.</span>':'')+'</div>';
+  if(an) h+='<div class="busy" style="margin-top:12px"><span class="spin"></span>AI is reading '+Math.min(6,n)+' screenshot'+(n>1?"s":"")+'…</div>';
+  if(c.ai&&!an) h+='<div style="margin-top:14px"><div class="btns"><h3 style="margin:0">AI output</h3>'+sc(c.ai.score,"")+'</div><div style="margin-top:6px">'+aiLines(c.ai)+'</div></div>';
+  return h+'</div>';
+}
+function fbText(pid,c){ const v=S.fbDraft[pid]; if(v!=null) return v; const s=store("lpd-fb-"+pid); if(s!=null) return s; return c.orig||c.feedback||""; }
+function finishPanel(p,c,fin,ex){
+  const ok=fin.every(x=>x[1]), txt=fbText(p.id,c);
+  let h='<div class="card"><h2>Checklist</h2>'+fin.map(x=>'<div class="need">'+(x[1]?'<span class="y">'+IC.check+'</span>':'<span class="x">'+IC.x+'</span>')+'<span>'+esc(x[0])+'</span></div>').join("")+'</div>';
+  h+='<div class="card"><h2>Overall AI score</h2>'+(c.ai?'<div class="aihd"><div class="bigsc '+scCls(ex.total)+'">'+ex.total+'<small>/100</small></div><div class="small muted">Screenshots '+ex.ai+' (40%) · segments '+(p.segments.length?ex.segD+'/'+p.segments.length:'—')+' (20%) · CTAs '+frac(ex.said,ex.planned)+' (20%) · checks '+ex.chk+'/'+CHECKS.length+' (20%)</div></div>':'<p class="small muted">Analyse the screenshots first.</p>')+
+    (c.done?'<div class="banner ok" style="margin-bottom:12px">'+IC.check+'<div>Sent to '+esc(p.host)+(c.doneAt?' at '+fmtTime(c.doneAt):'')+'. You can edit and send again.</div></div>':'')+
+    '<div class="fld"><label>Feedback for '+esc(p.host)+'</label><textarea dir="auto" data-a2="monfb" placeholder="What went well, what to change next time… (English or Arabic)">'+esc(txt)+'</textarea></div>'+
+    '<div class="banner info" id="arHint"'+(hasAr(txt)?'':' hidden')+'>'+IC.globe+'<div><b>Arabic detected.</b> AI translates it to English when you send. Everyone sees the English, and the original is kept.</div></div>'+
+    '<div class="bar"><button type="button" class="btn" data-a="mondiscard">Discard</button><span class="sp"></span>'+(!ok?'<span class="small muted">Finish the checklist to send</span>':'')+'<button type="button" class="btn pri" data-a="monsubmit"'+(ok?"":" disabled")+'>Send to '+esc(p.host)+'</button></div></div>';
+  return h;
+}
+async function monSubmit(){
+  const pid=S.monId, p=planById(pid), c=ckOf(pid), txt=String(fbText(pid,c)).trim();
+  if(!p) return;
+  if(!txt) return toast("Write feedback for "+p.host+".");
+  const ar=hasAr(txt); let en=txt;
+  if(ar){
+    if(!S.sample) return toast("AI translation isn't available, so Arabic feedback can't be sent yet.");
+    busy("AI is translating the feedback to English…");
+    try{ en=await translateToEn(txt); }catch(e){ closeModal(); return toast("Translation failed, nothing was sent. Try again."); }
+    closeModal();
+  }
+  const ex=execScore(p,c);
+  mutCk(x=>{ x.feedback=en; x.orig=ar?txt:""; x.score=ex.total; x.done=true; x.doneAt=Date.now(); x.by=S.uid||null; x.byName=staffName(x.watcher)||me().name; x.read=false; if(!x.endedAt&&x.startedAt) x.endedAt=Date.now(); },pid);
+  await flushCk();
+  delete S.fbDraft[pid]; store("lpd-fb-"+pid,null);
+  S.monId=""; tabSet("lpd-mon",""); S.panel="count"; render(); scrollTo(0,0);
+  toast("Sent to "+p.host+(ar?" (translated to English)":"")+". It shows in their lives.");
+}
+
+/* ----- Owner: Team ----- */
+function signups(){
+  if(!S.isOwner) return [];
+  const own=(CFG.ownerEmails||[]).map(hostKey), emails=S.roster.map(r=>hostKey(r.email));
+  return Object.keys(S.seen).filter(uid=>{ const s=S.seen[uid]||{}, em=hostKey(s.pemail); return em&&own.indexOf(em)<0&&!S.roster.some(r=>r.uid===uid)&&emails.indexOf(em)<0; })
+    .map(uid=>({uid,name:S.seen[uid].pname||"",email:S.seen[uid].pemail||""}));
+}
+function team(){
+  const n=S.roster.filter(r=>r.status!=="left").length;
+  const menu='<details class="dd right"><summary class="btn">'+(S.oview==="roster"?"Team roster":"Host overview")+IC.down+'</summary><div class="ddlist">'+
+    '<button class="opt'+(S.oview==="roster"?" on":"")+'" data-a="oview" data-v="roster">Team roster<span class="muted small" style="margin-inline-start:auto">'+n+'</span></button>'+
+    '<button class="opt'+(S.oview==="overview"?" on":"")+'" data-a="oview" data-v="overview">Host overview</button>'+
+    '<div class="ddsep"></div><button class="opt" data-a="export">'+IC.dl+' Export spreadsheet</button><button class="opt" data-a="backup">'+IC.dl+' Full backup</button></div></details>';
+  return head("Team",'<div class="btns">'+(S.oview==="overview"?filterBtn("of",false):"")+menu+'</div>')+(S.oview==="roster"?roster():overview());
+}
+function overview(){
+  const f=S.of, avg=a=>a.length?Math.round(sum(a)/a.length):null, dash='<span class="muted">—</span>';
+  const rows=S.hostList.map(hh=>{
+    const ps=S.plans.filter(p=>hostKey(p.host)===hostKey(hh.name)&&inRange(p.date,f)), ls=ps.map(p=>liveFor(p.id)).filter(Boolean);
+    return {h:hh,n:ps.length,rev:ps.filter(p=>p.status==="review").length,ok:ps.filter(p=>p.status==="approved").length,ch:ps.filter(p=>p.status==="changes").length,
+      pa:avg(ps.map(aiScore).filter(x=>x!=null)),la:avg(ls.map(l=>l.score)),lives:ls.length};
+  }).sort((a,b)=>(b.rev+b.ch)-(a.rev+a.ch)||b.n-a.n);
+  return '<div class="card"><div class="tablewrap"><table><thead><tr><th>Host</th><th>Plans</th><th>Under approval</th><th>Approved</th><th>Changes</th><th>Plan AI</th><th>Live checks</th><th>Live AI</th></tr></thead><tbody>'+
+    (rows.length?rows.map(r=>'<tr data-a="ohost" data-v="'+esc(r.h.name)+'"><td><b style="font-weight:600">'+esc(r.h.name)+'</b></td><td>'+(r.n||'<span class="pill bad">None</span>')+'</td><td>'+(r.rev?'<span class="pill warn">'+r.rev+'</span>':dash)+'</td><td>'+(r.ok||dash)+'</td><td>'+(r.ch?'<span class="pill bad">'+r.ch+'</span>':dash)+'</td><td>'+(r.pa!=null?sc(r.pa):dash)+'</td><td>'+(r.lives||dash)+'</td><td>'+(r.la!=null?sc(r.la):dash)+'</td></tr>').join(""):'<tr><td colspan="8" class="muted">No hosts yet.</td></tr>')+
+    '</tbody></table></div></div>';
+}
+function roster(){
+  const show=S.rshow, list=S.roster.filter(r=>show==="all"||(show==="active")===(r.status!=="left")).sort((a,b)=>String(a.name).localeCompare(String(b.name)));
+  const rows=a=>a.length?a.map(r=>{
+    const np=S.plans.filter(x=>hostKey(x.host)===hostKey(r.name)).length, nl=allLives().filter(x=>hostKey(x.monitor)===hostKey(r.name)||hostKey(x.host)===hostKey(r.name)).length;
+    return '<div class="prow"><span class="lav">'+initial(r.name)+'</span><div class="li-main"><b style="font-weight:600">'+esc(r.name)+'</b> <span class="small muted">'+(ROLE[r.role]||"Other")+(r.status==="left"?" · left":"")+'</span>'+(rosterApprover(r)?' <span class="pill ok">Approves plans</span>':'')+(r.uid?'':' <span class="pill soft">Not signed in yet</span>')+'<div class="small muted"><span data-nt>'+esc(r.email||"—")+'</span> · <span>invited '+esc(r.invited||"—")+'</span></div></div>'+
+      '<span class="small muted">'+(r.role==="host"?np+(np===1?" plan · ":" plans · "):"")+nl+(nl===1?' live':' lives')+'</span>'+
+      '<details class="dd right"><summary class="btn sm" aria-label="More">⋯</summary><div class="ddlist"><button class="opt" data-a="redit" data-id="'+r.id+'">Edit</button>'+
+      (r.status!=="left"?'<button class="opt danger" data-a="rleft" data-id="'+r.id+'">Mark as left</button>':'<button class="opt" data-a="rback" data-id="'+r.id+'">Mark as active again</button>')+'</div></details></div>'; }).join(""):'<p class="small muted">Nobody here.</p>';
+  const hosts=list.filter(p=>p.role==="host"), ops=list.filter(p=>p.role!=="host"), su=signups();
+  return '<div class="gap16">'+(su.length?'<div class="card"><h2>New sign-ups <span class="pill new">'+su.length+'</span></h2><p class="small muted" style="margin:-6px 0 8px">These people signed in but aren\'t on the team yet. Add them to give access.</p>'+
+      su.map(x=>'<div class="prow"><span class="lav">'+initial(x.name||x.email)+'</span><div class="li-main"><b style="font-weight:600" data-nt>'+esc(x.name||"—")+'</b><div class="small muted" data-nt>'+esc(x.email)+'</div></div><button type="button" class="btn sm pri" data-a="addsignup" data-id="'+esc(x.uid)+'">Add to team</button></div>').join("")+'</div>':'')+
+    '<div class="btns"><span class="small muted">Show</span><select data-a2="rshow" style="width:auto"><option value="active"'+(show==="active"?" selected":"")+'>Active</option><option value="left"'+(show==="left"?" selected":"")+'>Left</option><option value="all"'+(show==="all"?" selected":"")+'>All</option></select><span class="sp"></span><button type="button" class="btn pri sm" data-a="addperson">'+IC.plus+' Add person</button></div>'+
+    sec("r-h","KOL hosts <span class=\"pill soft\">"+hosts.length+"</span>",rows(hosts),true)+
+    sec("r-o","Ops / live monitors <span class=\"pill soft\">"+ops.length+"</span>",rows(ops),true)+'</div>';
+}
+function personForm(r,su){
+  r=r||{}; const ap=r.id?rosterApprover(r):false;
+  S.mcb=()=>{
+    const name=$("#epName").value.trim(), email=$("#epEmail").value.trim().toLowerCase(), rl=$("#epRole").value, appr=$("#epAppr").checked;
+    if(!name){ toast("Add a name."); return false; }
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ toast("Add a valid email."); return false; }
+    if(S.roster.some(x=>x.id!==r.id&&hostKey(x.email)===email&&x.status!=="left")){ toast("Someone on the team already has this email."); return false; }
+    const o={name,email,role:rl,review:rl!=="host",approver:rl==="host"?false:appr,updatedAt:Date.now()};
+    if(r.id){ if(hostKey(r.email)!==email&&r.uid&&!su) o.uid=null; S.db.doc("roster/"+r.id).update(o).then(()=>toast("Saved."),()=>toast("Not saved. Try again.")); }
+    else { Object.assign(o,{kol:"",note:"",invited:$("#epDate").value||TODAY,status:"active",uid:su?su.uid:null,createdAt:Date.now()}); S.db.collection("roster").add(o).then(()=>toast(name+" added."),()=>toast("Not saved. Try again.")); }
+  };
+  modal('<h2>'+(r.id?'Edit '+esc(r.name):'Add person')+'</h2><div style="margin-top:10px">'+fld("Name / nickname",'<input type="text" id="epName" value="'+esc(r.name||"")+'" placeholder="e.g. Rio">')+fld("Invite email",'<input type="email" id="epEmail" dir="ltr" value="'+esc(r.email||"")+'" placeholder="name@gmail.com">')+
+    '<div class="two">'+fld("Role",'<select id="epRole">'+["host","assistant","ops","other"].map(x=>'<option value="'+x+'"'+((r.role||"host")===x?" selected":"")+'>'+ROLE[x]+'</option>').join("")+'</select>')+
+    (r.id?'':fld("Invited on",'<input type="date" id="epDate" value="'+TODAY+'">'))+'</div>'+
+    '<label class="chk"><input type="checkbox" id="epAppr"'+(ap?" checked":"")+'><span>Can approve plans</span></label><p class="small muted" style="margin:8px 0 0">Hosts never approve plans. They sign in with this email to get access.</p></div>'+
+    '<div class="bar end"><button class="btn" data-a="mclose">Cancel</button><button class="btn pri" data-a="mok">'+(r.id?"Save":"Add")+'</button></div>');
+}
+
+/* ----- export ----- */
+function toCsv(){
+  const cell=v=>{ v=v==null?"":String(v); if(/^[=+\-@]/.test(v)) v="'"+v; return '"'+v.replace(/"/g,'""')+'"'; };
+  const rows=[["Host","Date","Start","Platforms","Source","Language","Status","Decided by","Plan AI","AI summary","Live AI","Checked by","CTAs said","Feedback (English)","Plan ID"]];
+  S.plans.slice().sort((a,b)=>b.date.localeCompare(a.date)||a.start.localeCompare(b.start)).forEach(p=>{ const l=liveFor(p.id);
+    rows.push([p.host,p.date,p.start,p.platforms.join(" + "),p.source,(p.source==="pdf"?pdfIsAr(p):planIsAr(p))?"Arabic":"English",p.status,p.decidedBy||"",aiScore(p)==null?"":aiScore(p),(p.ai&&p.ai.summary)||"",l?l.score:"",l?l.monitor:"",l?frac(l.ctaSaid,l.ctaPlanned):"",l?l.feedback:"",p.id]); });
+  return "﻿"+rows.map(r=>r.map(cell).join(",")).join("\r\n");
+}
+function backupJson(){ const plans=S.plans.map(p=>{ const o=Object.assign({},p); delete o.pdf; return o; }); return JSON.stringify({exportedAt:new Date().toString(),plans,liveChecks:S.checks,feedback:S.fb,team:S.roster},null,2); }
+
+/* ===== 06-events.js ===== */
+
+/* ---------- events ---------- */
+function setUi(v){
+  S.ui=v==="ar"?"ar":"en"; store("lpd-sl",S.ui); S.uiFromServer=true;
+  if(S.db&&S.uid) S.db.doc("seen/"+S.uid).set({ui:S.ui},{merge:true}).catch(()=>{});
+  render(); toast(S.ui==="ar"?"تم تغيير لغة التطبيق إلى العربية.":"App language changed to English.");
+}
+function openMon(id){ if(S.monId!==id){ S.monId=id; tabSet("lpd-mon",id); S.panel="count"; } }
+function decide(id,status,note){
+  const p=planById(id); if(!p||!canApprove()) return;
+  const o={status,decidedBy:me().name,decidedById:S.uid||null,decidedAt:Date.now(),note:note||""};
+  S.db.doc("plans/"+id).update(o).then(()=>toast(status==="approved"?"Approved. "+p.host+" can go live.":"Sent to "+p.host+"."),()=>toast("Not saved. You may not have permission to approve."));
+}
+document.addEventListener("click",e=>{
+  document.querySelectorAll("details.dd[open]").forEach(d=>{ if(!d.contains(e.target)) d.open=false; });
+  const a=e.target.closest("[data-a]"); if(!a){ if(S.stale) softRender(); return; }
+  if(a.tagName==="LABEL"||a.tagName==="INPUT") return;
+  const act=a.dataset.a, id=a.dataset.id, i=+a.dataset.i, v=a.dataset.v; let p;
+  const dd=a.closest("details.dd"); if(dd&&a.classList.contains("opt")) dd.open=false;
+  switch(act){
+    case "setui": setUi(v); break;
+    case "signout": leave(()=>{ window.lpdSignOut&&window.lpdSignOut(); }); break;
+    case "reload": location.reload(); break;
+    case "back": back(); break;
+    case "tab": { const r={tab:v,v:"list"}; if(r.tab!==S.r.tab||S.r.v!=="list") go(r); break; }
+    case "newsheet": newSheet(); break;
+    case "new": closeModal(); go({tab:"plans",v:"new"},()=>{ S.draft=newDraft("form"); }); break;
+    case "newpdf": closeModal(); go({tab:"plans",v:"pdf"},()=>{ S.draft=newDraft("pdf"); }); break;
+    case "view": case "rv": go({tab:S.r.tab,v:"view",id:id||v}); break;
+    case "gopending": S.rf.range="all"; S.rf.status="review"; S.rf.host=""; go({tab:"review",v:"list"}); break;
+    case "edit": p=planById(id); if(!p) break; go({tab:"plans",v:p.source==="pdf"?"pdf":"new"},()=>{ S.draft=draftFrom(p); }); break;
+    case "template": p=planById(id); if(!p) break; go({tab:"plans",v:"new"},()=>{ S.draft=Object.assign(draftFrom(p),{editing:null,date:TODAY,risk:false,noPromise:false,slFirst:false,tech:false,pdf:null,origPdfId:null}); S.dirty=true; toast("Copied into a new plan for today."); }); break;
+    case "withdraw": confirmBox("Withdraw this plan?","It is removed from the approval list. You can submit a new one any time.","Withdraw","Cancel",()=>{
+        const q=planById(id); S.db.doc("plans/"+id).delete().then(()=>{ if(q) q.pdfs.forEach(x=>{ if(!pdfUsed(x.id,id)) deletePdf(x.id); }); home("Plan withdrawn."); },()=>toast("Not removed. Try again.")); },true); break;
+    case "discard": if(!S.dirty){ dropDraft(); back(); break; } confirmBox("Discard this plan?","Everything you typed or uploaded here is removed.","Discard","Keep editing",()=>{ dropDraft(); back(); },true); break;
+    case "example": Object.assign(S.draft,clone(EX)); S.dirty=true; render(); toast("Example loaded. Edit it to fit today."); break;
+    case "addseg": { const l=S.draft.segments[S.draft.segments.length-1]; S.draft.segments.push({name:"",from:l?l.to:"0",to:l?String(num(l.to)+15):"10",content:"",cta:""}); S.open["f-ros"]=true; S.dirty=true; render(); break; }
+    case "rmseg": S.draft.segments.splice(i,1); S.dirty=true; render(); break;
+    case "addcta": S.draft.ctas.push({type:"follow",script:"",times:"1",when:""}); S.open["f-cta"]=true; S.dirty=true; render(); break;
+    case "rmcta": S.draft.ctas.splice(i,1); S.dirty=true; render(); break;
+    case "pickpdf": $("#pdfPick").value=""; $("#pdfPick").click(); break;
+    case "pdfrm": { const d=S.draft; if(d.pdf&&d.pdf.id!==d.origPdfId&&!pdfUsed(d.pdf.id)) deletePdf(d.pdf.id); d.pdf=null; COMP.forEach(c=>d[c[0]]=false); S.dirty=true; render(); toast("PDF removed."); break; }
+    case "openpdf": openPdf(id,v,a); break;
+    case "submit": submitPlan(); break;
+    case "runai": runAi(id); break;
+    case "porig": S.showOrig[id]=v==="1"; render(); break;
+    case "approve": decide(id,"approved"); break;
+    case "changes": if(!canApprove()) break;
+      S.mcb=()=>{ const t=$("#chNote").value.trim(); if(!t){ toast("Write what the host should change."); return false; } decide(id,"changes",t); };
+      modal('<h2>Request changes</h2><p class="muted small">The host sees this note on their plan.</p><textarea id="chNote" dir="auto" style="margin-top:10px" placeholder="What should the host change?"></textarea><div class="bar end"><button class="btn" data-a="mclose">Cancel</button><button class="btn pri" data-a="mok">Send to host</button></div>'); setTimeout(()=>{ const n=$("#chNote"); if(n) n.focus(); },0); break;
+    case "dl": p=planById(id); download("plan-"+fileSafe(p.host)+"-"+p.date+".html",planReport(p),"text/html"); toast("Downloaded the plan with its AI score."); break;
+    case "dlen": p=planById(id); download("plan-"+fileSafe(p.host)+"-"+p.date+"-english.html",enReport(p),"text/html"); toast("Downloaded the English translation."); break;
+    case "openmon": openMon(id); go({tab:"monitor",v:"list"}); break;
+    case "frange": S[a.dataset.k].range=v; render(); break;
+    case "fstat": S.rf.status=v; render(); break;
+    case "gotit": S.db.doc("checks/"+id).set({read:true,readAt:Date.now()},{merge:true}).then(()=>toast("Marked as read."),()=>toast("Not saved. Try again.")); S.open["live-"+id]=false; break;
+    case "panel": S.panel=v; render(); break;
+    case "monstart": { const c=ckOf(S.monId); if(!followerOf(c)) return toast("Pick the follower first."); mutCk(x=>{ const now=Date.now(); if(!x.startedAt){ x.startedAt=now; x.offset=0; } else if(x.pausedAt){ x.offset=num(x.offset)-(now-x.pausedAt)/60000; x.pausedAt=null; } if(!x.watcher) x.watcher=followerOf(c); }); break; }
+    case "monpause": mutCk(x=>{ x.pausedAt=Date.now(); }); break;
+    case "monadj": mutCk(x=>{ x.offset=num(x.offset)+num(v); if(elapsed(x)<0) x.offset=num(x.offset)-elapsed(x); }); break;
+    case "monend": mutCk(x=>{ if(x.pausedAt){ x.endedAt=x.pausedAt; x.pausedAt=null; } else x.endedAt=Date.now(); }); S.panel="finish"; render(); toast("Stream ended. Finish the checklist and send the feedback."); break;
+    case "monresume": mutCk(x=>{ x.offset=num(x.offset)-(Date.now()-x.endedAt)/60000; x.endedAt=null; }); break;
+    case "ctap": mutCk(x=>{ x.cta=x.cta||{}; (x.cta[v]=x.cta[v]||[]).push(Math.round(elapsed(x)*10)/10); }); break;
+    case "ctam": mutCk(x=>{ if(x.cta&&x.cta[v]) x.cta[v].pop(); }); break;
+    case "tallyp": mutCk(x=>{ x.tally=x.tally||{}; (x.tally[v]=x.tally[v]||[]).push(Math.round(elapsed(x)*10)/10); }); break;
+    case "tallym": mutCk(x=>{ if(x.tally&&x.tally[v]) x.tally[v].pop(); }); break;
+    case "pickshots": S.shotPl=v; $("#shotPick").value=""; $("#shotPick").click(); break;
+    case "rmshot": { const pl=v; let gone=null; mutCk(x=>{ const arr=(x.shots||{})[pl]||[]; gone=arr.splice(i,1)[0]; x.ai=null; }); if(gone&&S.assets&&S.assets.delete) S.assets.delete(gone.id).catch(()=>{}); break; }
+    case "analyse": analyseShots(S.monId); break;
+    case "mondiscard": confirmBox("Discard this live check?","Counts, ticks, screenshots and feedback for this stream are removed.","Discard","Keep going",()=>{
+        const pid=S.monId, c=ckOf(pid); ckPend=null; clearTimeout(ckT);
+        [].concat(...Object.values(c.shots||{})).forEach(x=>{ if(S.assets&&S.assets.delete) S.assets.delete(x.id).catch(()=>{}); });
+        S.db.doc("checks/"+pid).delete().catch(()=>{}); delete S.checks[pid]; delete S.fbDraft[pid]; store("lpd-fb-"+pid,null);
+        S.monId=""; tabSet("lpd-mon",""); render(); },true); break;
+    case "monsubmit": monSubmit(); break;
+    case "oview": S.oview=v; render(); break;
+    case "ohost": S.rf.host=v; S.rf.range=S.of.range; S.rf.day=S.of.day; S.rf.status="all"; go({tab:"review",v:"list"}); break;
+    case "export": download("live-plan-desk-"+TODAY+".csv",toCsv(),"text/csv;charset=utf-8"); toast("Spreadsheet downloaded."); break;
+    case "backup": download("live-plan-desk-backup-"+TODAY+".json",backupJson(),"application/json"); toast("Backup downloaded."); break;
+    case "rleft": S.db.doc("roster/"+id).update({status:"left",updatedAt:Date.now()}).then(()=>toast("Marked as left."),()=>toast("Not saved. Try again.")); break;
+    case "rback": S.db.doc("roster/"+id).update({status:"active",updatedAt:Date.now()}).catch(()=>toast("Not saved. Try again.")); break;
+    case "redit": personForm(S.roster.find(x=>x.id===id)); break;
+    case "addperson": personForm(null); break;
+    case "addsignup": { const su=signups().find(x=>x.uid===id); if(su){ personForm({name:su.name,email:su.email,role:"host"},su); } break; }
+    case "mclose": closeModal(); break;
+    case "mok": { const cb=S.mcb, ret=cb?cb():undefined; if(ret!==false) closeModal(); break; }
+  }
+});
+function onField(e){
+  const el=e.target;
+  if(el.dataset.f&&S.draft){
+    const isChk=el.type==="checkbox";
+    if(isChk!==(e.type==="change")&&el.tagName!=="SELECT") return;
+    setPath(S.draft,el.dataset.f,isChk?el.checked:el.value); S.dirty=true; if(isChk) gate(); return;
+  }
+  if(el.dataset.plat&&S.draft&&e.type==="change"){
+    const x=el.dataset.plat, a=S.draft.platforms.filter(y=>y!==x); if(el.checked) a.push(x);
+    S.draft.platforms=PLATFORMS.filter(y=>a.indexOf(y)>=0); S.dirty=true;
+    $("#platLbl").textContent=S.draft.platforms.length?S.draft.platforms.join(", "):tr("Choose platforms"); return;
+  }
+  const a2=el.dataset.a2; if(!a2) return;
+  if(a2==="monfb"){ S.fbDraft[S.monId]=el.value; store("lpd-fb-"+S.monId,el.value); const h=$("#arHint"); if(h) h.hidden=!hasAr(el.value); return; }
+  if(e.type!=="change") return;
+  if(a2==="segtick"){ const k=el.dataset.i, on=el.checked; mutCk(x=>{ x.segs=x.segs||{}; if(on) x.segs[k]={s:"d",at:Math.round(elapsed(x))}; else delete x.segs[k]; }); }
+  else if(a2==="chk"){ const k=el.dataset.c, on=el.checked; mutCk(x=>{ x.chk=x.chk||{}; if(on) x.chk[k]=true; else delete x.chk[k]; }); }
+  else if(a2==="fday"){ const f=S[el.dataset.k]; if(el.value){ f.range="day"; f.day=el.value; } render(); }
+  else if(a2==="fhost"){ S.rf.host=el.value; render(); }
+  else if(a2==="rshow"){ S.rshow=el.value; render(); }
+  else if(a2==="follower"){ const val=el.value; mutCk(x=>{ x.watcher=val||null; }); }
+  else if(a2==="monplan"){ if(ckPend) flushCk(); S.monId=el.value; tabSet("lpd-mon",el.value); S.panel="count"; render(); }
+}
+document.addEventListener("input",onField);
+document.addEventListener("change",onField);
+document.addEventListener("toggle",e=>{ const d=e.target; if(d&&d.dataset&&d.dataset.k) S.open[d.dataset.k]=d.open; },true);
+$("#pdfPick").addEventListener("change",async function(){
+  const f=this.files[0], d=S.draft; if(!f||!d) return;
+  if(!/\.pdf$/i.test(f.name)&&f.type!=="application/pdf") return toast("The file must be a PDF.");
+  if(f.size>PDF_MAX) return toast("The file is over 15 MB.");
+  const old=d.pdf; S.pdfBusy=1; render();
+  try{
+    const x=await uploadPdf(f);
+    if(S.draft!==d){ deletePdf(x.id); return; }
+    if(old&&old.id!==d.origPdfId&&!pdfUsed(old.id)) deletePdf(old.id);
+    d.pdf=x; S.dirty=true; S.pdfBusy=0; render();
+    toast(hasAr(f.name)||L()==="ar"?"PDF added. If it's in Arabic, it's translated to English when you submit.":"PDF added. Fill the stream details and tick the compliance checks.");
+  }catch(e){ S.pdfBusy=0; render(); toast("Upload failed. Check your connection and try again."); }
+});
+$("#shotPick").addEventListener("change",async function(){
+  const pl=S.shotPl, pid=S.monId, files=Array.prototype.filter.call(this.files,f=>/^image\//.test(f.type)||/\.(heic|heif)$/i.test(f.name));
+  if(!files.length||!pid||!S.assets) return;
+  S.shotBusy=files.length; render(); const got=[]; let bad=0;
+  for(const f of files){ try{ const r=await uploadShot(f); got.push({id:r.id,at:Date.now(),by:S.uid||null}); }catch(e){ bad++; } }
+  S.shotBusy=0;
+  if(got.length) mutCk(x=>{ x.shots=x.shots||{}; x.shots[pl]=(x.shots[pl]||[]).concat(got); x.ai=null; },pid); else render();
+  if(bad) toast(bad+" screenshot"+(bad>1?"s":"")+" couldn't be uploaded.");
+});
+addEventListener("beforeunload",e=>{ if(S.dirty||ckPend||S.pdfBusy||S.shotBusy){ if(ckPend) flushCk(); e.preventDefault(); e.returnValue=""; } });
+setInterval(()=>{
+  if(S.boot!=="ready"||S.r.tab!=="monitor"||S.r.v!=="list"||!S.monId) return;
+  const p=planById(S.monId), c=ckOf(S.monId), el=$("#clock"); if(!p||!el||!running(c)) return;
+  el.textContent=fmtClock(elapsed(c));
+  const n=$("#tlNow"); if(n) n.style.insetInlineStart=Math.min(100,elapsed(c)/(p.duration||120)*100)+"%";
+  const g=gaps(p,c), a=$("#gapCta"), b=$("#gapRecap");
+  if(a){ a.className="gapb "+g.c1; a.querySelector("b").textContent=Math.floor(g.cta)+"′"; }
+  if(b){ b.className="gapb "+g.c2; b.querySelector("b").textContent=Math.floor(g.recap)+"′"; }
+  const cs=curSeg(p,c), cur=$("#curSeg"); if(cur) cur.textContent=cs>=0?tr("Now: "+p.segments[cs].name):"";
+  document.querySelectorAll("[data-tl]").forEach(x=>{ const k=+x.dataset.tl; if(!segDone(c,k)) x.className=k===cs?"s-now":""; });
+},1000);
+setInterval(()=>{ const t=today(); if(t!==TODAY){ TODAY=t; softRender(); } },60000);
+
+/* ===== 07-arabic-and-boot.js ===== */
+
+/* ---------- Arabic for the real app's own messages ---------- */
+Object.assign(AR,{
+"Not saved yet. Check your connection.":"لم يُحفظ بعد. تحقّق من الاتصال.","Couldn't open the file.":"تعذّر فتح الملف.",
+"AI is not set up on the server yet.":"الذكاء الاصطناعي غير مُعد على الخادم بعد.","Your account can't use the AI yet.":"لا يمكن لحسابك استخدام الذكاء الاصطناعي بعد.","The AI is busy. Try again in a minute.":"الذكاء الاصطناعي مشغول. حاول بعد دقيقة.",
+"The AI key has no credit or is not valid. Ask the owner to check it.":"مفتاح الذكاء الاصطناعي بلا رصيد أو غير صالح. اطلب من المالك التحقق منه.","The AI reply was incomplete. Try again.":"رد الذكاء الاصطناعي غير مكتمل. حاول مجدداً.","The AI didn't answer. Try again.":"لم يرد الذكاء الاصطناعي. حاول مجدداً.",
+"Old plan":"خطة قديمة","Can't reach the database. Check your connection; changes are saved when it is back.":"تعذّر الوصول إلى قاعدة البيانات. تحقّق من الاتصال؛ تُحفظ التغييرات عند عودته.",
+"Can't start":"تعذّر البدء","The app couldn't connect. Check your internet and reload the page.":"تعذّر اتصال التطبيق. تحقّق من الإنترنت وأعد تحميل الصفحة.","Reload":"إعادة التحميل",
+"Waiting for access":"بانتظار الصلاحية","to the team. This page opens by itself once you're added.":"إلى الفريق. تفتح هذه الصفحة تلقائياً بعد إضافتك.","Almost there":"اقتربنا","Your account":"حسابك",
+"Add them to the team so they can use the app.":"أضفهم إلى الفريق ليتمكنوا من استخدام التطبيق.","Uploading your PDF…":"جارٍ رفع ملف PDF…","Sending your plan…":"جارٍ إرسال خطتك…",
+"Not sent. Check your connection and try again.":"لم يُرسل. تحقّق من الاتصال وحاول مجدداً.",
+"AI is reading the PDF, translating it to English and scoring it… 20–60 seconds":"الذكاء الاصطناعي يقرأ ملف PDF ويترجمه إلى الإنجليزية ويقيّمه… 20–60 ثانية","AI is scoring this plan… 20–60 seconds":"الذكاء الاصطناعي يقيّم هذه الخطة… 20–60 ثانية",
+"No AI score yet.":"لا يوجد تقييم بعد.","Run AI score":"تشغيل التقييم بالذكاء الاصطناعي","Run again":"إعادة التقييم","To fix":"ما يجب إصلاحه","What works":"ما ينجح","Better CTA lines":"عبارات دعوة أفضل","Retention":"الاحتفاظ",
+"English (AI)":"الإنجليزية (ذكاء اصطناعي)","Original":"الأصل","No file attached.":"لا يوجد ملف مرفق.","The English translation shows here when AI finishes.":"تظهر الترجمة الإنجليزية هنا عندما ينتهي الذكاء الاصطناعي.",
+"This plan is from before approvals were added.":"هذه الخطة من قبل إضافة الموافقات.",
+"Write plans and feedback in English or Arabic. Arabic is translated to English for the team automatically.":"اكتب الخطط والملاحظات بالإنجليزية أو العربية. تُترجم العربية إلى الإنجليزية للفريق تلقائياً.",
+"Uploading screenshots…":"جارٍ رفع لقطات الشاشة…","AI reads the first 6.":"يقرأ الذكاء الاصطناعي أول 6.",
+"AI translation isn't available, so Arabic feedback can't be sent yet.":"الترجمة بالذكاء الاصطناعي غير متاحة، لذا لا يمكن إرسال ملاحظات بالعربية الآن.","Translation failed, nothing was sent. Try again.":"فشلت الترجمة، لم يُرسل شيء. حاول مجدداً.",
+"New sign-ups":"تسجيلات جديدة","These people signed in but aren't on the team yet. Add them to give access.":"سجّل هؤلاء الدخول لكنهم ليسوا في الفريق بعد. أضفهم لمنحهم الصلاحية.","Add to team":"إضافة إلى الفريق","Not signed in yet":"لم يسجّل الدخول بعد",
+"Someone on the team already has this email.":"هذا البريد مستخدم لشخص في الفريق.","Not saved. Try again.":"لم يُحفظ. حاول مجدداً.","Hosts never approve plans. They sign in with this email to get access.":"المقدّمون لا يوافقون على الخطط. يسجّلون الدخول بهذا البريد للحصول على الصلاحية.",
+"No hosts yet.":"لا يوجد مقدّمون بعد.","Not removed. Try again.":"لم تُحذف. حاول مجدداً.","Not saved. You may not have permission to approve.":"لم يُحفظ. قد لا تملك صلاحية الموافقة.",
+"Upload failed. Check your connection and try again.":"فشل الرفع. تحقّق من الاتصال وحاول مجدداً.","PDF added. If it's in Arabic, it's translated to English when you submit.":"تمت إضافة ملف PDF. إذا كان بالعربية فسيُترجم إلى الإنجليزية عند الإرسال.",
+"Couldn't open the file":"تعذّر فتح الملف","Edit":"تعديل"
+});
+PAT.unshift(
+ [/^(\d+) plans?$/,m=>m[1]+" خطط"],[/^(\d+) lives?$/,m=>m[1]+" بثوث"],
+ [/^Ask (.+) to add$/,m=>"اطلب من "+m[1]+" إضافة"],
+ [/^isn't linked to a team name yet\. Ask (.+) to add this email on the Team page\.$/,m=>"غير مرتبط باسم في الفريق بعد. اطلب من "+m[1]+" إضافة هذا البريد في صفحة الفريق."],
+ [/^Waiting for ([^.]+)\.$/,m=>"بانتظار "+andAr(m[1])+"."],
+ [/^(\d+) new sign-ups? waiting$/,m=>"تسجيلات جديدة بانتظارك: "+m[1]],
+ [/^Submitted\. AI is scoring it now\. Waiting for (.+)\.$/,m=>"تم الإرسال. الذكاء الاصطناعي يقيّمها الآن. بانتظار "+andAr(m[1])+"."],
+ [/^Submitted\. Waiting for (.+)\.$/,m=>"تم الإرسال. بانتظار "+andAr(m[1])+"."],
+ [/^Sent to (.+?)(?: at (\S+))?\. You can edit and send again\.$/,m=>"تم الإرسال إلى "+m[1]+(m[2]?" الساعة "+m[2]:"")+". يمكنك التعديل والإرسال مجدداً."],
+ [/^(\d+) screenshots? couldn't be uploaded\.$/,m=>"تعذّر رفع "+m[1]+" لقطة."]
+);
+
+boot();
+})();
+
+</script>
+</body>
+</html>
