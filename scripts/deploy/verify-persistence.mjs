@@ -128,12 +128,14 @@ try {
   assert.equal(restored.status, 200);
   assert.deepEqual(Buffer.from(await restored.arrayBuffer()), png);
   const projects = await (await fetch(origin + '/api/admin/projects', { headers: { Cookie: cookie } })).json();
-  assert.equal(projects.filter(project => project.published).length, 19);
+  const portfolio = JSON.parse(await fs.readFile('prisma/data/portfolio.json', 'utf8'));
+  const publishedProjects = portfolio.projects.filter(project => project.published).length;
+  assert.equal(projects.filter(project => project.published).length, publishedProjects);
   const media = await (await fetch(origin + '/api/admin/media?limit=100', { headers: { Cookie: cookie } })).json();
   assert.ok(media.assets.some(item => item.id === asset.id && item.url === asset.url));
   const catalog = JSON.parse(await fs.readFile('prisma/data/media.json', 'utf8'));
   assert.equal(media.total, catalog.length + 1, 'Bootstrap must not duplicate existing media');
-  console.log(JSON.stringify({ result: 'Passed', publishedProjects: 19, indexedPublicAssets: catalog.length, uploadedFileSurvivedRestart: true, existingPasswordPreserved: true, rangeRequests: 'Passed', pathTraversal: 'Rejected', secureCookie: 'Passed', linkedMediaReplacement: 'Passed', inUseDeletion: 'Rejected', uploadedFileHash: createHash('sha256').update(png).digest('hex') }, null, 2));
+  console.log(JSON.stringify({ result: 'Passed', publishedProjects, indexedPublicAssets: catalog.length, uploadedFileSurvivedRestart: true, existingPasswordPreserved: true, rangeRequests: 'Passed', pathTraversal: 'Rejected', secureCookie: 'Passed', linkedMediaReplacement: 'Passed', inUseDeletion: 'Rejected', uploadedFileHash: createHash('sha256').update(png).digest('hex') }, null, 2));
 } catch (error) {
   console.error(output.replaceAll(password, '<redacted>'));
   throw error;
